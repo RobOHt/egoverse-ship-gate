@@ -76,7 +76,7 @@ export default function BenchmarkPage() {
           items={[
             ["Version", <code>{bench.version}</code>],
             ["Frozen at", date(bench.frozenAt, true)],
-            ["Random seed", <span className="mono">{int(bench.seed)}</span>],
+            ["Random seed", <span className="mono">{String(bench.seed)}</span>],
             [
               "Manifest SHA-256",
               <span style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem", flexWrap: "wrap" }}>

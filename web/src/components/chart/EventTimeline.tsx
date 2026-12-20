@@ -20,7 +20,7 @@ export function EventTimeline({ detail, checkName }: Props) {
   const [tip, setTip] = useState<TooltipState | null>(null);
   const lanes = [...new Set(detail.events.map((e) => e.checkId))];
   const narrow = width > 0 && width < 560;
-  const labelW = narrow ? 0 : 190;
+  const labelW = narrow ? 0 : 255;
   const laneH = narrow ? LANE + 16 : LANE;
   const height = Math.max(1, lanes.length) * laneH + AXIS;
   const dur = detail.frames / detail.fps;
