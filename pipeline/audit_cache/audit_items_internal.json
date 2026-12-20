@@ -1,0 +1,2944 @@
+{
+ "reviewers": [
+  {
+   "id": "gemini-4-neon-a",
+   "label": "Gemini 4 Neon, pass A",
+   "kind": "model",
+   "model": "gemini-4-neon",
+   "note": "Independent blinded multimodal pass that saw only the rendered frames and rubric question, never whether an item was flagged or which episode it came from. Cached on disk by the hash of reviewer, prompt, and image bytes."
+  },
+  {
+   "id": "gemini-4-neon-b",
+   "label": "Gemini 4 Neon, pass B",
+   "kind": "model",
+   "model": "gemini-4-neon",
+   "note": "Second independent blinded multimodal pass in a fresh session on a differently ordered queue. Measures test-retest rubric stability on the same base model, which is an upper bound on cross-model or human agreement. Visitors can relabel any item live."
+  }
+ ],
+ "rubric": [
+  {
+   "checkId": "hand_out_of_view",
+   "question": "Is the left or right hand visible in this frame?",
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "checkId": "placeholder_head_pose",
+   "question": "Did the camera move between these frames?",
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "checkId": "slam_jump",
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+  },
+  {
+   "checkId": "skeleton_break",
+   "question": "Does the drawn skeleton follow the hand?",
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  }
+ ],
+ "design": "For each gate check, up to 30 flagged episodes and up to 15 unflagged control episodes from the current generation with frame-accurate preview video were drawn deterministically. Items were shuffled into independent orderings for two blinded multimodal passes that saw only the rendered frames and the rubric question, never whether an item was flagged or which episode it came from. An item counts as a confirmed defect when both passes choose a defect answer. Any frame flagged by the privacy screen is excluded from publication.",
+ "items": [
+  {
+   "id": "a001",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692e933639719ab57395b6f9",
+   "frame": 10,
+   "kind": "flagged",
+   "side": "left",
+   "images": [
+    "frames/audit_a001.jpg"
+   ],
+   "image_sha256s": [
+    "d6d086f164513fb42922b9e758b019a257f16c9c4f6a4b7b8111c9b95a5a5e15"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a002",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692e96e5567c97525f401381",
+   "frame": 21,
+   "kind": "flagged",
+   "side": "left",
+   "images": [
+    "frames/audit_a002.jpg"
+   ],
+   "image_sha256s": [
+    "aff370de86dbc6006e95733f33a5ccd0d9e14276da0245ca96a5f64b33efcf54"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a003",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692e9c1c92a31767e35da1cc",
+   "frame": 39,
+   "kind": "flagged",
+   "side": "left",
+   "images": [
+    "frames/audit_a003.jpg"
+   ],
+   "image_sha256s": [
+    "d8ab34c9b4623a2ca57734bb323f8a1c5c3394a441942dfc2559f3fc1f8d6b4d"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a004",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692ea8122fa9ba56c08f818c",
+   "frame": 105,
+   "kind": "flagged",
+   "side": "left",
+   "images": [
+    "frames/audit_a004.jpg"
+   ],
+   "image_sha256s": [
+    "c49aefa44243cd806759dadd57044dccc8eb43b3a92aadd8dc03b107ce3cf452"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a005",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692ea9c5b0d3d3c9d2606a1d",
+   "frame": 12,
+   "kind": "flagged",
+   "side": "left",
+   "images": [
+    "frames/audit_a005.jpg"
+   ],
+   "image_sha256s": [
+    "0561fb2e10d1ea4afb96ac2d1533b3b3328256df6381859f3c77d4161373ec3c"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a006",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692ea9c9b0d3d3c9d2606a36",
+   "frame": 29,
+   "kind": "flagged",
+   "side": "left",
+   "images": [
+    "frames/audit_a006.jpg"
+   ],
+   "image_sha256s": [
+    "ca3b9764524b3773b9b96b0df6e803cf2770f955648bb149303c9ff3304b97a3"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a007",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692eab5ab8797912ff78a87c",
+   "frame": 6,
+   "kind": "flagged",
+   "side": "left",
+   "images": [
+    "frames/audit_a007.jpg"
+   ],
+   "image_sha256s": [
+    "bcf2f62671483568a0626eb8a2ae7808ee7462ed295009026b6422f4f5c1840a"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a008",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692ee089952b26f4cc71a4c4",
+   "frame": 10,
+   "kind": "flagged",
+   "side": "right",
+   "images": [
+    "frames/audit_a008.jpg"
+   ],
+   "image_sha256s": [
+    "9d2bebd7a283e2a1f99192d0a233dbe2a112cd11d16681df1e067cf8e5248a30"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a009",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692ee7dbef7557106e6c4beb",
+   "frame": 224,
+   "kind": "flagged",
+   "side": "left",
+   "images": [
+    "frames/audit_a009.jpg"
+   ],
+   "image_sha256s": [
+    "5306d05cf38a3f107aaed483dbdc9d168c72a2cf84730e72bb2a88737f770323"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a010",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696b7a03d1a6773989721bf7",
+   "frame": 1125,
+   "kind": "flagged",
+   "side": "right",
+   "images": [
+    "frames/audit_a010.jpg"
+   ],
+   "image_sha256s": [
+    "717c9f0b753530381a040e664b33f514341a41c4d7c37e8fafc2828657a9da03"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a011",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696ba9eeb17075c2c32fa726",
+   "frame": 1029,
+   "kind": "flagged",
+   "side": "left",
+   "images": [
+    "frames/audit_a011.jpg"
+   ],
+   "image_sha256s": [
+    "1fd73d131bb7e02685241e82088afa8f002e4bc38854148791df39c1ba2ad1ae"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a012",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696ce820c14d3f6041dd6aeb",
+   "frame": 2294,
+   "kind": "flagged",
+   "side": "right",
+   "images": [
+    "frames/audit_a012.jpg"
+   ],
+   "image_sha256s": [
+    "47b434a4969814075e203882d2415c273c02b30cd17e7268c3b6664420e807b7"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a013",
+   "checkId": "hand_out_of_view",
+   "episodeId": "6970ea1340dfe8ecedbf84bf",
+   "frame": 2759,
+   "kind": "flagged",
+   "side": "left",
+   "images": [
+    "frames/audit_a013.jpg"
+   ],
+   "image_sha256s": [
+    "e0ff4eebefb6e993c1343e94ff54b1e48d34577caa504780bb1a2b86a6c61d12"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a014",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69716a85a3492b577d5cab5a",
+   "frame": 1557,
+   "kind": "flagged",
+   "side": "right",
+   "images": [
+    "frames/audit_a014.jpg"
+   ],
+   "image_sha256s": [
+    "3abbe164159cf7562057b180c96803b66b0e4e03c6598f48df1aeeff309d4974"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a015",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69b92dedfe5dea81e8054629",
+   "frame": 342,
+   "kind": "flagged",
+   "side": "left",
+   "images": [
+    "frames/audit_a015.jpg"
+   ],
+   "image_sha256s": [
+    "cfda1312ffde386a6a97a498fbd4bf6a2ca5544fc8631269a1b3945474a3376a"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a016",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69b49cc0cd6846904ec6cd38",
+   "frame": 1918,
+   "kind": "control",
+   "side": "left",
+   "images": [
+    "frames/audit_a016.jpg"
+   ],
+   "image_sha256s": [
+    "45350eb7677797f6375ba0e3362edf7c9796c1445f0e4a3475dc12ec1867f8c4"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a017",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69b52c604e58e40d05210853",
+   "frame": 379,
+   "kind": "control",
+   "side": "left",
+   "images": [
+    "frames/audit_a017.jpg"
+   ],
+   "image_sha256s": [
+    "d5c7e6f4077b9f8210eee4ab5673bc17e9f84c194cd19cb7d19741be5d706b3a"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a018",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696e89378c2d9dcaa805a137",
+   "frame": 2632,
+   "kind": "control",
+   "side": "left",
+   "images": [
+    "frames/audit_a018.jpg"
+   ],
+   "image_sha256s": [
+    "f1cfd2b0dad820f78b20d657269ee3fb8a15977c1a949e15adf2527c674d73e0"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a019",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69b575ac912b515c163d160d",
+   "frame": 736,
+   "kind": "control",
+   "side": "left",
+   "images": [
+    "frames/audit_a019.jpg"
+   ],
+   "image_sha256s": [
+    "ec206d5d441101450d84b1c13a5728e5edb1650b906cafcafdcbef1c999cd08d"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a020",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696da2221b41dc512e994a72",
+   "frame": 1070,
+   "kind": "control",
+   "side": "right",
+   "images": [
+    "frames/audit_a020.jpg"
+   ],
+   "image_sha256s": [
+    "7e275f862a76c62a24b3a2d2b4af5e7c77c733040a0420ecc9b631e139d08024"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a021",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69b551919513882c035695d1",
+   "frame": 1511,
+   "kind": "control",
+   "side": "right",
+   "images": [
+    "frames/audit_a021.jpg"
+   ],
+   "image_sha256s": [
+    "6466fe734ecbcb606a0c304888614f71480c8593151cc3cf45155aefc27cba8d"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a022",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696bd218a12eec59c7475529",
+   "frame": 1668,
+   "kind": "control",
+   "side": "right",
+   "images": [
+    "frames/audit_a022.jpg"
+   ],
+   "image_sha256s": [
+    "70d6e63158dbd3d3f974edd3cf551d7dfad40adf9a315bfc0b94bace5f385ad8"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a023",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696b4ac628ab12fee3734eb3",
+   "frame": 1061,
+   "kind": "control",
+   "side": "left",
+   "images": [
+    "frames/audit_a023.jpg"
+   ],
+   "image_sha256s": [
+    "87c8512931ebbb5f7a370ef280c7d6dbf09072a8abc1525c0bf1c78c5790511d"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a024",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696e3123eb3c1de699cccc27",
+   "frame": 524,
+   "kind": "control",
+   "side": "left",
+   "images": [
+    "frames/audit_a024.jpg"
+   ],
+   "image_sha256s": [
+    "c28efa09ed11028f555dc3c717cffd0085c9f6d3bf56aa00fba9c61d48d2efc6"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a025",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692ee61fb07e0e30ff1131e8",
+   "frame": 135,
+   "kind": "control",
+   "side": "left",
+   "images": [
+    "frames/audit_a025.jpg"
+   ],
+   "image_sha256s": [
+    "d590b5dc95497debd7819d533df6c5ea7967888b2d60ed42bd708e4ff7f4df2f"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a026",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692eddda4cbe80983737fe0c",
+   "frame": 22,
+   "kind": "control",
+   "side": "right",
+   "images": [
+    "frames/audit_a026.jpg"
+   ],
+   "image_sha256s": [
+    "0c80f80f87b8988cffd6fcf19adc8fa27f79e3e45a9473239fec7fb87836b15d"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a027",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696bc413bd0145c530d37056",
+   "frame": 728,
+   "kind": "control",
+   "side": "left",
+   "images": [
+    "frames/audit_a027.jpg"
+   ],
+   "image_sha256s": [
+    "807305b9229b71201c1e3b63285f0c36dd9474f8f9be187f74d1cd69a17f1f14"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a028",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696bc05575020a567fd37733",
+   "frame": 1805,
+   "kind": "control",
+   "side": "right",
+   "images": [
+    "frames/audit_a028.jpg"
+   ],
+   "image_sha256s": [
+    "33fe9c77a704262e994fea2750c38054be880c216b6b5387bb2e8fc1d09fce38"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a029",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696bd25986833e290580c3a1",
+   "frame": 1362,
+   "kind": "control",
+   "side": "left",
+   "images": [
+    "frames/audit_a029.jpg"
+   ],
+   "image_sha256s": [
+    "c5e96294e4c813e3f7a0749cda9fd331d942cae6ec985790794d5f1e9599859b"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a030",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692e9e1db0d3d3c9d260691e",
+   "frame": 48,
+   "kind": "control",
+   "side": "left",
+   "images": [
+    "frames/audit_a030.jpg"
+   ],
+   "image_sha256s": [
+    "52e8ee2a2e59034857bd864a13b88683eb9e3adc2ab244c3f1b136eec82f59c8"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "id": "a031",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696ba34bb0900198ccf5bff4",
+   "frame": 1475,
+   "kind": "flagged",
+   "side": null,
+   "images": [
+    "frames/audit_a031_a.jpg",
+    "frames/audit_a031_b.jpg"
+   ],
+   "image_sha256s": [
+    "e91a7af995034b4749292a067ce559f5b32ffa68cd62981d81196c0300c5d7c9",
+    "f6861c8dd4ba6efabe1bd506e2656895e50e3de474dc9eea6814495999d7c8e9"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a032",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696baa14da6069828e20ce8f",
+   "frame": 1478,
+   "kind": "flagged",
+   "side": null,
+   "images": [
+    "frames/audit_a032_a.jpg",
+    "frames/audit_a032_b.jpg"
+   ],
+   "image_sha256s": [
+    "2429f3897176128f0b3112c150351ba6b121321600a34bcb48deec4943003cde",
+    "fb4d13a9754f3e443fa6765488eca556d3a946ad4a6dd213976080160a220746"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a033",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696bc3982a9a68766920de00",
+   "frame": 1776,
+   "kind": "flagged",
+   "side": null,
+   "images": [
+    "frames/audit_a033_a.jpg",
+    "frames/audit_a033_b.jpg"
+   ],
+   "image_sha256s": [
+    "350b617c749a3aff86ff1de82e1bc2cf24924e61cc60d09a9499b3b7c097dee0",
+    "dfdcc8115281a212f94996529c5534e2dfac4a02d684ad0830f29e3bd18cc796"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a034",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696bc9032c7243cd72c85139",
+   "frame": 1596,
+   "kind": "flagged",
+   "side": null,
+   "images": [
+    "frames/audit_a034_a.jpg",
+    "frames/audit_a034_b.jpg"
+   ],
+   "image_sha256s": [
+    "bdca75199aebd720804085d2291fc7c529f7457c484f9553322933a164d82688",
+    "286cfda5af6b1281612253ebbdaa519bf3781f65bf673534f5dc03302f7ca383"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a035",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696d966d9c6845efc42cb9d0",
+   "frame": 1476,
+   "kind": "flagged",
+   "side": null,
+   "images": [
+    "frames/audit_a035_a.jpg",
+    "frames/audit_a035_b.jpg"
+   ],
+   "image_sha256s": [
+    "6bd3ff133ab51a7d6f799cd2e9372f05400fd6bd0ca599e805d9ef4a49b73db0",
+    "327f62e094d72a3e0c372888b3176fb6e17e348ab84a7e7d4eccf60d4b15ac51"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a036",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696dd11f4d2f71b8d51ea3d9",
+   "frame": 1476,
+   "kind": "flagged",
+   "side": null,
+   "images": [
+    "frames/audit_a036_a.jpg",
+    "frames/audit_a036_b.jpg"
+   ],
+   "image_sha256s": [
+    "a8358192fd39a07e7fbe05261ff153659d3d9e00c6bab0f5b3a0c1ba13a159ac",
+    "70b3dce8f3442b04e176715a3c961d49f432ad46809e325337f8149b35a92fbb"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a037",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69a663a37f3184ccf64b0ab1",
+   "frame": 912,
+   "kind": "flagged",
+   "side": null,
+   "images": [
+    "frames/audit_a037_a.jpg",
+    "frames/audit_a037_b.jpg"
+   ],
+   "image_sha256s": [
+    "d8caee5c36019cdbbe2571f8d667451fb8a3e12e66caa59493ff287bb850d829",
+    "0dcec4cc1542235ccf79ce6e23507f94a1797d47a04fb39afc8969625e35bde9"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a038",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b1c3d03780875f4907ba3c",
+   "frame": 594,
+   "kind": "flagged",
+   "side": null,
+   "images": [
+    "frames/audit_a038_a.jpg",
+    "frames/audit_a038_b.jpg"
+   ],
+   "image_sha256s": [
+    "182bebdb05accf491fe384833bfc33920a6263b243b835240b5c777e00f0e47f",
+    "90bfa2b7afe5cde6f5dbd58a3aa0fb8bb26a3278e67f2c433da1b7282754b144"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a039",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b1c7745ccd991072cb5150",
+   "frame": 884,
+   "kind": "flagged",
+   "side": null,
+   "images": [
+    "frames/audit_a039_a.jpg",
+    "frames/audit_a039_b.jpg"
+   ],
+   "image_sha256s": [
+    "22c3c1c3d86a7bf79fe9ff352efe7aa63ca154db8c534085cdf90421aae0cb8b",
+    "51592ab9f94ff9a1b2228d58be39289e94ad626775bc796fea9f68e625973b4d"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a040",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b1c91366e2cf554104fb38",
+   "frame": 882,
+   "kind": "flagged",
+   "side": null,
+   "images": [
+    "frames/audit_a040_a.jpg",
+    "frames/audit_a040_b.jpg"
+   ],
+   "image_sha256s": [
+    "fbd043be41c8b4b6c171b5b921653a2abc21e196fd1727a13d956618eac1853f",
+    "798f57e2cad53d937c1dd2b6b1f7e3c91c110aba74ec5feb8f801085b6ada335"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a041",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b2624f0969c15295529103",
+   "frame": 891,
+   "kind": "flagged",
+   "side": null,
+   "images": [
+    "frames/audit_a041_a.jpg",
+    "frames/audit_a041_b.jpg"
+   ],
+   "image_sha256s": [
+    "a69e7b4bf2f9c7ccc6b23f09bf01740623ef6dc3b6bda334c769afcd9d6874a2",
+    "c0bc9949133534a70e19e0716a368bdb49f613194b5b70bc1d55b7ed11e18010"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a042",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b2711a7f8ad153dc9a6a33",
+   "frame": 1032,
+   "kind": "flagged",
+   "side": null,
+   "images": [
+    "frames/audit_a042_a.jpg",
+    "frames/audit_a042_b.jpg"
+   ],
+   "image_sha256s": [
+    "2ae24fac232c0170bdfad67660aef05464d821a7bbee19fb93f7ea2ea7b5fc63",
+    "7c2b60d342de2bd3d4d3e0f60b3f130f2c96e99e959706bb0a9c526e46c14dc4"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a043",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b3430d911a770c69a48f3b",
+   "frame": 1064,
+   "kind": "flagged",
+   "side": null,
+   "images": [
+    "frames/audit_a043_a.jpg",
+    "frames/audit_a043_b.jpg"
+   ],
+   "image_sha256s": [
+    "ed1752c7d0384027c73f9bcc4141aa29dfb5413a0d43cdcda6634a322aff7daf",
+    "5452e22365b0bfe99e7ccd98fa2ed7bd574a602ec65d1d1802fbed153fca5f83"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a044",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b49bf4827f8909e882675a",
+   "frame": 1110,
+   "kind": "flagged",
+   "side": null,
+   "images": [
+    "frames/audit_a044_a.jpg",
+    "frames/audit_a044_b.jpg"
+   ],
+   "image_sha256s": [
+    "c01fdfae5abf13633fd725f5f3262c0551eae6a04c70d01ab598cd5a3220addf",
+    "54fd49e40ee8deb315a71b58856dfa353a5ac9e75e887a8667bbcc5d8ba9b816"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a045",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b4aa4d2127166166f18bc1",
+   "frame": 1184,
+   "kind": "flagged",
+   "side": null,
+   "images": [
+    "frames/audit_a045_a.jpg",
+    "frames/audit_a045_b.jpg"
+   ],
+   "image_sha256s": [
+    "8ea81d4bbb85dc76a386a2254632168c0c6a9fc6ccf38a526b54e89172c12e66",
+    "8c119ad64a620c47403496ab4f682054bd66ff5be65fbff115cda056c0b37f2a"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a046",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b4b403d99f32c1d5332249",
+   "frame": 1184,
+   "kind": "flagged",
+   "side": null,
+   "images": [
+    "frames/audit_a046_a.jpg",
+    "frames/audit_a046_b.jpg"
+   ],
+   "image_sha256s": [
+    "716214651a61a73b65dc0d8fcdcceb9a283c776b5116d9ad54798dc6e6f82d94",
+    "47684ead036e45efe276d0a3a6dc4330d9fe04d761bd199f376ffd71945f747b"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a047",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b51087cf7413b53d1929cf",
+   "frame": 1332,
+   "kind": "flagged",
+   "side": null,
+   "images": [
+    "frames/audit_a047_a.jpg",
+    "frames/audit_a047_b.jpg"
+   ],
+   "image_sha256s": [
+    "24a43670d414a7bcedfe725f5a75c59fce42cb839e7bc747e049e45a529ea7eb",
+    "2a1755d398ddd2bbd935ab5d9f99ebb1490f31e5cc09f30031446b7d4bac11b5"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a048",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b546a4ffbcef2361fd4555",
+   "frame": 1334,
+   "kind": "flagged",
+   "side": null,
+   "images": [
+    "frames/audit_a048_a.jpg",
+    "frames/audit_a048_b.jpg"
+   ],
+   "image_sha256s": [
+    "59df5885426ab089bb89328a9ac1fff806f86095ad7f6fec03062eafb778f7fd",
+    "67d6a95bdc8ef62da85fb17a56355ced48701350895cd3068c06acc0514ac5b6"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a049",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b5909aacb24cf31692ea07",
+   "frame": 1332,
+   "kind": "flagged",
+   "side": null,
+   "images": [
+    "frames/audit_a049_a.jpg",
+    "frames/audit_a049_b.jpg"
+   ],
+   "image_sha256s": [
+    "d83eef22faba0ef3637436900df6ce4bc9f657242b3cc38784aa1823ce427117",
+    "3d7569a0871c34c5e5d67473970df3cf75c7d1fa30fe7853b0a3685cbd4ece1f"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a050",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69ba00995ce896083ab0d6fe",
+   "frame": 1364,
+   "kind": "flagged",
+   "side": null,
+   "images": [
+    "frames/audit_a050_a.jpg",
+    "frames/audit_a050_b.jpg"
+   ],
+   "image_sha256s": [
+    "de1ba1d740a6ce07dfdd132cbaa7584a010d94606cbb0c2d7ade4fa1b796e17a",
+    "cc3668c56f52f8f208ba4345cf41dfc55dfb7de3c82cc82614ac6dfd70144743"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a051",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b49cc0cd6846904ec6cd38",
+   "frame": 1087,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a051_a.jpg",
+    "frames/audit_a051_b.jpg"
+   ],
+   "image_sha256s": [
+    "fc4a094dd9210883be145790dec23c37c5ab8c3d69678179b1e199f7ee3eb90c",
+    "e57342afe94427690e2790278d892c3b7a7965ac91035345eb9a88041e85167a"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a052",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b52c604e58e40d05210853",
+   "frame": 777,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a052_a.jpg",
+    "frames/audit_a052_b.jpg"
+   ],
+   "image_sha256s": [
+    "4efb76dcd00580ac72c884d105dd04d800f50e7e6c13938281d4695a1203168e",
+    "8025bd18579bdbdd68d9b8bd66e62f5aa08fe2d4846b0638051be81260f35978"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a053",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696e89378c2d9dcaa805a137",
+   "frame": 645,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a053_a.jpg",
+    "frames/audit_a053_b.jpg"
+   ],
+   "image_sha256s": [
+    "548f53185769cadd3e32c98a60e980453df78ec2c0f23183d33ab9128f2cef62",
+    "d7c969dc4b360e6da95222e0899482e45c39fdab946963ccfee2d1cecda21b8e"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a054",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b575ac912b515c163d160d",
+   "frame": 767,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a054_a.jpg",
+    "frames/audit_a054_b.jpg"
+   ],
+   "image_sha256s": [
+    "18c2ac1cd2d24c448c0f0d528875357703b75aea518f807bfe0c6c8ea7bd84fe",
+    "5ffd870aa7da0baabcb9f14bdef9b7759917e02221574c4fff403c9c9cb39aed"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a055",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696da2221b41dc512e994a72",
+   "frame": 832,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a055_a.jpg",
+    "frames/audit_a055_b.jpg"
+   ],
+   "image_sha256s": [
+    "c877f29958c2d25ab7f98d96d87b93ef75f717e489c3607e2560d527db298ca6",
+    "dcd297215b07f63691740852b7bc57990b5bc114e5d71c15807e29525752721f"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a056",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b551919513882c035695d1",
+   "frame": 1830,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a056_a.jpg",
+    "frames/audit_a056_b.jpg"
+   ],
+   "image_sha256s": [
+    "4bd24b9e9a86b10d9064cd47dba9e5d0549780f4287f7f967920fccb730eb3b6",
+    "9928822ab80a6896b578286150dab44aec5237d016b8dc0fd66879a75f7d4f1c"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a057",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696bd218a12eec59c7475529",
+   "frame": 1064,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a057_a.jpg",
+    "frames/audit_a057_b.jpg"
+   ],
+   "image_sha256s": [
+    "e430906eff4bbd704d385e2dea80bb3f10ff2b16a13878031f4b2dda615814c1",
+    "c72aa9aad3b5ce46a4e4149b6d65587de817fb1f25d112bb7d86726b270b24c7"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a058",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696b4ac628ab12fee3734eb3",
+   "frame": 1988,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a058_a.jpg",
+    "frames/audit_a058_b.jpg"
+   ],
+   "image_sha256s": [
+    "abf90b1cd8fe2f90d018df78e3b354a4fba584f70341c421eed4c843829a1743",
+    "d24cf5d6e8896315b30394fb6324ccf7ca275abf2ce1bd20bbf9b53c9e676e29"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a059",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696e3123eb3c1de699cccc27",
+   "frame": 1317,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a059_a.jpg",
+    "frames/audit_a059_b.jpg"
+   ],
+   "image_sha256s": [
+    "c940bec7d31b21dc431a12f2b4678746b130c46c549960f31e474192e6f2631c",
+    "285f26af71657e8e4ef58de34d0f619f36d1192acbb67bc882cbb8775c60d014"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a060",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "692ee61fb07e0e30ff1131e8",
+   "frame": 50,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a060_a.jpg",
+    "frames/audit_a060_b.jpg"
+   ],
+   "image_sha256s": [
+    "2ab333e6600195c41f57d1ba7cf0626cc28aab9e63efd569fc43c4a780830cbc",
+    "ee72dfce68a682f811261978ee8f84ecc55f978b18082726218f53b8e4661d58"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a061",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "692eddda4cbe80983737fe0c",
+   "frame": 67,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a061_a.jpg",
+    "frames/audit_a061_b.jpg"
+   ],
+   "image_sha256s": [
+    "342cea0249cd04be5b91a9e04371637b15309f4e5427449a84ab69b7d546326c",
+    "8b2dc071beb3ae6026f92d50a27178e418c9cd9769a5cc7324cc0a6408a36dba"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a062",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696bc413bd0145c530d37056",
+   "frame": 1461,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a062_a.jpg",
+    "frames/audit_a062_b.jpg"
+   ],
+   "image_sha256s": [
+    "e557764ab949629a3bfc194a91de31103c428a161b829aa1b96c1477138a6133",
+    "dab56b50dd7cbe03b8c4a9b2187821878fbcf00473e356d13c35817c22c409b7"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a063",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696bc05575020a567fd37733",
+   "frame": 609,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a063_a.jpg",
+    "frames/audit_a063_b.jpg"
+   ],
+   "image_sha256s": [
+    "e5da15b4034f9dcafb82855e8503895c2da4776bbba947f549018f502a62c954",
+    "e5be29359e78d5221ad4aeff594abcfd699d9758da527fe0b489dc88d43fa123"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a064",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696bd25986833e290580c3a1",
+   "frame": 2434,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a064_a.jpg",
+    "frames/audit_a064_b.jpg"
+   ],
+   "image_sha256s": [
+    "652b0135769127854fee608838c18c41ade6595e1c8f79bac12cd0e40f9d79b0",
+    "5ca8794e7127814f5160b4e6ebbf0a98d5681337af94ca726b03bc3707d3a7e5"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a065",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "692e9e1db0d3d3c9d260691e",
+   "frame": 78,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a065_a.jpg",
+    "frames/audit_a065_b.jpg"
+   ],
+   "image_sha256s": [
+    "c4ee55a478e23a8f8dfea54d07de8c6ee4d3b2915cfc146a6d901ffb03888c73",
+    "3eca7af4f3162be1ca38df2036b39fc52ae0c70e297d41dc7060050c39835c77"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "id": "a066",
+   "checkId": "slam_jump",
+   "episodeId": "69b5336c9e5d189b4aae8437",
+   "frame": 655,
+   "kind": "flagged",
+   "side": null,
+   "images": [
+    "frames/audit_a066_a.jpg",
+    "frames/audit_a066_b.jpg"
+   ],
+   "image_sha256s": [
+    "2b60cc62bd8acd599d7bd36cbce3b921aadb4c43c242cb1c6cbd065f01d1b921",
+    "8743dcce1c991592ed45d8ef457b2690f1a45be8d5c3478a890b3460e1e0831c"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+  },
+  {
+   "id": "a067",
+   "checkId": "slam_jump",
+   "episodeId": "69b49cc0cd6846904ec6cd38",
+   "frame": 1799,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a067_a.jpg",
+    "frames/audit_a067_b.jpg"
+   ],
+   "image_sha256s": [
+    "b5478fd9a172c145c6abe36552355f5075bbd816eeba8c18aeb072b982fc687c",
+    "583324ee29c9769428b30deb9f71e489781aba7502bc0a5710cea9075e1fb54d"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+  },
+  {
+   "id": "a068",
+   "checkId": "slam_jump",
+   "episodeId": "69b52c604e58e40d05210853",
+   "frame": 1492,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a068_a.jpg",
+    "frames/audit_a068_b.jpg"
+   ],
+   "image_sha256s": [
+    "1a945a761daf59707892d272bcd6d417b3797f3c939a31b699fdce832a71929e",
+    "ba3e8c0cd58ba31045483dc4491e6a2c1edec9bab51dd874a2050c05bd4e622c"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+  },
+  {
+   "id": "a069",
+   "checkId": "slam_jump",
+   "episodeId": "696e89378c2d9dcaa805a137",
+   "frame": 2183,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a069_a.jpg",
+    "frames/audit_a069_b.jpg"
+   ],
+   "image_sha256s": [
+    "da4f83bea4285aab6023df824bd1d65133a942a2cb2497c012592bf807ef1d9d",
+    "460e837fd452110e6dc21580e4fbe91ccef2fb690e72a71b5b5e9794fd8614f0"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+  },
+  {
+   "id": "a070",
+   "checkId": "slam_jump",
+   "episodeId": "69b575ac912b515c163d160d",
+   "frame": 1405,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a070_a.jpg",
+    "frames/audit_a070_b.jpg"
+   ],
+   "image_sha256s": [
+    "564af0f729166d89b52b6dd7cb7154dea9fd7bce9bdac0c79120378a8595fbe7",
+    "0d1c60a9c381a3141b04402d2a5b0dd18baeb69a81663a4833723c8e35c33c13"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+  },
+  {
+   "id": "a071",
+   "checkId": "slam_jump",
+   "episodeId": "696da2221b41dc512e994a72",
+   "frame": 2025,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a071_a.jpg",
+    "frames/audit_a071_b.jpg"
+   ],
+   "image_sha256s": [
+    "8097513b4afbc2f73013e7df23f85ad5253dc1c946525c21fdeee4a86d7e3705",
+    "0c91dd0e48733b8adb98ce176c3944c481b081aeed04760c344593b74a40958d"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+  },
+  {
+   "id": "a072",
+   "checkId": "slam_jump",
+   "episodeId": "69b551919513882c035695d1",
+   "frame": 1937,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a072_a.jpg",
+    "frames/audit_a072_b.jpg"
+   ],
+   "image_sha256s": [
+    "627191d24aba3a56ffd10b9c002c4d57f10225e3e6da29ae7fc0f6a5837308bc",
+    "0504c5716065df7d4539785ac2d78096ac9a5b428fa59956f0191d7fcf486293"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+  },
+  {
+   "id": "a073",
+   "checkId": "slam_jump",
+   "episodeId": "696bd218a12eec59c7475529",
+   "frame": 1174,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a073_a.jpg",
+    "frames/audit_a073_b.jpg"
+   ],
+   "image_sha256s": [
+    "012baf9b8196b4cb9ccdca1032bf91113964fbe1266c3ac16b983997ca9d72ba",
+    "e11ae454dd3a1042f23ef7004b1b06b241fc87df7eacdcc800f39678903d533e"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+  },
+  {
+   "id": "a074",
+   "checkId": "slam_jump",
+   "episodeId": "696b4ac628ab12fee3734eb3",
+   "frame": 1828,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a074_a.jpg",
+    "frames/audit_a074_b.jpg"
+   ],
+   "image_sha256s": [
+    "29512e6648892cc050d4b72cf550bd7636209ca8903d8e8d38d4cf6d9504bbfe",
+    "369fbee30e80429a1f338977c9fa4adff8fa741d21e4ef497e1ada0c543c56aa"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+  },
+  {
+   "id": "a075",
+   "checkId": "slam_jump",
+   "episodeId": "696e3123eb3c1de699cccc27",
+   "frame": 889,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a075_a.jpg",
+    "frames/audit_a075_b.jpg"
+   ],
+   "image_sha256s": [
+    "73d048ca750a15e5600d8e0142a70c598ed3d3a2bca3d6a2896dd032fb3440c1",
+    "67a5f49477713cb6b90dd04857eba59ae19531b6cf782fb52a080edc86f742cd"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+  },
+  {
+   "id": "a076",
+   "checkId": "slam_jump",
+   "episodeId": "692ee61fb07e0e30ff1131e8",
+   "frame": 105,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a076_a.jpg",
+    "frames/audit_a076_b.jpg"
+   ],
+   "image_sha256s": [
+    "d476894bdba49acbe14246d9027ac5129ed6d70d3013a9d15a4547fe5be90be8",
+    "84a7c28fc3d48f7a748cdebceaf8a1da6a085cdb517898733c960592b369479b"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+  },
+  {
+   "id": "a077",
+   "checkId": "slam_jump",
+   "episodeId": "692eddda4cbe80983737fe0c",
+   "frame": 113,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a077_a.jpg",
+    "frames/audit_a077_b.jpg"
+   ],
+   "image_sha256s": [
+    "8714727ebcf3cbbed0fdcd3574f89636bd4423953b259a3a9ecb16c029cd67c9",
+    "d337a95faf03c3e755e2e718ee146e06f7ae69ebc88a5f8e867ea37d2b821946"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+  },
+  {
+   "id": "a078",
+   "checkId": "slam_jump",
+   "episodeId": "696bc413bd0145c530d37056",
+   "frame": 1035,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a078_a.jpg",
+    "frames/audit_a078_b.jpg"
+   ],
+   "image_sha256s": [
+    "8ad2d3d76d52d056cdbcec6fd2f8058b2a76b0e846a587e04ca899d14598e610",
+    "619a59a0f851ac4767abfb5c3d973a6b4d3dd6678058687f63696f1957e0ccff"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+  },
+  {
+   "id": "a079",
+   "checkId": "slam_jump",
+   "episodeId": "696bc05575020a567fd37733",
+   "frame": 792,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a079_a.jpg",
+    "frames/audit_a079_b.jpg"
+   ],
+   "image_sha256s": [
+    "8a227a6841e61794bd09f057cc956ca6489f893f27e228f7ddc1a1bc54bf1334",
+    "93998a27a07403a61eb02fa47a7006bf910da6d349c2c89e49e57390e5041596"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+  },
+  {
+   "id": "a080",
+   "checkId": "slam_jump",
+   "episodeId": "696bd25986833e290580c3a1",
+   "frame": 498,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a080_a.jpg",
+    "frames/audit_a080_b.jpg"
+   ],
+   "image_sha256s": [
+    "eb71ebc6a0fe673fd7d29d5bd57c9c68be39d7fceec336a172384cca44f8ba8e",
+    "348f0be5d0f9e8a4edd50bd1e2252ad95f50451c1afda3def1c696bada9260ba"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+  },
+  {
+   "id": "a081",
+   "checkId": "slam_jump",
+   "episodeId": "692e9e1db0d3d3c9d260691e",
+   "frame": 73,
+   "kind": "control",
+   "side": null,
+   "images": [
+    "frames/audit_a081_a.jpg",
+    "frames/audit_a081_b.jpg"
+   ],
+   "image_sha256s": [
+    "040253885a1b2543e31f0f655a474da07ab5a72a112f515b312729393e6ed7f6",
+    "9450e720d67afec6c4f73fba2b9c9b0909c304ef2316756a01b00fd5ace23de0"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+  },
+  {
+   "id": "a082",
+   "checkId": "skeleton_break",
+   "episodeId": "692e96e5567c97525f401381",
+   "frame": 30,
+   "kind": "flagged",
+   "side": "left",
+   "images": [
+    "frames/audit_a082.jpg"
+   ],
+   "image_sha256s": [
+    "eed7514d157c238e9be869dcbde30490ac5e68f9ceabeb5043fdb2a8161699ab"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a083",
+   "checkId": "skeleton_break",
+   "episodeId": "692e9bda21fc595fbe6f941d",
+   "frame": 97,
+   "kind": "flagged",
+   "side": "right",
+   "images": [
+    "frames/audit_a083.jpg"
+   ],
+   "image_sha256s": [
+    "00d488e2c41b637ce6aa65cc28d5cc1ec5c41bac1736516e4056060ae27c7e03"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a084",
+   "checkId": "skeleton_break",
+   "episodeId": "692ea306dbc4294a49cc7226",
+   "frame": 126,
+   "kind": "flagged",
+   "side": "left",
+   "images": [
+    "frames/audit_a084.jpg"
+   ],
+   "image_sha256s": [
+    "69fd46813e9f0ecaa16e8e10231e14ff35ffbb4053386c5ded289cc671acdcd3"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a085",
+   "checkId": "skeleton_break",
+   "episodeId": "692ea69aaec602a46af10589",
+   "frame": 89,
+   "kind": "flagged",
+   "side": "left",
+   "images": [
+    "frames/audit_a085.jpg"
+   ],
+   "image_sha256s": [
+    "0d8f657a58b1dc0fdf15654ab4bcb0834754555c7648492efe3a46fe32c96eba"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a086",
+   "checkId": "skeleton_break",
+   "episodeId": "692ea8122fa9ba56c08f818c",
+   "frame": 99,
+   "kind": "flagged",
+   "side": "left",
+   "images": [
+    "frames/audit_a086.jpg"
+   ],
+   "image_sha256s": [
+    "e9335aa0e42358b4adc464c68fbdc03a06e8c43e1c3c56829ed61370c071b7f8"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a087",
+   "checkId": "skeleton_break",
+   "episodeId": "696b826ec74b24422e33d7fa",
+   "frame": 2072,
+   "kind": "flagged",
+   "side": "left",
+   "images": [
+    "frames/audit_a087.jpg"
+   ],
+   "image_sha256s": [
+    "b4e4eb68e85220840af456bfc39d477c414c91924d980c12fd63541169bf282e"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a088",
+   "checkId": "skeleton_break",
+   "episodeId": "696b9c4d4c43650cbf6f5a80",
+   "frame": 2306,
+   "kind": "flagged",
+   "side": "left",
+   "images": [
+    "frames/audit_a088.jpg"
+   ],
+   "image_sha256s": [
+    "c8f725883fb9e3dca1c5805640f75493c3fe270f9d883bd14fc56ce0fdd643e9"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a089",
+   "checkId": "skeleton_break",
+   "episodeId": "696ba743cef1149d4f7a19fb",
+   "frame": 1907,
+   "kind": "flagged",
+   "side": "right",
+   "images": [
+    "frames/audit_a089.jpg"
+   ],
+   "image_sha256s": [
+    "55014e8bcb6dc761b7b692cd15737aa38e54ec6bb7acffd1f3ed5897a33d0feb"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a090",
+   "checkId": "skeleton_break",
+   "episodeId": "696ce820c14d3f6041dd6aeb",
+   "frame": 1796,
+   "kind": "flagged",
+   "side": "right",
+   "images": [
+    "frames/audit_a090.jpg"
+   ],
+   "image_sha256s": [
+    "f43c434acd8d1cd65cc8f49b6b59d66ff8fe93649343f409b3e47f459051e71c"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a091",
+   "checkId": "skeleton_break",
+   "episodeId": "696d980fd1d395fa4960af68",
+   "frame": 2468,
+   "kind": "flagged",
+   "side": "right",
+   "images": [
+    "frames/audit_a091.jpg"
+   ],
+   "image_sha256s": [
+    "8df7c0f4d03edd0af6f5fa3b2fbb6d6338dfedd236af3a780db19bb8a0902e52"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a092",
+   "checkId": "skeleton_break",
+   "episodeId": "696e8772589599cd07908c31",
+   "frame": 1001,
+   "kind": "flagged",
+   "side": "left",
+   "images": [
+    "frames/audit_a092.jpg"
+   ],
+   "image_sha256s": [
+    "8a6273abd09f21157aad15429b5074215c76deb5ff354b716ae850d9b00dad62"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a093",
+   "checkId": "skeleton_break",
+   "episodeId": "6970ea1340dfe8ecedbf84bf",
+   "frame": 1135,
+   "kind": "flagged",
+   "side": "right",
+   "images": [
+    "frames/audit_a093.jpg"
+   ],
+   "image_sha256s": [
+    "03a05189191915b12f99304cc20fef86b525919af58bf9b4d039db0511bcb778"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a094",
+   "checkId": "skeleton_break",
+   "episodeId": "6973021473eb6661306ee486",
+   "frame": 1274,
+   "kind": "flagged",
+   "side": "right",
+   "images": [
+    "frames/audit_a094.jpg"
+   ],
+   "image_sha256s": [
+    "b5696e2879606ec87738604a13c982b4fcda11e48ec23c53a832c40811414189"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a095",
+   "checkId": "skeleton_break",
+   "episodeId": "69b1c3cf47ea4996a92d68d9",
+   "frame": 299,
+   "kind": "flagged",
+   "side": "right",
+   "images": [
+    "frames/audit_a095.jpg"
+   ],
+   "image_sha256s": [
+    "0cc5434087c3b9a5619f44dc140d8380810e42c9d4e0e2a481ac3a5200b85fad"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a096",
+   "checkId": "skeleton_break",
+   "episodeId": "69b4ace7d99f32c1d53321aa",
+   "frame": 1009,
+   "kind": "flagged",
+   "side": "left",
+   "images": [
+    "frames/audit_a096.jpg"
+   ],
+   "image_sha256s": [
+    "d671f930fecdae5bb76bf89fa67e3d49e32388360f2a950003cd00c97f7b2877"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a097",
+   "checkId": "skeleton_break",
+   "episodeId": "69b4ae0c1cdb3cb1bcb163db",
+   "frame": 1976,
+   "kind": "flagged",
+   "side": "right",
+   "images": [
+    "frames/audit_a097.jpg"
+   ],
+   "image_sha256s": [
+    "5b33ac3cfd5d6c9e1602700b3e20b7a1db7a45976ae36624d06ec5250543bc1b"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a098",
+   "checkId": "skeleton_break",
+   "episodeId": "69b49cc0cd6846904ec6cd38",
+   "frame": 1182,
+   "kind": "control",
+   "side": "left",
+   "images": [
+    "frames/audit_a098.jpg"
+   ],
+   "image_sha256s": [
+    "aa6c883ad71c0e9d008c045693047e0bfca63a478f6854a6b1dc54e0cba13143"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a099",
+   "checkId": "skeleton_break",
+   "episodeId": "69b52c604e58e40d05210853",
+   "frame": 517,
+   "kind": "control",
+   "side": "left",
+   "images": [
+    "frames/audit_a099.jpg"
+   ],
+   "image_sha256s": [
+    "8d3ec8adecc2f6ec5f7ddea2e93682e7b326f3858369ee54b4ca42d87d26dae1"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a100",
+   "checkId": "skeleton_break",
+   "episodeId": "696e89378c2d9dcaa805a137",
+   "frame": 1546,
+   "kind": "control",
+   "side": "right",
+   "images": [
+    "frames/audit_a100.jpg"
+   ],
+   "image_sha256s": [
+    "26874fc1c3283bcd8b3a4eddcb0808a39436e1c8b863633358bfd395f8a70b0a"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a101",
+   "checkId": "skeleton_break",
+   "episodeId": "69b575ac912b515c163d160d",
+   "frame": 373,
+   "kind": "control",
+   "side": "left",
+   "images": [
+    "frames/audit_a101.jpg"
+   ],
+   "image_sha256s": [
+    "948d2ad0bf8b14652eb9516d44f8f1481b21485e38f2c80994ccdd5b4e3681a0"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a102",
+   "checkId": "skeleton_break",
+   "episodeId": "696da2221b41dc512e994a72",
+   "frame": 2303,
+   "kind": "control",
+   "side": "left",
+   "images": [
+    "frames/audit_a102.jpg"
+   ],
+   "image_sha256s": [
+    "8de4f2034050ea1aedacd31d99c03b7e35eaacfaaa7d16bd2484da2b409a024e"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a103",
+   "checkId": "skeleton_break",
+   "episodeId": "69b551919513882c035695d1",
+   "frame": 2224,
+   "kind": "control",
+   "side": "right",
+   "images": [
+    "frames/audit_a103.jpg"
+   ],
+   "image_sha256s": [
+    "c2da84dc4f72a34f47f71b95f805a5742838d8a109094e8bfce564d7b829e2f9"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a104",
+   "checkId": "skeleton_break",
+   "episodeId": "696bd218a12eec59c7475529",
+   "frame": 915,
+   "kind": "control",
+   "side": "left",
+   "images": [
+    "frames/audit_a104.jpg"
+   ],
+   "image_sha256s": [
+    "7bbcc28306012bc87c1c22c54f049b1261e5e5051cfab18e45d7361f04bc407f"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a105",
+   "checkId": "skeleton_break",
+   "episodeId": "696b4ac628ab12fee3734eb3",
+   "frame": 1603,
+   "kind": "control",
+   "side": "left",
+   "images": [
+    "frames/audit_a105.jpg"
+   ],
+   "image_sha256s": [
+    "dd1d61076e7846ec96125a96f636121e9a5d1121e93d5053d4a0cbc4acdfd02c"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a106",
+   "checkId": "skeleton_break",
+   "episodeId": "696e3123eb3c1de699cccc27",
+   "frame": 2581,
+   "kind": "control",
+   "side": "left",
+   "images": [
+    "frames/audit_a106.jpg"
+   ],
+   "image_sha256s": [
+    "849c48985942dc63ff6d181033d4b985909bd0360872da252222c48c00624819"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a107",
+   "checkId": "skeleton_break",
+   "episodeId": "692ee61fb07e0e30ff1131e8",
+   "frame": 137,
+   "kind": "control",
+   "side": "left",
+   "images": [
+    "frames/audit_a107.jpg"
+   ],
+   "image_sha256s": [
+    "73dda8d4094a5f8703cfa05d5eb214b3c441a404e50cc60b06886668e4ef71ef"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a108",
+   "checkId": "skeleton_break",
+   "episodeId": "692eddda4cbe80983737fe0c",
+   "frame": 124,
+   "kind": "control",
+   "side": "left",
+   "images": [
+    "frames/audit_a108.jpg"
+   ],
+   "image_sha256s": [
+    "85a677323bceefab15e6089f1ffac4c23b784fbcff7dd8936589ac429ab3d5a0"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a109",
+   "checkId": "skeleton_break",
+   "episodeId": "696bc413bd0145c530d37056",
+   "frame": 1927,
+   "kind": "control",
+   "side": "right",
+   "images": [
+    "frames/audit_a109.jpg"
+   ],
+   "image_sha256s": [
+    "7b2eb213ab4ea62712ef1fb1e62f696bd2f184a8071acc26b4b068c767df52cc"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a110",
+   "checkId": "skeleton_break",
+   "episodeId": "696bc05575020a567fd37733",
+   "frame": 1864,
+   "kind": "control",
+   "side": "left",
+   "images": [
+    "frames/audit_a110.jpg"
+   ],
+   "image_sha256s": [
+    "83b72b9a6da56621d90ccb2a9ccad16383c2e565949e97295235b60358fb8a9f"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a111",
+   "checkId": "skeleton_break",
+   "episodeId": "696bd25986833e290580c3a1",
+   "frame": 2093,
+   "kind": "control",
+   "side": "right",
+   "images": [
+    "frames/audit_a111.jpg"
+   ],
+   "image_sha256s": [
+    "ce4191471b37fb996a872a9e464ab5067fcaebdf2aa9c5caf26d781ff7aa0543"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  },
+  {
+   "id": "a112",
+   "checkId": "skeleton_break",
+   "episodeId": "692e9e1db0d3d3c9d260691e",
+   "frame": 153,
+   "kind": "control",
+   "side": "right",
+   "images": [
+    "frames/audit_a112.jpg"
+   ],
+   "image_sha256s": [
+    "18fc2dca9403e2649d462f8661010a034bcde4844d3979e6cc88f18f94cb7d56"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  }
+ ]
+}

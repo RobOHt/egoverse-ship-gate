@@ -1,0 +1,120 @@
+{
+ "stages": [
+  {
+   "id": "bucket",
+   "label": "Reached the bucket",
+   "hours": 1829.7711030186758,
+   "ciLow": 1797.8659741659512,
+   "ciHigh": 1862.4367146134853,
+   "episodes": 102068,
+   "note": "102,068 unique recordings, counted once even when a recording sits under two prefixes. Processed episodes plus videos that never became an episode.",
+   "source": "16 Dec bucket inventory (list calls); pipeline/shipgate/funnel.py"
+  },
+  {
+   "id": "processed",
+   "label": "Processed into an episode",
+   "hours": 1589.3874480479155,
+   "ciLow": 1558.5022766533516,
+   "ciHigh": 1619.5208971015295,
+   "episodes": 93470,
+   "note": "35,726 flagship and 50,772 freeform zarr episodes, 2 recordings stored only as LeRobot datasets, and 6,976 mono episodes. Mono and LeRobot hours are exact frame counts; zarr hours are directory counts times the mean length of random draws.",
+   "source": "bucket inventory, mono _episode_index.json, LeRobot meta/info.json, 300 random zarr draws"
+  },
+  {
+   "id": "active",
+   "label": "Active in the EgoVerse database",
+   "hours": 798.4584525925926,
+   "episodes": 41617,
+   "note": "The explorer's own total for the 41,617 active Mecka rows. The random draws estimate 798 h (717 to 878 h), which agrees.",
+   "source": "estimate from the random bucket draws"
+  },
+  {
+   "id": "gate",
+   "label": "Pass the gate after dispositions",
+   "hours": 731.0786797333919,
+   "ciLow": 692.0515032498532,
+   "ciHigh": 764.7132984262112,
+   "note": "Active hours times the share of the random active batch's hours that ships after trims, splits and holds (91.6%, bootstrap over its 153 episodes).",
+   "source": "batch.json; pipeline/shipgate/gate.py"
+  }
+ ],
+ "losses": [
+  {
+   "id": "never_processed",
+   "label": "Videos that never became an episode",
+   "hours": 240.38365497076023,
+   "ciLow": 231.65932470760237,
+   "ciHigh": 250.84455497076027,
+   "note": "8,598 videos with no zarr or LeRobot copy under any prefix, measured on the 19 of 25 sampled videos that have none (mean 101 s)."
+  },
+  {
+   "id": "mono_unregistered",
+   "label": "Mono subset never registered",
+   "hours": 200.53712037037036,
+   "note": "6,976 episodes that carry Mecka's qa block; 0 of 300 random draws are active rows."
+  },
+  {
+   "id": "not_active",
+   "label": "Processed but not active (removed, replaced or never registered)",
+   "hours": 590.3918750849526,
+   "ciLow": 559.5067036903888,
+   "ciHigh": 620.5253241385667,
+   "note": "Flagship, freeform and LeRobot hours minus the active total. Mecka's README says poorer episodes were removed and replaced, and the gate's signal checks do not separate removed from kept ones."
+  },
+  {
+   "id": "held_placeholder_head_pose",
+   "label": "Held for a placeholder head pose",
+   "hours": 66.15460023845583,
+   "ciLow": 32.43975515100022,
+   "ciHigh": 105.375965259438,
+   "note": "8.3% of the random active batch's hours, held from egocentric-action deliveries."
+  },
+  {
+   "id": "trimmed_hand_out_of_view",
+   "label": "Trimmed for hands outside the image",
+   "hours": 0.7766508520715089,
+   "ciLow": 0.0,
+   "ciHigh": 1.9600427411138095,
+   "note": "Out-of-view frames plus a 0.5 s margin either side."
+  },
+  {
+   "id": "trimmed_wrist_teleport",
+   "label": "Trimmed around wrist teleports",
+   "hours": 0.07317986752041573,
+   "ciLow": 0.0,
+   "ciHigh": 0.22873414633232234,
+   "note": "Teleport frames plus a 0.5 s margin. SLAM jumps are split, which removes nothing."
+  },
+  {
+   "id": "dropped",
+   "label": "Dropped whole",
+   "hours": 0.3753419011531,
+   "ciLow": 0.0,
+   "ciHigh": 1.190854128179654,
+   "note": "Episodes whose trim would remove more than 20% of them, or that fail a verifier."
+  },
+  {
+   "id": "idle_candidates",
+   "label": "Idle candidates (review, not removed)",
+   "hours": 20.561182132349064,
+   "ciLow": 12.99753208601847,
+   "ciHigh": 29.20511554980224,
+   "note": "Strict idle spans of 2 s or more. An upper bound of unknown precision; the research audit found 0 real stalls in 2."
+  },
+  {
+   "id": "no_licence",
+   "label": "Active rows without a licence",
+   "hours": 214.70909827627418,
+   "note": "11,191 of 41,617 active Mecka rows have no licence. Hours assume those rows have the average length. Not removed by the gate."
+  }
+ ],
+ "caveats": [
+  "Zarr hours are estimates, the directory count times the mean episode length of random draws (100 flagship, 200 freeform), with bootstrap 95% intervals. Flagship is stratified, because about 3,300 flagship zarrs are full-length recordings that also sit under freeform/.",
+  "A recording can sit under two prefixes. 1,305 flagship zarrs are also freeform LeRobot datasets of the same length (equal on both sampled), and 2,000 freeform videos without a freeform episode have a flagship zarr. Counted once, the bucket holds 1830 h; the research method counted these recordings twice and reached 1938 h.",
+  "The orphan estimate rests on the 19 of 25 sampled videos that have no episode anywhere. Video file size predicts duration poorly (correlation 0.32), so it is not used.",
+  "Active hours are the explorer's own frame total for the active Mecka rows. Deleted rows are excluded by the API, so not active means not an active row.",
+  "The gate stage and the losses inside the active hours apply shares measured on the random active batch of 153 episodes to every active hour, so their intervals are wide.",
+  "Every active Mecka row carries the default evaluation values (eval_success true, eval_score -1), so the database's evaluation filters say nothing about quality.",
+  "The mono subset has no preview videos and no database rows, so its episodes cannot be audited against video."
+ ]
+}

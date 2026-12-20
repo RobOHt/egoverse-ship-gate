@@ -1,0 +1,44 @@
+# Ship spec for a delivery of egocentric manipulation episodes (EgoVerse zarr v3 format).
+# A batch ships when the one sided 95% Wilson upper bound of its critical-episode rate is at or
+# below 5%. Major rules are reported and reviewed but do not block a batch.
+id: egocentric-manipulation
+version: v1
+maxCriticalRate: 0.05
+confidence: 0.95
+method: one sided Wilson upper bound
+criticalRules:
+  - hand_out_of_view
+  - placeholder_head_pose
+  - slam_jump
+  - wrist_teleport
+  - derived_streams
+  - zero_rows
+majorRules:
+  - skeleton_break
+# Applied in this order. A frame or episode removed by an earlier rule is not counted again.
+dispositions:
+  - check: derived_streams
+    action: drop
+  - check: zero_rows
+    action: drop
+  - check: placeholder_head_pose
+    action: mark
+    detail: hold from egocentric-action deliveries
+  - check: hand_out_of_view
+    action: trim
+    marginFrames: 15
+    dropAboveShare: 0.20
+  - check: slam_jump
+    action: trim
+    mode: split
+    detail: split at the jump frame, so no action chunk spans it
+  - check: wrist_teleport
+    action: trim
+    marginFrames: 15
+  - check: skeleton_break
+    action: review
+bootstrap:
+  reps: 10000
+  seed: 20261218
+sampleSizePlanning:
+  trueRates: [0.01, 0.02, 0.03, 0.04]

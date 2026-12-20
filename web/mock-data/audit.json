@@ -1,0 +1,4588 @@
+{
+ "reviewers": [
+  {
+   "id": "claude-opus-5.5",
+   "label": "Claude Opus 5.5",
+   "kind": "model",
+   "model": "claude-opus-5-5",
+   "note": "Run headless through the Claude Code CLI with the Read tool so it can view the images. One call per item, cached on disk by the hash of prompt, images and model."
+  },
+  {
+   "id": "claude-sonnet-5.5",
+   "label": "Claude Sonnet 5.5",
+   "kind": "model",
+   "model": "claude-sonnet-5-5",
+   "note": "Same prompt and images as the other reviewer, run independently. Neither reviewer sees the other's label or whether the item was flagged."
+  }
+ ],
+ "rubric": [
+  {
+   "checkId": "hand_out_of_view",
+   "question": "Is the left or right hand visible in this frame?",
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "checkId": "placeholder_head_pose",
+   "question": "Did the camera move between these frames?",
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "checkId": "slam_jump",
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "guidance": "The frames are consecutive, just before and just after a large step in the stored head pose. A real move of that size in 1/30 s would change most of the view."
+  },
+  {
+   "checkId": "skeleton_break",
+   "question": "Does the drawn skeleton follow the hand?",
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  }
+ ],
+ "design": "For each gate check, up to 30 flagged items and up to 15 controls were drawn. A control is an unflagged frame or episode from the same generation. Items were shuffled, and the reviewers saw only the images and the rubric question, never whether an item was flagged. An item counts as a confirmed defect when both reviewers choose a defect answer.",
+ "items": [
+  {
+   "id": "a126",
+   "checkId": "skeleton_break",
+   "episodeId": "69b4b403d99f32c1d5332249",
+   "frame": 431,
+   "kind": "control",
+   "images": [
+    "frames/audit_a126.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "The skeleton follows the hand closely."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    }
+   ]
+  },
+  {
+   "id": "a123",
+   "checkId": "skeleton_break",
+   "episodeId": "6937d145f7fd86cd9fa3e9de",
+   "frame": 1258,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a123.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    }
+   ]
+  },
+  {
+   "id": "a099",
+   "checkId": "skeleton_break",
+   "episodeId": "696e8772589599cd07908c31",
+   "frame": 2849,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a099.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "The skeleton follows the hand closely."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    }
+   ]
+  },
+  {
+   "id": "a103",
+   "checkId": "skeleton_break",
+   "episodeId": "6938d11c76a6feba0bb54ea3",
+   "frame": 70,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a103.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The skeleton is stretched across the frame and does not match the hand shape."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "The skeleton is stretched across the frame and does not match the hand shape."
+    }
+   ]
+  },
+  {
+   "id": "a083",
+   "checkId": "slam_jump",
+   "episodeId": "69b5336c9e5d189b4aae8437",
+   "frame": 460,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a083_a.svg",
+    "frames/audit_a083_b.svg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The view is nearly identical, so the camera did not move 30 cm."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "The view is nearly identical, so the camera did not move 30 cm."
+    }
+   ]
+  },
+  {
+   "id": "a077",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69899e1e1ebbaaf98452b1cf",
+   "frame": 454,
+   "kind": "control",
+   "images": [
+    "frames/audit_a077_a.svg",
+    "frames/audit_a077_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, slightly",
+     "reason": "The background shifts by a few pixels to the left."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, slightly",
+     "reason": "Small but consistent shift of the objects, so the camera moved a little."
+    }
+   ]
+  },
+  {
+   "id": "a006",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692ea9c9b0d3d3c9d2606a36",
+   "frame": 110,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a006.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Not visible",
+     "reason": "No hand appears anywhere near the edge marker."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    }
+   ]
+  },
+  {
+   "id": "a139",
+   "checkId": "skeleton_break",
+   "episodeId": "6937a91b4fd1d9e40910a4c3",
+   "frame": 1559,
+   "kind": "control",
+   "images": [
+    "frames/audit_a139.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Partly",
+     "reason": "Palm joints are on the hand but two fingertips are off."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Partly",
+     "reason": "Palm joints are on the hand but two fingertips are off."
+    }
+   ]
+  },
+  {
+   "id": "a011",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69716a85a3492b577d5cab5a",
+   "frame": 2375,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a011.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Fully visible",
+     "reason": "All five fingers and the wrist are visible near the drawn joints."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Fully visible",
+     "reason": "The hand is fully inside the frame and the skeleton sits on it."
+    }
+   ]
+  },
+  {
+   "id": "a016",
+   "checkId": "hand_out_of_view",
+   "episodeId": "697271391a1a347c5b33d9c5",
+   "frame": 154,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a016.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    }
+   ]
+  },
+  {
+   "id": "a089",
+   "checkId": "slam_jump",
+   "episodeId": "693fac8bf7f6408a0aa32988",
+   "frame": 61,
+   "kind": "control",
+   "images": [
+    "frames/audit_a089_a.svg",
+    "frames/audit_a089_b.svg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The view is nearly identical, so the camera did not move 30 cm."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "The view is nearly identical, so the camera did not move 30 cm."
+    }
+   ]
+  },
+  {
+   "id": "a052",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b4b403d99f32c1d5332249",
+   "frame": 715,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a052_a.svg",
+    "frames/audit_a052_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, slightly",
+     "reason": "The background shifts by a few pixels to the left."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, slightly",
+     "reason": "The background shifts by a few pixels to the left."
+    }
+   ]
+  },
+  {
+   "id": "a118",
+   "checkId": "skeleton_break",
+   "episodeId": "692ea69aaec602a46af10589",
+   "frame": 30,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a118.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "The skeleton follows the hand closely."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    }
+   ]
+  },
+  {
+   "id": "a029",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692ea9c9b0d3d3c9d2606a36",
+   "frame": 33,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a029.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Partly visible",
+     "reason": "The wrist and palm are visible, the fingers leave the frame at the top."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Partly visible",
+     "reason": "The wrist and palm are visible, the fingers leave the frame at the top."
+    }
+   ]
+  },
+  {
+   "id": "a129",
+   "checkId": "skeleton_break",
+   "episodeId": "693fac8bf7f6408a0aa32988",
+   "frame": 1511,
+   "kind": "control",
+   "images": [
+    "frames/audit_a129.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "The skeleton is stretched across the frame and does not match the hand shape."
+    }
+   ]
+  },
+  {
+   "id": "a036",
+   "checkId": "hand_out_of_view",
+   "episodeId": "693f8c34338f16025936f776",
+   "frame": 368,
+   "kind": "control",
+   "images": [
+    "frames/audit_a036.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Fully visible",
+     "reason": "The hand is fully inside the frame and the skeleton sits on it."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Fully visible",
+     "reason": "The hand is fully inside the frame and the skeleton sits on it."
+    }
+   ]
+  },
+  {
+   "id": "a017",
+   "checkId": "hand_out_of_view",
+   "episodeId": "6a3e70b06ac9bb0442b69286",
+   "frame": 1517,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a017.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Not visible",
+     "reason": "No hand appears anywhere near the edge marker."
+    }
+   ]
+  },
+  {
+   "id": "a040",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69875c54eff9b6ba2f55085f",
+   "frame": 466,
+   "kind": "control",
+   "images": [
+    "frames/audit_a040.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Fully visible",
+     "reason": "The hand is fully inside the frame and the skeleton sits on it."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Not visible",
+     "reason": "No hand appears anywhere near the edge marker."
+    }
+   ]
+  },
+  {
+   "id": "a106",
+   "checkId": "skeleton_break",
+   "episodeId": "6a2be9b037d3d8929ed6a8be",
+   "frame": 2114,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a106.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The skeleton is stretched across the frame and does not match the hand shape."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "The hand is cut off at the edge and the drawn joints are far from it."
+    }
+   ]
+  },
+  {
+   "id": "a054",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "699204e9e3e2c7bb1056ac65",
+   "frame": 66,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a054_a.svg",
+    "frames/audit_a054_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, slightly",
+     "reason": "Small but consistent shift of the objects, so the camera moved a little."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, slightly",
+     "reason": "Small but consistent shift of the objects, so the camera moved a little."
+    }
+   ]
+  },
+  {
+   "id": "a127",
+   "checkId": "skeleton_break",
+   "episodeId": "69b4adc6f0f8027b635c76f4",
+   "frame": 2279,
+   "kind": "control",
+   "images": [
+    "frames/audit_a127.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "The skeleton follows the hand closely."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "The skeleton follows the hand closely."
+    }
+   ]
+  },
+  {
+   "id": "a107",
+   "checkId": "skeleton_break",
+   "episodeId": "69b4ae0c1cdb3cb1bcb163db",
+   "frame": 750,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a107.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The skeleton is stretched across the frame and does not match the hand shape."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "The hand is cut off at the edge and the drawn joints are far from it."
+    }
+   ]
+  },
+  {
+   "id": "a072",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696ce820c14d3f6041dd6aeb",
+   "frame": 1609,
+   "kind": "control",
+   "images": [
+    "frames/audit_a072_a.svg",
+    "frames/audit_a072_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, clearly",
+     "reason": "Objects on the table shift by more than a tenth of the frame."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, clearly",
+     "reason": "Objects on the table shift by more than a tenth of the frame."
+    }
+   ]
+  },
+  {
+   "id": "a114",
+   "checkId": "skeleton_break",
+   "episodeId": "69b1c3cf47ea4996a92d68d9",
+   "frame": 958,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a114.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "The skeleton follows the hand closely."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    }
+   ]
+  },
+  {
+   "id": "a081",
+   "checkId": "slam_jump",
+   "episodeId": "6a60e79479b2f42cb4cd4f61",
+   "frame": 778,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a081_a.svg",
+    "frames/audit_a081_b.svg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The view is nearly identical, so the camera did not move 30 cm."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "Same shelf and hand positions in both frames, a small change at most."
+    }
+   ]
+  },
+  {
+   "id": "a019",
+   "checkId": "hand_out_of_view",
+   "episodeId": "697271391a1a347c5b33d9c5",
+   "frame": 133,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a019.svg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Not visible",
+     "reason": "No hand appears anywhere near the edge marker."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Not visible",
+     "reason": "No hand appears anywhere near the edge marker."
+    }
+   ]
+  },
+  {
+   "id": "a046",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b3430d911a770c69a48f3b",
+   "frame": 1864,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a046_a.svg",
+    "frames/audit_a046_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, slightly",
+     "reason": "The background shifts by a few pixels to the left."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, clearly",
+     "reason": "Objects on the table shift by more than a tenth of the frame."
+    }
+   ]
+  },
+  {
+   "id": "a096",
+   "checkId": "skeleton_break",
+   "episodeId": "696ce820c14d3f6041dd6aeb",
+   "frame": 634,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a096.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The hand is cut off at the edge and the drawn joints are far from it."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "The skeleton is stretched across the frame and does not match the hand shape."
+    }
+   ]
+  },
+  {
+   "id": "a140",
+   "checkId": "skeleton_break",
+   "episodeId": "693b565de191270521f54a6f",
+   "frame": 1373,
+   "kind": "control",
+   "images": [
+    "frames/audit_a140.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Partly",
+     "reason": "The little finger of the skeleton stretches past the real finger."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Partly",
+     "reason": "The little finger of the skeleton stretches past the real finger."
+    }
+   ]
+  },
+  {
+   "id": "a041",
+   "checkId": "hand_out_of_view",
+   "episodeId": "6997852ca2da8258419db445",
+   "frame": 2213,
+   "kind": "control",
+   "images": [
+    "frames/audit_a041.svg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Fully visible",
+     "reason": "All five fingers and the wrist are visible near the drawn joints."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Fully visible",
+     "reason": "The hand is fully inside the frame and the skeleton sits on it."
+    }
+   ]
+  },
+  {
+   "id": "a010",
+   "checkId": "hand_out_of_view",
+   "episodeId": "6a627b41dfc6fb23182b919f",
+   "frame": 3266,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a010.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Not visible",
+     "reason": "No hand appears anywhere near the edge marker."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    }
+   ]
+  },
+  {
+   "id": "a087",
+   "checkId": "slam_jump",
+   "episodeId": "69b4bee26e1591125967e8aa",
+   "frame": 623,
+   "kind": "control",
+   "images": [
+    "frames/audit_a087_a.svg",
+    "frames/audit_a087_b.svg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "The view changes almost completely between the frames."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Cannot tell",
+     "reason": "Both frames are heavily blurred."
+    }
+   ]
+  },
+  {
+   "id": "a065",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69a69099bb4bc4f4c9d4a543",
+   "frame": 1055,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a065_a.svg",
+    "frames/audit_a065_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "No visible shift in the table edge or the objects."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, slightly",
+     "reason": "The background shifts by a few pixels to the left."
+    }
+   ]
+  },
+  {
+   "id": "a013",
+   "checkId": "hand_out_of_view",
+   "episodeId": "6a4181cb61a85ecbbbbd5775",
+   "frame": 238,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a013.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Fully visible",
+     "reason": "All five fingers and the wrist are visible near the drawn joints."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Fully visible",
+     "reason": "All five fingers and the wrist are visible near the drawn joints."
+    }
+   ]
+  },
+  {
+   "id": "a085",
+   "checkId": "slam_jump",
+   "episodeId": "6a180e9a890cb02a3e1a6db6",
+   "frame": 294,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a085_a.svg",
+    "frames/audit_a085_b.svg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Cannot tell",
+     "reason": "Both frames are heavily blurred."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Cannot tell",
+     "reason": "The frames are too dark to compare."
+    }
+   ]
+  },
+  {
+   "id": "a078",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "694768689e24e6f209910c53",
+   "frame": 1786,
+   "kind": "control",
+   "images": [
+    "frames/audit_a078_a.svg",
+    "frames/audit_a078_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, slightly",
+     "reason": "The background shifts by a few pixels to the left."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, slightly",
+     "reason": "Small but consistent shift of the objects, so the camera moved a little."
+    }
+   ]
+  },
+  {
+   "id": "a031",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696bc9032c7243cd72c85139",
+   "frame": 362,
+   "kind": "control",
+   "images": [
+    "frames/audit_a031.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Fully visible",
+     "reason": "The hand is fully inside the frame and the skeleton sits on it."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Fully visible",
+     "reason": "The hand is fully inside the frame and the skeleton sits on it."
+    }
+   ]
+  },
+  {
+   "id": "a135",
+   "checkId": "skeleton_break",
+   "episodeId": "695572fe1850fb77e1f51cf4",
+   "frame": 1474,
+   "kind": "control",
+   "images": [
+    "frames/audit_a135.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "The skeleton follows the hand closely."
+    }
+   ]
+  },
+  {
+   "id": "a128",
+   "checkId": "skeleton_break",
+   "episodeId": "69862ef2c85f30a16df05579",
+   "frame": 1645,
+   "kind": "control",
+   "images": [
+    "frames/audit_a128.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "The skeleton follows the hand closely."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    }
+   ]
+  },
+  {
+   "id": "a092",
+   "checkId": "slam_jump",
+   "episodeId": "69388f4d16f19c2ca95ae517",
+   "frame": 184,
+   "kind": "control",
+   "images": [
+    "frames/audit_a092_a.svg",
+    "frames/audit_a092_b.svg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The view is nearly identical, so the camera did not move 30 cm."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "The view is nearly identical, so the camera did not move 30 cm."
+    }
+   ]
+  },
+  {
+   "id": "a014",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69b92dedfe5dea81e8054629",
+   "frame": 2108,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a014.svg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Not visible",
+     "reason": "No hand appears anywhere near the edge marker."
+    }
+   ]
+  },
+  {
+   "id": "a120",
+   "checkId": "skeleton_break",
+   "episodeId": "69b4ace7d99f32c1d53321aa",
+   "frame": 529,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a120.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "The skeleton follows the hand closely."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "The skeleton follows the hand closely."
+    }
+   ]
+  },
+  {
+   "id": "a082",
+   "checkId": "slam_jump",
+   "episodeId": "69b5336c9e5d189b4aae8437",
+   "frame": 2192,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a082_a.svg",
+    "frames/audit_a082_b.svg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "Same shelf and hand positions in both frames, a small change at most."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "Same shelf and hand positions in both frames, a small change at most."
+    }
+   ]
+  },
+  {
+   "id": "a108",
+   "checkId": "skeleton_break",
+   "episodeId": "6967412f1b19a6eae142acd3",
+   "frame": 1841,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a108.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Partly",
+     "reason": "The little finger of the skeleton stretches past the real finger."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Partly",
+     "reason": "Palm joints are on the hand but two fingertips are off."
+    }
+   ]
+  },
+  {
+   "id": "a115",
+   "checkId": "skeleton_break",
+   "episodeId": "69b4ace7d99f32c1d53321aa",
+   "frame": 1557,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a115.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Partly",
+     "reason": "The little finger of the skeleton stretches past the real finger."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Partly",
+     "reason": "The little finger of the skeleton stretches past the real finger."
+    }
+   ]
+  },
+  {
+   "id": "a121",
+   "checkId": "skeleton_break",
+   "episodeId": "6938d11c76a6feba0bb54ea3",
+   "frame": 136,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a121.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "The skeleton follows the hand closely."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "The skeleton follows the hand closely."
+    }
+   ]
+  },
+  {
+   "id": "a018",
+   "checkId": "hand_out_of_view",
+   "episodeId": "698d14a53334513df583fc95",
+   "frame": 3015,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a018.svg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    }
+   ]
+  },
+  {
+   "id": "a105",
+   "checkId": "skeleton_break",
+   "episodeId": "6937d145f7fd86cd9fa3e9de",
+   "frame": 1233,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a105.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The skeleton is stretched across the frame and does not match the hand shape."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "The hand is cut off at the edge and the drawn joints are far from it."
+    }
+   ]
+  },
+  {
+   "id": "a069",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "6988dbcf94cf9ec8c5d312a4",
+   "frame": 997,
+   "kind": "control",
+   "images": [
+    "frames/audit_a069_a.svg",
+    "frames/audit_a069_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, clearly",
+     "reason": "The table edge moves and rotates between the frames."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, clearly",
+     "reason": "Objects on the table shift by more than a tenth of the frame."
+    }
+   ]
+  },
+  {
+   "id": "a004",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692ee7dbef7557106e6c4beb",
+   "frame": 145,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a004.svg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Not visible",
+     "reason": "No hand appears anywhere near the edge marker."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    }
+   ]
+  },
+  {
+   "id": "a102",
+   "checkId": "skeleton_break",
+   "episodeId": "6937d145f7fd86cd9fa3e9de",
+   "frame": 955,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a102.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The skeleton is stretched across the frame and does not match the hand shape."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "The skeleton is stretched across the frame and does not match the hand shape."
+    }
+   ]
+  },
+  {
+   "id": "a110",
+   "checkId": "skeleton_break",
+   "episodeId": "6937d145f7fd86cd9fa3e9de",
+   "frame": 1010,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a110.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Partly",
+     "reason": "Palm joints are on the hand but two fingertips are off."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Partly",
+     "reason": "The little finger of the skeleton stretches past the real finger."
+    }
+   ]
+  },
+  {
+   "id": "a047",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b546a4ffbcef2361fd4555",
+   "frame": 1336,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a047_a.svg",
+    "frames/audit_a047_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "No visible shift in the table edge or the objects."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, slightly",
+     "reason": "The background shifts by a few pixels to the left."
+    }
+   ]
+  },
+  {
+   "id": "a131",
+   "checkId": "skeleton_break",
+   "episodeId": "695fe3e5e6114d04698216a3",
+   "frame": 285,
+   "kind": "control",
+   "images": [
+    "frames/audit_a131.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    }
+   ]
+  },
+  {
+   "id": "a068",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "6933f85ab9ac071bc3c80de7",
+   "frame": 422,
+   "kind": "control",
+   "images": [
+    "frames/audit_a068_a.svg",
+    "frames/audit_a068_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, clearly",
+     "reason": "Objects on the table shift by more than a tenth of the frame."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, clearly",
+     "reason": "Objects on the table shift by more than a tenth of the frame."
+    }
+   ]
+  },
+  {
+   "id": "a023",
+   "checkId": "hand_out_of_view",
+   "episodeId": "6a449569fdcbbaac048c0123",
+   "frame": 1045,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a023.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Partly visible",
+     "reason": "Only the fingertips show at the edge of the frame."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Hand covering the lens",
+     "reason": "The view is blocked by a hand very close to the camera."
+    }
+   ]
+  },
+  {
+   "id": "a086",
+   "checkId": "slam_jump",
+   "episodeId": "69b3430d911a770c69a48f3b",
+   "frame": 1955,
+   "kind": "control",
+   "images": [
+    "frames/audit_a086_a.svg",
+    "frames/audit_a086_b.svg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Cannot tell",
+     "reason": "The frames are too dark to compare."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "The scene rotates strongly, consistent with a fast head turn."
+    }
+   ]
+  },
+  {
+   "id": "a008",
+   "checkId": "hand_out_of_view",
+   "episodeId": "6970ea1340dfe8ecedbf84bf",
+   "frame": 2408,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a008.svg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Not visible",
+     "reason": "No hand appears anywhere near the edge marker."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    }
+   ]
+  },
+  {
+   "id": "a056",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "6984bab7655b7ac12078143b",
+   "frame": 1313,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a056_a.svg",
+    "frames/audit_a056_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, slightly",
+     "reason": "The background shifts by a few pixels to the left."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, slightly",
+     "reason": "Small but consistent shift of the objects, so the camera moved a little."
+    }
+   ]
+  },
+  {
+   "id": "a066",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b92dedfe5dea81e8054629",
+   "frame": 2011,
+   "kind": "control",
+   "images": [
+    "frames/audit_a066_a.svg",
+    "frames/audit_a066_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, clearly",
+     "reason": "Objects on the table shift by more than a tenth of the frame."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, clearly",
+     "reason": "The table edge moves and rotates between the frames."
+    }
+   ]
+  },
+  {
+   "id": "a035",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69b5f3a66637d0b3b768c8d5",
+   "frame": 1266,
+   "kind": "control",
+   "images": [
+    "frames/audit_a035.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Fully visible",
+     "reason": "The hand is fully inside the frame and the skeleton sits on it."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Fully visible",
+     "reason": "All five fingers and the wrist are visible near the drawn joints."
+    }
+   ]
+  },
+  {
+   "id": "a079",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "6947563b7e72468287eebff3",
+   "frame": 2210,
+   "kind": "control",
+   "images": [
+    "frames/audit_a079_a.svg",
+    "frames/audit_a079_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, slightly",
+     "reason": "Small but consistent shift of the objects, so the camera moved a little."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, clearly",
+     "reason": "The table edge moves and rotates between the frames."
+    }
+   ]
+  },
+  {
+   "id": "a132",
+   "checkId": "skeleton_break",
+   "episodeId": "698b68aea14e75f645cd31d7",
+   "frame": 129,
+   "kind": "control",
+   "images": [
+    "frames/audit_a132.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "The skeleton follows the hand closely."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "The skeleton follows the hand closely."
+    }
+   ]
+  },
+  {
+   "id": "a064",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b51087cf7413b53d1929cf",
+   "frame": 241,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a064_a.svg",
+    "frames/audit_a064_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The background is identical in both frames."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, slightly",
+     "reason": "Small but consistent shift of the objects, so the camera moved a little."
+    }
+   ]
+  },
+  {
+   "id": "a136",
+   "checkId": "skeleton_break",
+   "episodeId": "6997852ca2da8258419db445",
+   "frame": 1035,
+   "kind": "control",
+   "images": [
+    "frames/audit_a136.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "The skeleton follows the hand closely."
+    }
+   ]
+  },
+  {
+   "id": "a098",
+   "checkId": "skeleton_break",
+   "episodeId": "6a2be9b037d3d8929ed6a8be",
+   "frame": 1209,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a098.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The skeleton is stretched across the frame and does not match the hand shape."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "The hand is cut off at the edge and the drawn joints are far from it."
+    }
+   ]
+  },
+  {
+   "id": "a038",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69b4aa4d2127166166f18bc1",
+   "frame": 973,
+   "kind": "control",
+   "images": [
+    "frames/audit_a038.svg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Fully visible",
+     "reason": "The hand is fully inside the frame and the skeleton sits on it."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Fully visible",
+     "reason": "All five fingers and the wrist are visible near the drawn joints."
+    }
+   ]
+  },
+  {
+   "id": "a039",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69b5336c9e5d189b4aae8437",
+   "frame": 783,
+   "kind": "control",
+   "images": [
+    "frames/audit_a039.svg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Fully visible",
+     "reason": "All five fingers and the wrist are visible near the drawn joints."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Fully visible",
+     "reason": "The hand is fully inside the frame and the skeleton sits on it."
+    }
+   ]
+  },
+  {
+   "id": "a003",
+   "checkId": "hand_out_of_view",
+   "episodeId": "695447f9a9a0485f7ccbb533",
+   "frame": 184,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a003.svg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Not visible",
+     "reason": "No hand appears anywhere near the edge marker."
+    }
+   ]
+  },
+  {
+   "id": "a055",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "698adf58a1c050f79548ece4",
+   "frame": 918,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a055_a.svg",
+    "frames/audit_a055_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, slightly",
+     "reason": "The background shifts by a few pixels to the left."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, slightly",
+     "reason": "The background shifts by a few pixels to the left."
+    }
+   ]
+  },
+  {
+   "id": "a005",
+   "checkId": "hand_out_of_view",
+   "episodeId": "694278c85591401cef38163f",
+   "frame": 335,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a005.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Not visible",
+     "reason": "No hand appears anywhere near the edge marker."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    }
+   ]
+  },
+  {
+   "id": "a080",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "6981f34bbef35cabbaac8881",
+   "frame": 2017,
+   "kind": "control",
+   "images": [
+    "frames/audit_a080_a.svg",
+    "frames/audit_a080_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "No visible shift in the table edge or the objects."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "No visible shift in the table edge or the objects."
+    }
+   ]
+  },
+  {
+   "id": "a025",
+   "checkId": "hand_out_of_view",
+   "episodeId": "6932e2967a8a8a2adfadd90c",
+   "frame": 1580,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a025.svg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Partly visible",
+     "reason": "Only the fingertips show at the edge of the frame."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Hand covering the lens",
+     "reason": "A blurred skin-toned shape fills most of the frame, consistent with a hand over the lens."
+    }
+   ]
+  },
+  {
+   "id": "a028",
+   "checkId": "hand_out_of_view",
+   "episodeId": "698d14a53334513df583fc95",
+   "frame": 1590,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a028.svg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Partly visible",
+     "reason": "The wrist and palm are visible, the fingers leave the frame at the top."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Partly visible",
+     "reason": "Only the fingertips show at the edge of the frame."
+    }
+   ]
+  },
+  {
+   "id": "a130",
+   "checkId": "skeleton_break",
+   "episodeId": "69785794530b2d92803056ff",
+   "frame": 1687,
+   "kind": "control",
+   "images": [
+    "frames/audit_a130.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    }
+   ]
+  },
+  {
+   "id": "a021",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692ea8122fa9ba56c08f818c",
+   "frame": 62,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a021.svg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Hand covering the lens",
+     "reason": "The view is blocked by a hand very close to the camera."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Hand covering the lens",
+     "reason": "A blurred skin-toned shape fills most of the frame, consistent with a hand over the lens."
+    }
+   ]
+  },
+  {
+   "id": "a007",
+   "checkId": "hand_out_of_view",
+   "episodeId": "6a3e70b06ac9bb0442b69286",
+   "frame": 1647,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a007.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    }
+   ]
+  },
+  {
+   "id": "a058",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696bc3982a9a68766920de00",
+   "frame": 103,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a058_a.svg",
+    "frames/audit_a058_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, clearly",
+     "reason": "Objects on the table shift by more than a tenth of the frame."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, clearly",
+     "reason": "Objects on the table shift by more than a tenth of the frame."
+    }
+   ]
+  },
+  {
+   "id": "a012",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692ee089952b26f4cc71a4c4",
+   "frame": 103,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a012.svg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    }
+   ]
+  },
+  {
+   "id": "a062",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "6984bab7655b7ac12078143b",
+   "frame": 641,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a062_a.svg",
+    "frames/audit_a062_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "No visible shift in the table edge or the objects."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "The background is identical in both frames."
+    }
+   ]
+  },
+  {
+   "id": "a101",
+   "checkId": "skeleton_break",
+   "episodeId": "69b1c3cf47ea4996a92d68d9",
+   "frame": 1750,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a101.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The skeleton is stretched across the frame and does not match the hand shape."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "The skeleton follows the hand closely."
+    }
+   ]
+  },
+  {
+   "id": "a100",
+   "checkId": "skeleton_break",
+   "episodeId": "695daa2f77b2fd582e55f359",
+   "frame": 522,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a100.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The hand is cut off at the edge and the drawn joints are far from it."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "The skeleton is stretched across the frame and does not match the hand shape."
+    }
+   ]
+  },
+  {
+   "id": "a022",
+   "checkId": "hand_out_of_view",
+   "episodeId": "695c360d6464329f011e81c6",
+   "frame": 817,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a022.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Hand covering the lens",
+     "reason": "The view is blocked by a hand very close to the camera."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Hand covering the lens",
+     "reason": "A blurred skin-toned shape fills most of the frame, consistent with a hand over the lens."
+    }
+   ]
+  },
+  {
+   "id": "a117",
+   "checkId": "skeleton_break",
+   "episodeId": "6970ea1340dfe8ecedbf84bf",
+   "frame": 2299,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a117.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The hand is cut off at the edge and the drawn joints are far from it."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "The hand is cut off at the edge and the drawn joints are far from it."
+    }
+   ]
+  },
+  {
+   "id": "a104",
+   "checkId": "skeleton_break",
+   "episodeId": "692ea306dbc4294a49cc7226",
+   "frame": 45,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a104.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The hand is cut off at the edge and the drawn joints are far from it."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "The skeleton is stretched across the frame and does not match the hand shape."
+    }
+   ]
+  },
+  {
+   "id": "a071",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "695fe3e5e6114d04698216a3",
+   "frame": 256,
+   "kind": "control",
+   "images": [
+    "frames/audit_a071_a.svg",
+    "frames/audit_a071_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, slightly",
+     "reason": "The background shifts by a few pixels to the left."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, clearly",
+     "reason": "Objects on the table shift by more than a tenth of the frame."
+    }
+   ]
+  },
+  {
+   "id": "a063",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696bc9032c7243cd72c85139",
+   "frame": 2135,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a063_a.svg",
+    "frames/audit_a063_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, slightly",
+     "reason": "Small but consistent shift of the objects, so the camera moved a little."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "No visible shift in the table edge or the objects."
+    }
+   ]
+  },
+  {
+   "id": "a097",
+   "checkId": "skeleton_break",
+   "episodeId": "6937d145f7fd86cd9fa3e9de",
+   "frame": 924,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a097.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The skeleton is stretched across the frame and does not match the hand shape."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    }
+   ]
+  },
+  {
+   "id": "a049",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b4b403d99f32c1d5332249",
+   "frame": 1848,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a049_a.svg",
+    "frames/audit_a049_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, slightly",
+     "reason": "Small but consistent shift of the objects, so the camera moved a little."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, slightly",
+     "reason": "Small but consistent shift of the objects, so the camera moved a little."
+    }
+   ]
+  },
+  {
+   "id": "a090",
+   "checkId": "slam_jump",
+   "episodeId": "6988cc9fcb41e14af36b8607",
+   "frame": 3451,
+   "kind": "control",
+   "images": [
+    "frames/audit_a090_a.svg",
+    "frames/audit_a090_b.svg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The view is nearly identical, so the camera did not move 30 cm."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "The view is nearly identical, so the camera did not move 30 cm."
+    }
+   ]
+  },
+  {
+   "id": "a059",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b49bf4827f8909e882675a",
+   "frame": 1902,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a059_a.svg",
+    "frames/audit_a059_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, clearly",
+     "reason": "The table edge moves and rotates between the frames."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, clearly",
+     "reason": "The table edge moves and rotates between the frames."
+    }
+   ]
+  },
+  {
+   "id": "a134",
+   "checkId": "skeleton_break",
+   "episodeId": "694d5b06324e3e034261701a",
+   "frame": 502,
+   "kind": "control",
+   "images": [
+    "frames/audit_a134.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    }
+   ]
+  },
+  {
+   "id": "a133",
+   "checkId": "skeleton_break",
+   "episodeId": "69b49bf4827f8909e882675a",
+   "frame": 971,
+   "kind": "control",
+   "images": [
+    "frames/audit_a133.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "The skeleton follows the hand closely."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Partly",
+     "reason": "The little finger of the skeleton stretches past the real finger."
+    }
+   ]
+  },
+  {
+   "id": "a116",
+   "checkId": "skeleton_break",
+   "episodeId": "69590ff39a5c17d13752fc91",
+   "frame": 190,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a116.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Partly",
+     "reason": "The little finger of the skeleton stretches past the real finger."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Partly",
+     "reason": "The little finger of the skeleton stretches past the real finger."
+    }
+   ]
+  },
+  {
+   "id": "a073",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "6973021473eb6661306ee486",
+   "frame": 1512,
+   "kind": "control",
+   "images": [
+    "frames/audit_a073_a.svg",
+    "frames/audit_a073_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, clearly",
+     "reason": "Objects on the table shift by more than a tenth of the frame."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, clearly",
+     "reason": "The table edge moves and rotates between the frames."
+    }
+   ]
+  },
+  {
+   "id": "a124",
+   "checkId": "skeleton_break",
+   "episodeId": "6a61ef4a084a8837e7c334f6",
+   "frame": 1978,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a124.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "The hand is cut off at the edge and the drawn joints are far from it."
+    }
+   ]
+  },
+  {
+   "id": "a027",
+   "checkId": "hand_out_of_view",
+   "episodeId": "6a3e70b06ac9bb0442b69286",
+   "frame": 394,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a027.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Partly visible",
+     "reason": "The wrist and palm are visible, the fingers leave the frame at the top."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Partly visible",
+     "reason": "The wrist and palm are visible, the fingers leave the frame at the top."
+    }
+   ]
+  },
+  {
+   "id": "a138",
+   "checkId": "skeleton_break",
+   "episodeId": "697968ca414987b4312a272a",
+   "frame": 731,
+   "kind": "control",
+   "images": [
+    "frames/audit_a138.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    }
+   ]
+  },
+  {
+   "id": "a070",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "6972158fc0cf0ce5908431b7",
+   "frame": 282,
+   "kind": "control",
+   "images": [
+    "frames/audit_a070_a.svg",
+    "frames/audit_a070_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, clearly",
+     "reason": "Objects on the table shift by more than a tenth of the frame."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, clearly",
+     "reason": "Objects on the table shift by more than a tenth of the frame."
+    }
+   ]
+  },
+  {
+   "id": "a061",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696dd11f4d2f71b8d51ea3d9",
+   "frame": 1839,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a061_a.svg",
+    "frames/audit_a061_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The background is identical in both frames."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "No visible shift in the table edge or the objects."
+    }
+   ]
+  },
+  {
+   "id": "a050",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b5909aacb24cf31692ea07",
+   "frame": 628,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a050_a.svg",
+    "frames/audit_a050_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, slightly",
+     "reason": "Small but consistent shift of the objects, so the camera moved a little."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, slightly",
+     "reason": "Small but consistent shift of the objects, so the camera moved a little."
+    }
+   ]
+  },
+  {
+   "id": "a084",
+   "checkId": "slam_jump",
+   "episodeId": "6a60e79479b2f42cb4cd4f61",
+   "frame": 1008,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a084_a.svg",
+    "frames/audit_a084_b.svg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "Same shelf and hand positions in both frames, a small change at most."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "Same shelf and hand positions in both frames, a small change at most."
+    }
+   ]
+  },
+  {
+   "id": "a020",
+   "checkId": "hand_out_of_view",
+   "episodeId": "6a3e70b06ac9bb0442b69286",
+   "frame": 1209,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a020.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Fully visible",
+     "reason": "All five fingers and the wrist are visible near the drawn joints."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Not visible",
+     "reason": "No hand appears anywhere near the edge marker."
+    }
+   ]
+  },
+  {
+   "id": "a094",
+   "checkId": "slam_jump",
+   "episodeId": "694d5b06324e3e034261701a",
+   "frame": 421,
+   "kind": "control",
+   "images": [
+    "frames/audit_a094_a.svg",
+    "frames/audit_a094_b.svg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Cannot tell",
+     "reason": "The frames are too dark to compare."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Cannot tell",
+     "reason": "Both frames are heavily blurred."
+    }
+   ]
+  },
+  {
+   "id": "a042",
+   "checkId": "hand_out_of_view",
+   "episodeId": "6948a842ee010bb9b10a3083",
+   "frame": 2523,
+   "kind": "control",
+   "images": [
+    "frames/audit_a042.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Partly visible",
+     "reason": "The wrist and palm are visible, the fingers leave the frame at the top."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Fully visible",
+     "reason": "The hand is fully inside the frame and the skeleton sits on it."
+    }
+   ]
+  },
+  {
+   "id": "a074",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "6977ddca02c8861885f8b048",
+   "frame": 2949,
+   "kind": "control",
+   "images": [
+    "frames/audit_a074_a.svg",
+    "frames/audit_a074_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, clearly",
+     "reason": "Objects on the table shift by more than a tenth of the frame."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "No visible shift in the table edge or the objects."
+    }
+   ]
+  },
+  {
+   "id": "a026",
+   "checkId": "hand_out_of_view",
+   "episodeId": "6a4181cb61a85ecbbbbd5775",
+   "frame": 492,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a026.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Partly visible",
+     "reason": "The wrist and palm are visible, the fingers leave the frame at the top."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Partly visible",
+     "reason": "Only the fingertips show at the edge of the frame."
+    }
+   ]
+  },
+  {
+   "id": "a033",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69862ef2c85f30a16df05579",
+   "frame": 672,
+   "kind": "control",
+   "images": [
+    "frames/audit_a033.svg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Fully visible",
+     "reason": "The hand is fully inside the frame and the skeleton sits on it."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Fully visible",
+     "reason": "All five fingers and the wrist are visible near the drawn joints."
+    }
+   ]
+  },
+  {
+   "id": "a043",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69a6c1d1c47b9e04b4551184",
+   "frame": 72,
+   "kind": "control",
+   "images": [
+    "frames/audit_a043.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Partly visible",
+     "reason": "Only the fingertips show at the edge of the frame."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Partly visible",
+     "reason": "Only the fingertips show at the edge of the frame."
+    }
+   ]
+  },
+  {
+   "id": "a076",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69ac280baa9dd4ac3f18272b",
+   "frame": 1115,
+   "kind": "control",
+   "images": [
+    "frames/audit_a076_a.svg",
+    "frames/audit_a076_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, slightly",
+     "reason": "Small but consistent shift of the objects, so the camera moved a little."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, slightly",
+     "reason": "Small but consistent shift of the objects, so the camera moved a little."
+    }
+   ]
+  },
+  {
+   "id": "a051",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "698ef76df854055c5a58b8f6",
+   "frame": 1464,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a051_a.svg",
+    "frames/audit_a051_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, slightly",
+     "reason": "The background shifts by a few pixels to the left."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, slightly",
+     "reason": "The background shifts by a few pixels to the left."
+    }
+   ]
+  },
+  {
+   "id": "a125",
+   "checkId": "skeleton_break",
+   "episodeId": "69b4ace7d99f32c1d53321aa",
+   "frame": 72,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a125.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    }
+   ]
+  },
+  {
+   "id": "a109",
+   "checkId": "skeleton_break",
+   "episodeId": "692ea8122fa9ba56c08f818c",
+   "frame": 31,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a109.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Partly",
+     "reason": "Palm joints are on the hand but two fingertips are off."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Partly",
+     "reason": "The little finger of the skeleton stretches past the real finger."
+    }
+   ]
+  },
+  {
+   "id": "a030",
+   "checkId": "hand_out_of_view",
+   "episodeId": "6a3fbcb98be67e3003cd25a6",
+   "frame": 1613,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a030.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Fully visible",
+     "reason": "All five fingers and the wrist are visible near the drawn joints."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    }
+   ]
+  },
+  {
+   "id": "a122",
+   "checkId": "skeleton_break",
+   "episodeId": "692ea306dbc4294a49cc7226",
+   "frame": 91,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a122.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "The skeleton follows the hand closely."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "The skeleton follows the hand closely."
+    }
+   ]
+  },
+  {
+   "id": "a113",
+   "checkId": "skeleton_break",
+   "episodeId": "692ea69aaec602a46af10589",
+   "frame": 45,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a113.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "The skeleton follows the hand closely."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Partly",
+     "reason": "The little finger of the skeleton stretches past the real finger."
+    }
+   ]
+  },
+  {
+   "id": "a119",
+   "checkId": "skeleton_break",
+   "episodeId": "6a2be9b037d3d8929ed6a8be",
+   "frame": 2449,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a119.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    }
+   ]
+  },
+  {
+   "id": "a045",
+   "checkId": "hand_out_of_view",
+   "episodeId": "694768689e24e6f209910c53",
+   "frame": 674,
+   "kind": "control",
+   "images": [
+    "frames/audit_a045.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    }
+   ]
+  },
+  {
+   "id": "a091",
+   "checkId": "slam_jump",
+   "episodeId": "692ea8122fa9ba56c08f818c",
+   "frame": 46,
+   "kind": "control",
+   "images": [
+    "frames/audit_a091_a.svg",
+    "frames/audit_a091_b.svg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The view is nearly identical, so the camera did not move 30 cm."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "The view is nearly identical, so the camera did not move 30 cm."
+    }
+   ]
+  },
+  {
+   "id": "a067",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69a73c024f32f9d1b48a797a",
+   "frame": 49,
+   "kind": "control",
+   "images": [
+    "frames/audit_a067_a.svg",
+    "frames/audit_a067_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, clearly",
+     "reason": "The table edge moves and rotates between the frames."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, slightly",
+     "reason": "Small but consistent shift of the objects, so the camera moved a little."
+    }
+   ]
+  },
+  {
+   "id": "a034",
+   "checkId": "hand_out_of_view",
+   "episodeId": "693fac8bf7f6408a0aa32988",
+   "frame": 252,
+   "kind": "control",
+   "images": [
+    "frames/audit_a034.svg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Fully visible",
+     "reason": "All five fingers and the wrist are visible near the drawn joints."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Fully visible",
+     "reason": "The hand is fully inside the frame and the skeleton sits on it."
+    }
+   ]
+  },
+  {
+   "id": "a060",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69ba00995ce896083ab0d6fe",
+   "frame": 1444,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a060_a.svg",
+    "frames/audit_a060_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "No visible shift in the table edge or the objects."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "The background is identical in both frames."
+    }
+   ]
+  },
+  {
+   "id": "a137",
+   "checkId": "skeleton_break",
+   "episodeId": "69ac280baa9dd4ac3f18272b",
+   "frame": 140,
+   "kind": "control",
+   "images": [
+    "frames/audit_a137.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The hand is cut off at the edge and the drawn joints are far from it."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Partly",
+     "reason": "Palm joints are on the hand but two fingertips are off."
+    }
+   ]
+  },
+  {
+   "id": "a057",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696bc9032c7243cd72c85139",
+   "frame": 1278,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a057_a.svg",
+    "frames/audit_a057_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, slightly",
+     "reason": "The background shifts by a few pixels to the left."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, slightly",
+     "reason": "The background shifts by a few pixels to the left."
+    }
+   ]
+  },
+  {
+   "id": "a024",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69b92dedfe5dea81e8054629",
+   "frame": 2638,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a024.svg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Hand covering the lens",
+     "reason": "A blurred skin-toned shape fills most of the frame, consistent with a hand over the lens."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Hand covering the lens",
+     "reason": "A blurred skin-toned shape fills most of the frame, consistent with a hand over the lens."
+    }
+   ]
+  },
+  {
+   "id": "a032",
+   "checkId": "hand_out_of_view",
+   "episodeId": "699d040eeef4ba5df7fd0890",
+   "frame": 601,
+   "kind": "control",
+   "images": [
+    "frames/audit_a032.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Fully visible",
+     "reason": "The hand is fully inside the frame and the skeleton sits on it."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Fully visible",
+     "reason": "The hand is fully inside the frame and the skeleton sits on it."
+    }
+   ]
+  },
+  {
+   "id": "a093",
+   "checkId": "slam_jump",
+   "episodeId": "69b51087cf7413b53d1929cf",
+   "frame": 32,
+   "kind": "control",
+   "images": [
+    "frames/audit_a093_a.svg",
+    "frames/audit_a093_b.svg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes",
+     "reason": "The view changes almost completely between the frames."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "The scene rotates strongly, consistent with a fast head turn."
+    }
+   ]
+  },
+  {
+   "id": "a044",
+   "checkId": "hand_out_of_view",
+   "episodeId": "6995494907b20867f37d7be1",
+   "frame": 3063,
+   "kind": "control",
+   "images": [
+    "frames/audit_a044.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Partly visible",
+     "reason": "The wrist and palm are visible, the fingers leave the frame at the top."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Hand covering the lens",
+     "reason": "The view is blocked by a hand very close to the camera."
+    }
+   ]
+  },
+  {
+   "id": "a009",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692ee089952b26f4cc71a4c4",
+   "frame": 40,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a009.svg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Not visible",
+     "reason": "No hand appears anywhere near the edge marker."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    }
+   ]
+  },
+  {
+   "id": "a048",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "698ef76df854055c5a58b8f6",
+   "frame": 1491,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a048_a.svg",
+    "frames/audit_a048_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, slightly",
+     "reason": "Small but consistent shift of the objects, so the camera moved a little."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, slightly",
+     "reason": "Small but consistent shift of the objects, so the camera moved a little."
+    }
+   ]
+  },
+  {
+   "id": "a088",
+   "checkId": "slam_jump",
+   "episodeId": "6959500fde738a261d85b2c5",
+   "frame": 1483,
+   "kind": "control",
+   "images": [
+    "frames/audit_a088_a.svg",
+    "frames/audit_a088_b.svg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "No",
+     "reason": "The view is nearly identical, so the camera did not move 30 cm."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "No",
+     "reason": "The view is nearly identical, so the camera did not move 30 cm."
+    }
+   ]
+  },
+  {
+   "id": "a053",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b4aa4d2127166166f18bc1",
+   "frame": 1893,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a053_a.svg",
+    "frames/audit_a053_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, slightly",
+     "reason": "The background shifts by a few pixels to the left."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, slightly",
+     "reason": "Small but consistent shift of the objects, so the camera moved a little."
+    }
+   ]
+  },
+  {
+   "id": "a015",
+   "checkId": "hand_out_of_view",
+   "episodeId": "698d14a53334513df583fc95",
+   "frame": 109,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a015.svg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Not visible",
+     "reason": "No hand appears anywhere near the edge marker."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    }
+   ]
+  },
+  {
+   "id": "a002",
+   "checkId": "hand_out_of_view",
+   "episodeId": "694462f3da4c4ba9a7d87151",
+   "frame": 1154,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a002.svg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Fully visible",
+     "reason": "All five fingers and the wrist are visible near the drawn joints."
+    }
+   ]
+  },
+  {
+   "id": "a111",
+   "checkId": "skeleton_break",
+   "episodeId": "69590ff39a5c17d13752fc91",
+   "frame": 167,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a111.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Partly",
+     "reason": "The little finger of the skeleton stretches past the real finger."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Partly",
+     "reason": "The little finger of the skeleton stretches past the real finger."
+    }
+   ]
+  },
+  {
+   "id": "a001",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69b92dedfe5dea81e8054629",
+   "frame": 1950,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a001.svg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Not visible",
+     "reason": "The projected joints fall beyond the image edge and no hand is visible in the frame."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Not visible",
+     "reason": "No hand appears anywhere near the edge marker."
+    }
+   ]
+  },
+  {
+   "id": "a095",
+   "checkId": "slam_jump",
+   "episodeId": "6973021473eb6661306ee486",
+   "frame": 302,
+   "kind": "control",
+   "images": [
+    "frames/audit_a095_a.svg",
+    "frames/audit_a095_b.svg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Cannot tell",
+     "reason": "The frames are too dark to compare."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Cannot tell",
+     "reason": "Both frames are heavily blurred."
+    }
+   ]
+  },
+  {
+   "id": "a075",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "695719b8fe85c64371fc2ac8",
+   "frame": 1503,
+   "kind": "control",
+   "images": [
+    "frames/audit_a075_a.svg",
+    "frames/audit_a075_b.svg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Yes, clearly",
+     "reason": "Objects on the table shift by more than a tenth of the frame."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes, slightly",
+     "reason": "The background shifts by a few pixels to the left."
+    }
+   ]
+  },
+  {
+   "id": "a112",
+   "checkId": "skeleton_break",
+   "episodeId": "69b4ae0c1cdb3cb1bcb163db",
+   "frame": 1562,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a112.svg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Partly",
+     "reason": "The little finger of the skeleton stretches past the real finger."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Yes",
+     "reason": "Every finger of the skeleton lies on the visible hand."
+    }
+   ]
+  },
+  {
+   "id": "a037",
+   "checkId": "hand_out_of_view",
+   "episodeId": "693425692420087a34773d38",
+   "frame": 205,
+   "kind": "control",
+   "images": [
+    "frames/audit_a037.svg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "claude-opus-5.5",
+     "label": "Fully visible",
+     "reason": "All five fingers and the wrist are visible near the drawn joints."
+    },
+    {
+     "reviewer": "claude-sonnet-5.5",
+     "label": "Fully visible",
+     "reason": "All five fingers and the wrist are visible near the drawn joints."
+    }
+   ]
+  }
+ ]
+}

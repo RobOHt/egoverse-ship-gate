@@ -1,0 +1,62 @@
+{
+ "episodes": 144,
+ "fields": [
+  {
+   "field": "max_cam_step_m",
+   "definition": "largest frame to frame head translation",
+   "matched": 144,
+   "maxAbsDiff": 0
+  },
+  {
+   "field": "max_cam_rot_deg",
+   "definition": "largest frame to frame head rotation, as a geodesic angle",
+   "matched": 144,
+   "maxAbsDiff": 2.842e-14
+  },
+  {
+   "field": "max_wrist_step_m",
+   "definition": "largest frame to frame move of keypoint 0 over both hands",
+   "matched": 144,
+   "maxAbsDiff": 0
+  },
+  {
+   "field": "zero_hand_frames",
+   "definition": "frames where either hand's keypoints are all zero",
+   "matched": 144,
+   "maxAbsDiff": 0
+  },
+  {
+   "field": "frozen_cam_frames",
+   "definition": "frames whose head pose exactly repeats the previous frame",
+   "matched": 144,
+   "maxAbsDiff": 0
+  },
+  {
+   "field": "glitch_frames",
+   "definition": "frames where the head moves more than 0.05 m or turns more than 10 degrees in one frame, the only exact match among 1,006 rule variants",
+   "matched": 144,
+   "maxAbsDiff": 0
+  }
+ ],
+ "blindSpots": [
+  {
+   "title": "The glitch rule never looks at the hands",
+   "detail": "A wrist teleport is recorded in max_wrist_step_m but not counted in glitch_frames."
+  },
+  {
+   "title": "zero_hand_frames cannot fire",
+   "detail": "The pipeline fills a lost hand instead of leaving it empty, so the field is 0 on all 6,976 mono episodes."
+  },
+  {
+   "title": "No QA on the registered episodes",
+   "detail": "The block exists only on mono episodes, which are not in the database. The 41,617 active flagship and freeform rows carry no QA fields."
+  }
+ ],
+ "indexStats": {
+  "episodes": 6976,
+  "hours": 200.54,
+  "glitchNonzero": 1671,
+  "zeroHandNonzero": 0,
+  "frozenCamNonzero": 0
+ }
+}

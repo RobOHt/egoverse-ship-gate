@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.cache/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+test-results/
+playwright-report/
+pipeline/.work/
+*.egg-info/

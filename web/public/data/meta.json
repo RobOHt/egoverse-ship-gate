@@ -1,0 +1,73 @@
+{
+ "generatedAt": "2026-12-20T19:49:00Z",
+ "dataset": {
+  "name": "EgoVerse",
+  "lab": "mecka",
+  "license": "CC BY-SA 4.0",
+  "sources": [
+   {
+    "label": "EgoVerse repository (GaTech-RL2/EgoVerse)",
+    "url": "https://github.com/GaTech-RL2/EgoVerse"
+   },
+   {
+    "label": "Egoverse Explorer by Mecka",
+    "url": "https://partners.mecka.ai/egoverse"
+   },
+   {
+    "label": "EgoVerse data contributor guide",
+    "url": "https://github.com/GaTech-RL2/EgoVerse/blob/main/CONTRIBUTING_DATA.md"
+   },
+   {
+    "label": "CC BY-SA 4.0 licence",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   }
+  ]
+ },
+ "snapshot": {
+  "bucketListedAt": "2026-12-16",
+  "workbenchQueriedAt": "2026-12-18T17:32:00Z"
+ },
+ "sample": {
+  "total": 493,
+  "byGeneration": {
+   "current": 296,
+   "legacy": 53,
+   "mono": 144
+  },
+  "activeInDb": 202,
+  "randomActiveBatch": 153,
+  "description": "493 of Mecka's processed EgoVerse episodes. 49 are spread over the explorer listing, 200 freeform and 100 flagship directories were drawn at random from the bucket with seed 7, and 144 mono episodes are the 34 with the largest stored qa values plus 110 drawn at random."
+ },
+ "headlines": [
+  {
+   "id": "coverage",
+   "looksPerfect": "Hand tracking coverage",
+   "looksPerfectValue": "100% on all 440 current and mono episodes",
+   "source": "zarr arrays, no empty hand row in any current or mono episode",
+   "reality": "A hand with full keypoints projects entirely outside the camera image in 47 of 440 episodes, 23 of them on more than 1% of frames. Some are filled hands, and some are a hand covering the lens at the end of a clip.",
+   "realityValue": "47 of 440 episodes",
+   "checkId": "hand_out_of_view",
+   "exampleEpisodeId": "692ee089952b26f4cc71a4c4"
+  },
+  {
+   "id": "mecka_qa",
+   "looksPerfect": "Mecka's QA, zero_hand_frames",
+   "looksPerfectValue": "0 on all 6,976 mono episodes",
+   "source": "the qa block stored on every mono episode",
+   "reality": "The field cannot fire, because the pipeline fills lost hands. glitch_frames ignores the hands, since it reproduces exactly as a head step over 5 cm or 10 degrees.",
+   "realityValue": "6 of 6 fields reproduced on 144 of 144 episodes",
+   "checkId": "mecka_qa",
+   "exampleEpisodeId": "6a180e9a890cb02a3e1a6db6"
+  },
+  {
+   "id": "validator",
+   "looksPerfect": "The EgoVerse validator",
+   "looksPerfectValue": "passes all 296 current episodes",
+   "source": "egomimic/rldb/zarr/validate.py",
+   "reality": "20 of 296 current episodes store one constant placeholder head pose on every frame, and 17 of them are active in the database.",
+   "realityValue": "20 of 296 (6.8%, 4.4% to 10.2%)",
+   "checkId": "placeholder_head_pose",
+   "exampleEpisodeId": "696bc3982a9a68766920de00"
+  }
+ ]
+}

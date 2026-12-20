@@ -1,0 +1,154 @@
+{
+  "attributes": {
+    "embodiment": "human_bimanual",
+    "total_frames": 300,
+    "fps": 30,
+    "task_name": "hang_clothes",
+    "task_description": "Hanging laundry items on a portable drying rack using clothes hangers.",
+    "features": {
+      "left.obs_ee_pose": {
+        "dtype": "float64",
+        "shape": [
+          7
+        ],
+        "names": [
+          "dim_0"
+        ]
+      },
+      "right.obs_ee_pose": {
+        "dtype": "float64",
+        "shape": [
+          7
+        ],
+        "names": [
+          "dim_0"
+        ]
+      },
+      "left.obs_wrist_pose": {
+        "dtype": "float64",
+        "shape": [
+          7
+        ],
+        "names": [
+          "dim_0"
+        ]
+      },
+      "right.obs_wrist_pose": {
+        "dtype": "float64",
+        "shape": [
+          7
+        ],
+        "names": [
+          "dim_0"
+        ]
+      },
+      "left.obs_keypoints": {
+        "dtype": "float64",
+        "shape": [
+          63
+        ],
+        "names": [
+          "dim_0"
+        ]
+      },
+      "right.obs_keypoints": {
+        "dtype": "float64",
+        "shape": [
+          63
+        ],
+        "names": [
+          "dim_0"
+        ]
+      },
+      "obs_head_pose": {
+        "dtype": "float64",
+        "shape": [
+          7
+        ],
+        "names": [
+          "dim_0"
+        ]
+      },
+      "images.front_1": {
+        "dtype": "jpeg",
+        "shape": [
+          360,
+          640,
+          3
+        ],
+        "names": [
+          "height",
+          "width",
+          "channel"
+        ]
+      },
+      "annotations": {
+        "dtype": "json",
+        "shape": [
+          1
+        ],
+        "names": [
+          "json"
+        ],
+        "format": "annotation_v1"
+      }
+    },
+    "intrinsics": {
+      "front_1": [
+        [
+          250.47760607562458,
+          0.0,
+          317.3198065515163,
+          0.0
+        ],
+        [
+          0.0,
+          250.57785985866803,
+          178.88911792320033,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ]
+    },
+    "episode_id": "6a1c56ba7db78537461545ec",
+    "duration": 70.7,
+    "environment_id": "home",
+    "scene_id": "bedroom",
+    "task_id": "hanging_clothes",
+    "task": "hang_clothes",
+    "lab": "mecka",
+    "source": "mecka_mono",
+    "raw_intrinsics": {
+      "w": 1920,
+      "h": 1080,
+      "fl_x": 751.4328182268738,
+      "fl_y": 751.7335795760041,
+      "cx": 951.9594196545489,
+      "cy": 536.667353769601,
+      "k1": 0.003820502196867244,
+      "k2": 0.0023738087767538637,
+      "p1": 0.0028898968200711944,
+      "p2": -0.001022154898803481
+    },
+    "first_video_frame": 0,
+    "qa": {
+      "max_cam_step_m": 0.3131182422423214,
+      "max_cam_rot_deg": 39.81968264754222,
+      "max_wrist_step_m": 0.5376173892818105,
+      "zero_hand_frames": 0,
+      "frozen_cam_frames": 0,
+      "glitch_frames": 13
+    },
+    "fixture_slice": [
+      1822,
+      2122
+    ]
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}

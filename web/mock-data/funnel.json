@@ -1,0 +1,97 @@
+{
+ "stages": [
+  {
+   "id": "bucket",
+   "label": "Reached the bucket",
+   "hours": 1937.5,
+   "ciLow": 1858,
+   "ciHigh": 2009,
+   "note": "Processed episodes plus videos that never became an episode.",
+   "source": "bucket inventory, 300 random zarr directories per prefix, 25 measured orphan videos"
+  },
+  {
+   "id": "episodes",
+   "label": "Processed into episodes",
+   "hours": 1600.5,
+   "ciLow": 1523,
+   "ciHigh": 1660,
+   "episodes": 94781,
+   "note": "Flagship, freeform and mono zarr episodes.",
+   "source": "bucket inventory and the mono episode index"
+  },
+  {
+   "id": "active",
+   "label": "Active in the database",
+   "hours": 819.6,
+   "ciLow": 776,
+   "ciHigh": 862,
+   "episodes": 41617,
+   "note": "Flagship and freeform rows that are active. The mono subset is not registered.",
+   "source": "Research Workbench facets, count only queries"
+  },
+  {
+   "id": "shippable",
+   "label": "Pass the gate after dispositions",
+   "hours": 747.7,
+   "ciLow": 699,
+   "ciHigh": 793,
+   "note": "Active hours minus held, trimmed and dropped hours, at the random batch's rates.",
+   "source": "batch.json applied to the active hours"
+  }
+ ],
+ "losses": [
+  {
+   "id": "videos_only",
+   "label": "Videos with no episode",
+   "hours": 337,
+   "ciLow": 326,
+   "ciHigh": 349,
+   "note": "Freeform videos from November 2025 to January 2026 that were never processed."
+  },
+  {
+   "id": "mono_unregistered",
+   "label": "Mono subset not registered",
+   "hours": 200.5,
+   "note": "Exact from the mono index. None of 444 sampled mono episodes is in the database."
+  },
+  {
+   "id": "not_active",
+   "label": "Flagship and freeform not active",
+   "hours": 580.4,
+   "ciLow": 532,
+   "ciHigh": 627,
+   "note": "Removed or never registered. The README notes that poorer episodes were replaced."
+  },
+  {
+   "id": "placeholder_held",
+   "label": "Placeholder head pose, held",
+   "hours": 69,
+   "ciLow": 41,
+   "ciHigh": 104,
+   "note": "8.4% of active freeform hours carry a constant head pose."
+  },
+  {
+   "id": "trimmed",
+   "label": "Frames trimmed by dispositions",
+   "hours": 0.9,
+   "ciLow": 0.3,
+   "ciHigh": 2.1,
+   "note": "Hands outside the image and SLAM jumps, with margins."
+  },
+  {
+   "id": "review",
+   "label": "Held for skeleton review",
+   "hours": 2,
+   "ciLow": 0.6,
+   "ciHigh": 4.8,
+   "note": "Episodes whose only flag is a skeleton break."
+  }
+ ],
+ "caveats": [
+  "Bucket hours are estimates from 300 random zarr directories per prefix, so each carries a sampling interval.",
+  "Video-only hours come from 25 measured videos, because file size predicts duration poorly (correlation 0.32).",
+  "The database does not expose frame totals, so active hours are active counts times the sampled mean duration.",
+  "Losses inside the active hours apply the random batch's flag rates to all active hours.",
+  "Every Mecka row carries the default evaluation values, so the database's own success field cannot stand in for quality."
+ ]
+}

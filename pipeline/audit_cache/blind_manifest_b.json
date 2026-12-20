@@ -1,0 +1,1651 @@
+[
+ {
+  "id": "a049",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a049_a.jpg",
+   "frames/audit_a049_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a059",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a059_a.jpg",
+   "frames/audit_a059_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a048",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a048_a.jpg",
+   "frames/audit_a048_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a021",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a021.jpg"
+  ],
+  "question": "Is the right hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a006",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a006.jpg"
+  ],
+  "question": "Is the left hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a005",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a005.jpg"
+  ],
+  "question": "Is the left hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a081",
+  "checkId": "slam_jump",
+  "images": [
+   "frames/audit_a081_a.jpg",
+   "frames/audit_a081_b.jpg"
+  ],
+  "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+  "options": [
+   "Yes",
+   "No",
+   "Cannot tell"
+  ],
+  "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+ },
+ {
+  "id": "a054",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a054_a.jpg",
+   "frames/audit_a054_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a082",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a082.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a025",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a025.jpg"
+  ],
+  "question": "Is the left hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a044",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a044_a.jpg",
+   "frames/audit_a044_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a095",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a095.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a076",
+  "checkId": "slam_jump",
+  "images": [
+   "frames/audit_a076_a.jpg",
+   "frames/audit_a076_b.jpg"
+  ],
+  "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+  "options": [
+   "Yes",
+   "No",
+   "Cannot tell"
+  ],
+  "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+ },
+ {
+  "id": "a036",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a036_a.jpg",
+   "frames/audit_a036_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a031",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a031_a.jpg",
+   "frames/audit_a031_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a040",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a040_a.jpg",
+   "frames/audit_a040_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a012",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a012.jpg"
+  ],
+  "question": "Is the right hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a038",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a038_a.jpg",
+   "frames/audit_a038_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a108",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a108.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a109",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a109.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a074",
+  "checkId": "slam_jump",
+  "images": [
+   "frames/audit_a074_a.jpg",
+   "frames/audit_a074_b.jpg"
+  ],
+  "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+  "options": [
+   "Yes",
+   "No",
+   "Cannot tell"
+  ],
+  "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+ },
+ {
+  "id": "a003",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a003.jpg"
+  ],
+  "question": "Is the left hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a030",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a030.jpg"
+  ],
+  "question": "Is the left hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a069",
+  "checkId": "slam_jump",
+  "images": [
+   "frames/audit_a069_a.jpg",
+   "frames/audit_a069_b.jpg"
+  ],
+  "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+  "options": [
+   "Yes",
+   "No",
+   "Cannot tell"
+  ],
+  "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+ },
+ {
+  "id": "a017",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a017.jpg"
+  ],
+  "question": "Is the left hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a026",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a026.jpg"
+  ],
+  "question": "Is the right hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a060",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a060_a.jpg",
+   "frames/audit_a060_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a018",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a018.jpg"
+  ],
+  "question": "Is the left hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a010",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a010.jpg"
+  ],
+  "question": "Is the right hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a078",
+  "checkId": "slam_jump",
+  "images": [
+   "frames/audit_a078_a.jpg",
+   "frames/audit_a078_b.jpg"
+  ],
+  "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+  "options": [
+   "Yes",
+   "No",
+   "Cannot tell"
+  ],
+  "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+ },
+ {
+  "id": "a104",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a104.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a071",
+  "checkId": "slam_jump",
+  "images": [
+   "frames/audit_a071_a.jpg",
+   "frames/audit_a071_b.jpg"
+  ],
+  "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+  "options": [
+   "Yes",
+   "No",
+   "Cannot tell"
+  ],
+  "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+ },
+ {
+  "id": "a067",
+  "checkId": "slam_jump",
+  "images": [
+   "frames/audit_a067_a.jpg",
+   "frames/audit_a067_b.jpg"
+  ],
+  "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+  "options": [
+   "Yes",
+   "No",
+   "Cannot tell"
+  ],
+  "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+ },
+ {
+  "id": "a061",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a061_a.jpg",
+   "frames/audit_a061_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a056",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a056_a.jpg",
+   "frames/audit_a056_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a070",
+  "checkId": "slam_jump",
+  "images": [
+   "frames/audit_a070_a.jpg",
+   "frames/audit_a070_b.jpg"
+  ],
+  "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+  "options": [
+   "Yes",
+   "No",
+   "Cannot tell"
+  ],
+  "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+ },
+ {
+  "id": "a058",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a058_a.jpg",
+   "frames/audit_a058_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a098",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a098.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a089",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a089.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a039",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a039_a.jpg",
+   "frames/audit_a039_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a041",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a041_a.jpg",
+   "frames/audit_a041_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a050",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a050_a.jpg",
+   "frames/audit_a050_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a019",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a019.jpg"
+  ],
+  "question": "Is the left hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a042",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a042_a.jpg",
+   "frames/audit_a042_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a106",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a106.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a057",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a057_a.jpg",
+   "frames/audit_a057_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a035",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a035_a.jpg",
+   "frames/audit_a035_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a028",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a028.jpg"
+  ],
+  "question": "Is the right hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a027",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a027.jpg"
+  ],
+  "question": "Is the left hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a083",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a083.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a066",
+  "checkId": "slam_jump",
+  "images": [
+   "frames/audit_a066_a.jpg",
+   "frames/audit_a066_b.jpg"
+  ],
+  "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+  "options": [
+   "Yes",
+   "No",
+   "Cannot tell"
+  ],
+  "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+ },
+ {
+  "id": "a068",
+  "checkId": "slam_jump",
+  "images": [
+   "frames/audit_a068_a.jpg",
+   "frames/audit_a068_b.jpg"
+  ],
+  "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+  "options": [
+   "Yes",
+   "No",
+   "Cannot tell"
+  ],
+  "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+ },
+ {
+  "id": "a043",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a043_a.jpg",
+   "frames/audit_a043_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a014",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a014.jpg"
+  ],
+  "question": "Is the right hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a101",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a101.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a090",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a090.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a051",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a051_a.jpg",
+   "frames/audit_a051_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a064",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a064_a.jpg",
+   "frames/audit_a064_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a002",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a002.jpg"
+  ],
+  "question": "Is the left hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a052",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a052_a.jpg",
+   "frames/audit_a052_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a024",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a024.jpg"
+  ],
+  "question": "Is the left hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a072",
+  "checkId": "slam_jump",
+  "images": [
+   "frames/audit_a072_a.jpg",
+   "frames/audit_a072_b.jpg"
+  ],
+  "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+  "options": [
+   "Yes",
+   "No",
+   "Cannot tell"
+  ],
+  "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+ },
+ {
+  "id": "a033",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a033_a.jpg",
+   "frames/audit_a033_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a034",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a034_a.jpg",
+   "frames/audit_a034_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a009",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a009.jpg"
+  ],
+  "question": "Is the left hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a063",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a063_a.jpg",
+   "frames/audit_a063_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a008",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a008.jpg"
+  ],
+  "question": "Is the right hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a073",
+  "checkId": "slam_jump",
+  "images": [
+   "frames/audit_a073_a.jpg",
+   "frames/audit_a073_b.jpg"
+  ],
+  "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+  "options": [
+   "Yes",
+   "No",
+   "Cannot tell"
+  ],
+  "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+ },
+ {
+  "id": "a029",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a029.jpg"
+  ],
+  "question": "Is the left hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a007",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a007.jpg"
+  ],
+  "question": "Is the left hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a092",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a092.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a084",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a084.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a105",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a105.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a062",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a062_a.jpg",
+   "frames/audit_a062_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a085",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a085.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a096",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a096.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a080",
+  "checkId": "slam_jump",
+  "images": [
+   "frames/audit_a080_a.jpg",
+   "frames/audit_a080_b.jpg"
+  ],
+  "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+  "options": [
+   "Yes",
+   "No",
+   "Cannot tell"
+  ],
+  "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+ },
+ {
+  "id": "a065",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a065_a.jpg",
+   "frames/audit_a065_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a102",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a102.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a086",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a086.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a046",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a046_a.jpg",
+   "frames/audit_a046_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a087",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a087.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a110",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a110.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a094",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a094.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a079",
+  "checkId": "slam_jump",
+  "images": [
+   "frames/audit_a079_a.jpg",
+   "frames/audit_a079_b.jpg"
+  ],
+  "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+  "options": [
+   "Yes",
+   "No",
+   "Cannot tell"
+  ],
+  "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+ },
+ {
+  "id": "a011",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a011.jpg"
+  ],
+  "question": "Is the left hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a097",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a097.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a037",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a037_a.jpg",
+   "frames/audit_a037_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a055",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a055_a.jpg",
+   "frames/audit_a055_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a020",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a020.jpg"
+  ],
+  "question": "Is the right hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a103",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a103.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a004",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a004.jpg"
+  ],
+  "question": "Is the left hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a047",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a047_a.jpg",
+   "frames/audit_a047_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a075",
+  "checkId": "slam_jump",
+  "images": [
+   "frames/audit_a075_a.jpg",
+   "frames/audit_a075_b.jpg"
+  ],
+  "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+  "options": [
+   "Yes",
+   "No",
+   "Cannot tell"
+  ],
+  "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+ },
+ {
+  "id": "a107",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a107.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a013",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a013.jpg"
+  ],
+  "question": "Is the left hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a022",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a022.jpg"
+  ],
+  "question": "Is the right hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a001",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a001.jpg"
+  ],
+  "question": "Is the left hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a100",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a100.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a015",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a015.jpg"
+  ],
+  "question": "Is the left hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a053",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a053_a.jpg",
+   "frames/audit_a053_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a111",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a111.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a023",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a023.jpg"
+  ],
+  "question": "Is the left hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ },
+ {
+  "id": "a093",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a093.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a032",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a032_a.jpg",
+   "frames/audit_a032_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a091",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a091.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a112",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a112.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a099",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a099.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a088",
+  "checkId": "skeleton_break",
+  "images": [
+   "frames/audit_a088.jpg"
+  ],
+  "question": "Does the drawn skeleton follow the hand?",
+  "options": [
+   "Yes",
+   "Partly",
+   "No"
+  ],
+  "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+ },
+ {
+  "id": "a077",
+  "checkId": "slam_jump",
+  "images": [
+   "frames/audit_a077_a.jpg",
+   "frames/audit_a077_b.jpg"
+  ],
+  "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+  "options": [
+   "Yes",
+   "No",
+   "Cannot tell"
+  ],
+  "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+ },
+ {
+  "id": "a045",
+  "checkId": "placeholder_head_pose",
+  "images": [
+   "frames/audit_a045_a.jpg",
+   "frames/audit_a045_b.jpg"
+  ],
+  "question": "Did the camera move between these frames?",
+  "options": [
+   "Yes, clearly",
+   "Yes, slightly",
+   "No"
+  ],
+  "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+ },
+ {
+  "id": "a016",
+  "checkId": "hand_out_of_view",
+  "images": [
+   "frames/audit_a016.jpg"
+  ],
+  "question": "Is the left hand visible in this frame?",
+  "options": [
+   "Fully visible",
+   "Partly visible",
+   "Not visible",
+   "Hand covering the lens"
+  ],
+  "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+ }
+]

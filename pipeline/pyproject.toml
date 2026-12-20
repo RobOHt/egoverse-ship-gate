@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shipgate"
+version = "1.0.0"
+description = "A ship or no-ship gate for egocentric robot-learning episodes in the EgoVerse zarr v3 format"
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "MIT" }
+dependencies = [
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "zarr==3.4.2",
+    "av==19.1.0",
+    "opencv-python-headless==5.1.0.95",
+    "PyYAML==6.0.5",
+]
+
+[project.optional-dependencies]
+# Only for `python -m shipgate fetch-previews`, which reads the public bucket with the AWS
+# credentials you configured by following the EgoVerse README (default boto3 credential chain).
+fetch = ["boto3==1.45.3"]
+test = ["pytest>=8"]
+
+[project.scripts]
+shipgate = "shipgate.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["shipgate*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "research: needs the raw research data (skipped when it is not on this machine)",
+]

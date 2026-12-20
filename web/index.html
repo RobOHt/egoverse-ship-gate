@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EgoVerse Ship Gate</title>
+    <meta name="description" content="A ship or no-ship gate for egocentric robot data, run on Mecka's public EgoVerse episodes. Independent demo." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preload" href="./data/meta.json" as="fetch" crossorigin="anonymous" />
+    <link rel="preload" href="./data/batch.json" as="fetch" crossorigin="anonymous" />
+    <script>
+      // apply a saved theme before first paint, so there is no flash
+      try {
+        var t = localStorage.getItem("shipgate.theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot">
+        <div class="boot__bar"><span class="boot__name">EgoVerse Ship Gate</span></div>
+      </div>
+    </div>
+    <noscript>
+      <p class="noscript">EgoVerse Ship Gate needs JavaScript to render the ship report from its data files.</p>
+    </noscript>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>

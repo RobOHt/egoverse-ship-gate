@@ -1,0 +1,56 @@
+[
+  {
+    "label": "glitch",
+    "episode_id": "6a1c56ba7db78537461545ec",
+    "store": "glitch_6a1c56ba7db78537461545ec.zarr",
+    "slice": [
+      1822,
+      2122
+    ],
+    "original_T": 2122,
+    "qa": {
+      "max_cam_step_m": 0.3131182422423214,
+      "max_cam_rot_deg": 39.81968264754222,
+      "max_wrist_step_m": 0.5376173892818105,
+      "zero_hand_frames": 0,
+      "frozen_cam_frames": 0,
+      "glitch_frames": 13
+    }
+  },
+  {
+    "label": "clean",
+    "episode_id": "6a118f8400bd52fce52cb904",
+    "store": "clean_6a118f8400bd52fce52cb904.zarr",
+    "slice": [
+      0,
+      300
+    ],
+    "original_T": 3599,
+    "qa": {
+      "max_cam_step_m": 0.015951726617070963,
+      "max_cam_rot_deg": 3.060814462190682,
+      "max_wrist_step_m": 0.049790895770343166,
+      "zero_hand_frames": 0,
+      "frozen_cam_frames": 0,
+      "glitch_frames": 0
+    }
+  },
+  {
+    "label": "wrist_step",
+    "episode_id": "6a180e9a890cb02a3e1a6db6",
+    "store": "wrist_step_6a180e9a890cb02a3e1a6db6.zarr",
+    "slice": [
+      2483,
+      2783
+    ],
+    "original_T": 3086,
+    "qa": {
+      "max_cam_step_m": 0.611311713079948,
+      "max_cam_rot_deg": 173.5774732281101,
+      "max_wrist_step_m": 0.7426920787398644,
+      "zero_hand_frames": 0,
+      "frozen_cam_frames": 0,
+      "glitch_frames": 18
+    }
+  }
+]

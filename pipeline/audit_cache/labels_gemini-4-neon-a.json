@@ -1,0 +1,898 @@
+[
+  {
+    "id": "a043",
+    "label": "Yes, slightly",
+    "reason": "The marble table corner and the white cord on the left shift slightly between the two frames while the right hand moves the brush.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "fc21b0549bc15870e80495ab4ea1853497499ccf0548f11c89202f5a6c0c0b0d"
+  },
+  {
+    "id": "a045",
+    "label": "Yes, slightly",
+    "reason": "The concrete wall seam and the blue packets near the edges shift by a few pixels between the two frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "d975a39666bdba384541c63ab1bec27abf63505df6021f81d0c1c3a10cd493d0"
+  },
+  {
+    "id": "a003",
+    "label": "Not visible",
+    "reason": "Only the right arm and hand appear over the cardboard sheet on the kitchen counter and the left hand is completely out of view.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "eb53b4582fdf291bba3e1638468eb3822cdd815bac567bf08864af25a18f8304"
+  },
+  {
+    "id": "a112",
+    "label": "Partly",
+    "reason": "The wrist and upper fingers follow the right hand on the table, but the lower yellow finger chains overshoot into empty white space over the shadow.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "d874aaee3abb025392120674f43abf788a3dc84fb2dc2fe917e75629c7b04968"
+  },
+  {
+    "id": "a032",
+    "label": "Yes, slightly",
+    "reason": "The cardboard box top edge and the red wooden grid on the right shift slightly upward and leftward between the two frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "41bf6eb74302fafc5148649efc31020c8262f2e1e94d5f39db8fe9dee5d3e31f"
+  },
+  {
+    "id": "a031",
+    "label": "Yes, slightly",
+    "reason": "The red crate at the top, the floor tile lines, and the two dark cylinders at the bottom left shift slightly between the two frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "01bbba8644720dd3551ab6a18980f1476bd415452d31d213c5f725ecb667a75c"
+  },
+  {
+    "id": "a056",
+    "label": "Yes, clearly",
+    "reason": "The desk background, phone on the left, cans, and yellow area at the top right all shift noticeably to the left across the frame.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "ac95587a920c8b445474612aac1a953dbf9446fdd8eb08cd912f24737875fc23"
+  },
+  {
+    "id": "a064",
+    "label": "Yes, slightly",
+    "reason": "The white table edge, yellow tape rolls on the left, and blue basin on the right shift slightly downward in the second frame.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "168eb1124ef3df3ac2fa7016f8f1a312924b7b6e392e6879e43419b37e9f0416"
+  },
+  {
+    "id": "a041",
+    "label": "Yes, slightly",
+    "reason": "The dark object at the right border and the patterned rug edges shift by several pixels between the two frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "6e40e5454dc66f2b3e7aced0bd693b76e1e9fa90d5309d3b9d7e6922ed2bd835"
+  },
+  {
+    "id": "a042",
+    "label": "Yes, slightly",
+    "reason": "The wooden bench edge, the wall trim on the left, and the shoe rack on the right shift noticeably downward in the second frame.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "d863ceff8d27e610517af8e1ce912157461b67563f5dfa4f3c7603258b8ac05f"
+  },
+  {
+    "id": "a105",
+    "label": "Yes",
+    "reason": "The blue skeleton wrist, thumb, and curled fingers align closely with the left hand holding the white outlet.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "8b807475d8975e2b23c1a4d2bf37e61d90be4d271d451dc9ff6b7048dd2c58b3"
+  },
+  {
+    "id": "a078",
+    "label": "No",
+    "reason": "The wall, basket, bottles, and containers stay in nearly the exact same positions between the two consecutive frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "8e99121ca64d1ee35e94bcaea231da8d5198b93ace15fb7a08b94b7f72fd3420"
+  },
+  {
+    "id": "a030",
+    "label": "Partly visible",
+    "reason": "The fingers and upper back of the left hand are visible at the bottom edge of the frame while the wrist and lower palm are cropped off.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "f0c2b188cd51ad8f1e4f40b17c21697fc4080410e8dc82ecb2ed04af9f3073b4"
+  },
+  {
+    "id": "a026",
+    "label": "Fully visible",
+    "reason": "The entire right hand is clearly inside the frame gripping the pink cup on the small wooden stool.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "bace1a955a166e6539f863b419c1afc2143bb77bc8aec2b49263e05efe1acc92"
+  },
+  {
+    "id": "a021",
+    "label": "Fully visible",
+    "reason": "The entire right hand and forearm are fully in view over the middle of the wooden desk.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "09e30305141e6a673ce2a301708d3e9f90a08547319e5223ba624a5f38ea74ab"
+  },
+  {
+    "id": "a098",
+    "label": "Yes",
+    "reason": "The blue skeleton wrist, thumb, and fingers closely follow the real left hand holding the white plastic object.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "66c0682f23eecc5e601d670819cdcee3ad4c898774de0a4890f12d909fc00d44"
+  },
+  {
+    "id": "a111",
+    "label": "Yes",
+    "reason": "The yellow skeleton wrist, thumb, and fingers track the right hand accurately as it handles the small bag over the tray.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "4e1039ab6edf27adbc607ca9be3b7874b0add53d72bb8caed0c0bb3f997896f9"
+  },
+  {
+    "id": "a029",
+    "label": "Fully visible",
+    "reason": "The entire left hand from wrist to fingertips is clearly visible over the blue tray of dark seeds.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "10c3aa751bacc83cc22421b6c053d396ea7d176092a07144b6b09a271593e34e"
+  },
+  {
+    "id": "a037",
+    "label": "Yes, slightly",
+    "reason": "The white bottle at the top right, the upright sneaker on the left, and the table edge shift slightly upward in the second frame.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "a07757555c28de233b3c60cee7ac68555c305d7f1f0e7b7d362ffedf259fad9e"
+  },
+  {
+    "id": "a086",
+    "label": "Yes",
+    "reason": "The blue skeleton palm, thumb, and all four extended fingers align closely with the raised left hand.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "272cd9a4a7999ed328caafafd45b8a987ecc21553f05af90276f1bd987fd299f"
+  },
+  {
+    "id": "a055",
+    "label": "Yes, slightly",
+    "reason": "The green bag at the top right, the black table edge, and the bottom left packet shift slightly downward in the second frame.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "2e1a0132ff3d81da7c5b65daf7b84cc0261120d2f9c3156ce1b23d6cfe244443"
+  },
+  {
+    "id": "a077",
+    "label": "No",
+    "reason": "The kitchen drawers, floor tiles, stool, and chair frame remain virtually unchanged between the two consecutive frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "95ea7ee8d0746fb75f371f1c0892d4f4ac47100dfa6be9424f9a7000b7850222"
+  },
+  {
+    "id": "a088",
+    "label": "No",
+    "reason": "The blue skeleton is shifted off the left side of the gloved hand with one overly long straight finger and the other fingers crumpled out of place.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "d73bb957d2d78db9b9f536094a1fae849ae0d3fcb4bbe8fa082378c6209b0168"
+  },
+  {
+    "id": "a053",
+    "label": "Yes, slightly",
+    "reason": "The white cardboard sheet on the right, the pink cup lids, and the top table edge shift slightly upward between the two frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "623126c93f11925d64bb9bacd07a4e7bd654b7ce4ad9d01c72f0aaeed20f43c1"
+  },
+  {
+    "id": "a001",
+    "label": "Not visible",
+    "reason": "Only the right hand is visible on the oval wooden table and the left hand does not appear anywhere in the frame.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "a3f5546fc741e9cc8e988d4917a774992bf98a6f34ae64e49da4286abcd07461"
+  },
+  {
+    "id": "a101",
+    "label": "Partly",
+    "reason": "The wrist and thumb follow the left hand on the gold tin, but the drawn fingers extend past the real curled fingertips over the dark gap between tins.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "14589d086eaf18610ec22f311e420f1acd9f283520a9a4f213d91fcd07435254"
+  },
+  {
+    "id": "a019",
+    "label": "Fully visible",
+    "reason": "The entire left hand is fully visible resting on the gold tin in the middle of the desk.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "ccfad39ee9f28127f5d50f1d621dfdc40c8b7fec1bcf9faf34c5a40266ac0f31"
+  },
+  {
+    "id": "a068",
+    "label": "No",
+    "reason": "The sink, blue basin, faucet, shoes, and bottle remain in the same positions across the two consecutive frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "8cbd73244ae933ad2443aa014e1ce2679d7226f918494e94ce2312e10265fa97"
+  },
+  {
+    "id": "a091",
+    "label": "Yes",
+    "reason": "The yellow skeleton wrist, thumb, and upper fingers track the right hand gripping the screwdriver near the top of the frame.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "e8c46b87a881daf7bb9dac2a3267cd604c1040c5e4cbe2435602725bfcf22c2f"
+  },
+  {
+    "id": "a093",
+    "label": "No",
+    "reason": "The yellow skeleton fingers are shifted left of the real right hand and droop down over empty fabric where no fingers are present.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "39ff788b8d5b23a2c9a52ffb8922b9ec20a2f1f10985dd5dceb16d9ec61f44e2"
+  },
+  {
+    "id": "a099",
+    "label": "Partly",
+    "reason": "The middle fingers roughly sit on the left hand holding the shoe, but the drawn thumb shoots past the hand onto the white shoe rim and the outer finger sits left of the hand.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "5c17aad03a286c10e785015468cc45643b1cb496b234fc831c00a8edd081ddcf"
+  },
+  {
+    "id": "a082",
+    "label": "Partly",
+    "reason": "Most of the blue skeleton sits over the left hand gripping the black shirt corner, but the outer drawn finger extends past the fingertip into the white background.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "3a61cbafad817f85846c692b8cd0f7d792608a836caf6b93c504d7e637f8effd"
+  },
+  {
+    "id": "a075",
+    "label": "No",
+    "reason": "The brown table, red tape dispenser, bottles, and power strip stay in virtually the same positions across the two consecutive frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "84002aecf692e929a75fbba2843f294d349cf9b7b08ec5d2ab2c298f33bd1538"
+  },
+  {
+    "id": "a035",
+    "label": "Yes, slightly",
+    "reason": "The black wire across the white wall, the door frame on the right, and the blue mat shift slightly between the two frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "8f56b8a8b070e38e5012a935624a99e83b053c6cfa767fed4e6df81c906998e4"
+  },
+  {
+    "id": "a085",
+    "label": "Yes",
+    "reason": "The blue skeleton wrist, palm, thumb, and all four extended fingers align accurately with the raised left hand.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "dff5d0866b39b333e2b50c298b67a74e1fe01e96f1b208ae7b2c09efb94f2781"
+  },
+  {
+    "id": "a069",
+    "label": "No",
+    "reason": "The white bag, open box, cardboard sheet, and pink cups stay in the same positions across the two consecutive frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "3a0020adb9cf66c92c11b6388fe5ca86e7ec955b266a147472bafe6480f7505c"
+  },
+  {
+    "id": "a079",
+    "label": "No",
+    "reason": "The tiled table, shoes, containers, and porch greenery stay in virtually the same positions between the two consecutive frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "33da3480784fcaaed8cf32f59b5802972bda2794ca76cfa525ca5c296614c2ed"
+  },
+  {
+    "id": "a094",
+    "label": "Yes",
+    "reason": "The yellow skeleton wrist, thumb, and curled fingers follow the real right hand gripping the side of the black shoe.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "c22a1c2ceea511981a48eacfc9adeef5331c095bd4206eb46aa70b600070e8d1"
+  },
+  {
+    "id": "a062",
+    "label": "Yes, slightly",
+    "reason": "The wall stains, two spray bottles at the top right, and dark shoe at the bottom left shift slightly across the frame.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "4c2eb8ad9c3bf39471b1475550173478f6897d1d9b2cae3ff008c0014464b257"
+  },
+  {
+    "id": "a089",
+    "label": "Yes",
+    "reason": "The yellow skeleton wrist, thumb, and curved fingers align closely with the gloved right hand holding the clear bottle.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "371d6a6153fd472695640a789ef77eca570f946ec8131d400329320858540936"
+  },
+  {
+    "id": "a024",
+    "label": "Fully visible",
+    "reason": "The entire left hand is clearly visible in the middle of the brown table holding the plastic syringe.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "effd3246c1cac0ab7404e9d4046cdf27190c805c332a50c3d77b963a2bacb5ca"
+  },
+  {
+    "id": "a087",
+    "label": "Partly",
+    "reason": "The wrist and thumb align with the left hand on the planter rim, but the top curved fingers overshoot above the real hand and the outer finger pokes left over the adjacent tray.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "ffc5498207d82e4e90daeef05303a0586a8590ca3b41e3dad4bf9051e23b5cfc"
+  },
+  {
+    "id": "a034",
+    "label": "Yes, slightly",
+    "reason": "The top left corner of the right metal tray and the yellow wedge at the bottom left shift slightly upward by a few pixels in the second frame.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "c360c9a4729ccb5be6300651fde1a36578de358885b3b64450311c95f6436101"
+  },
+  {
+    "id": "a054",
+    "label": "Yes, slightly",
+    "reason": "The yellow notebook on the left edge, the wooden window frame at the top, and the yellow speaker on the right shift slightly between the two frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "b564744669b0efc309879b687cd8e7a6ce9ee55560e431c1e619176c6a8c2503"
+  },
+  {
+    "id": "a071",
+    "label": "No",
+    "reason": "The black table, woven basket, plastic bags, and white cord stay in virtually the same positions across the two consecutive frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "cea50a1cd67e5c59b2a6f6b5d0d1ee938827adb8d04f33a0c751519b9299f50c"
+  },
+  {
+    "id": "a046",
+    "label": "Yes, slightly",
+    "reason": "The wall chart at the top, the white cabinet edge on the right, and the dark pouch at the bottom left shift slightly downward in the second frame.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "c9b55f89299068621d7ad6b52bd0f65a9ba082c62d3d2aae0ad02a080fbf18a1"
+  },
+  {
+    "id": "a104",
+    "label": "Yes",
+    "reason": "The blue skeleton wrist, thumb, and fingers align closely with the left hand resting near the pink craft paper and stickers.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "41f769a8bf3a13c705947d6e2a691f80b01fe26c969149f9ed9831570a812066"
+  },
+  {
+    "id": "a022",
+    "label": "Fully visible",
+    "reason": "The entire right hand from wrist to fingertips is clearly visible on the craft table next to the blue tray.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "4eb614b275b5112680b4ffdc621b4f840ff36d28456db99308fcd9004ccf5bdb"
+  },
+  {
+    "id": "a109",
+    "label": "Partly",
+    "reason": "The wrist and thumb roughly track the right hand holding the brush, but the drawn index finger overshoots past the brush and the other fingers float up and right off the hand.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "022ae085892bd64c8b4572d820acf60dc13900ae5cc545697bc661deaa7835b4"
+  },
+  {
+    "id": "a023",
+    "label": "Fully visible",
+    "reason": "The entire left hand is fully visible in the center of the brown wooden desk holding the small white piece.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "8543a71f13a2caf333c4d8d4bdb2b629eaeaf18919fa43bbf46198b81990fcd1"
+  },
+  {
+    "id": "a058",
+    "label": "Yes, slightly",
+    "reason": "The cardboard box flap, the green basket, and the pink bin at the bottom left shift slightly downward between the two frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "2d8c3624042e71d209824a0952802c55ccac3c94a76cbcd6b3e019e24164dc1d"
+  },
+  {
+    "id": "a110",
+    "label": "Yes",
+    "reason": "The blue skeleton wrist, thumb, and four fingers closely follow the left hand gripping the white sneaker.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "297542c6ffaee0469783696f09035bb82d8e8edb83cfd83f7dfa617ea5d24122"
+  },
+  {
+    "id": "a044",
+    "label": "Yes, slightly",
+    "reason": "The red floral wallpaper pattern at the top edge, the gray cushion on the left, and the floor grout line at the bottom right shift slightly upward in the second frame.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "8a6373807585148b4e3e97d850ae569a4af1776737e84af376d4952a1212b94b"
+  },
+  {
+    "id": "a090",
+    "label": "No",
+    "reason": "The yellow skeleton is collapsed into a small jagged cluster shifted off the right wrist and does not follow the real hand or fingers.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "ca84f9e50763bfb0ba3888b878502889c8667db0bf69fdbeb6d8a9049cd288fd"
+  },
+  {
+    "id": "a067",
+    "label": "No",
+    "reason": "The white table, stacked phone boxes, and clear accessory packets remain in the exact same positions between the two consecutive frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "4344c9b445627705fd55328ab6f35372078f59162908140bac99e89d4bbed742"
+  },
+  {
+    "id": "a015",
+    "label": "Not visible",
+    "reason": "Only the right arm and hand appear reaching toward the dish rack and the left hand is completely out of view.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "10477f16219a8813d223a3eb37f45eb3a327d9bac9518cc3b89e47c8cba4050e"
+  },
+  {
+    "id": "a059",
+    "label": "Yes, clearly",
+    "reason": "The desk, power strip on the right, cardboard box at the top left, and white center seam all rotate and shift noticeably between the two frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "3ae77f9930e34c7b48f53c34a12a1ba4cd0d529b5124add793a3800c03a5e50d"
+  },
+  {
+    "id": "a074",
+    "label": "No",
+    "reason": "The brown desk, open cardboard box, green basket, and yellow cord remain in virtually identical positions across the two consecutive frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "8b1e7f8a11fde2a2daf852a2cb4d88fdc6d79b583a6a2cea55425e3e22cc8a89"
+  },
+  {
+    "id": "a092",
+    "label": "Yes",
+    "reason": "The blue skeleton wrist and curled fingers align closely with the left hand gripping the phone frame on the purple workbench.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "82f865eaca2b434e6d08061f9316189e30f0e839393d1d6170fee85e5ea08b36"
+  },
+  {
+    "id": "a063",
+    "label": "Yes, slightly",
+    "reason": "The concrete block at the top, the tiled table edge on the left, and the orange sneaker on the right shift slightly upward and leftward between the two frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "354ac95ad3ad7ee36e55d3c88f21a10c63de8ab8a41546b37ea16f5dbdf0d14e"
+  },
+  {
+    "id": "a095",
+    "label": "Partly",
+    "reason": "The drawn index finger roughly tracks the extended top finger, but the lower drawn fingers extend too far left over the uncovered green screwdriver handle and white cloth.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "42239f1e7728fa62025ad82fc55c184800cf0e8772ef19ff3543cd6a49b99144"
+  },
+  {
+    "id": "a061",
+    "label": "Yes, clearly",
+    "reason": "The kitchen drawers, tile border, and wooden stool all shift substantially upward between the two frames as the camera tilts downward.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "60b40829535c66025872c8222a493b041a40da25953297f0d9dc35a7833089b6"
+  },
+  {
+    "id": "a047",
+    "label": "Yes, slightly",
+    "reason": "The sliding door track at the top left and the shoes along the right edge shift slightly between the two frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "b5ef1e5b346be01b09945699db6fc0a6bd043696f75c7a8092272f429fdb1799"
+  },
+  {
+    "id": "a018",
+    "label": "Fully visible",
+    "reason": "The entire left hand is fully visible in the center of the desk working next to the white box.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "9892e5c4955c3eb534b35ad2f376e599283d4087b7fe797bd6193b4b4b28be72"
+  },
+  {
+    "id": "a002",
+    "label": "Partly visible",
+    "reason": "The fingertips of the left hand are visible at the very bottom left edge gripping the corner of the black shirt while the rest of the hand is cut off.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "e7b3808d5864607613254160fa46211a56a2e975ea5b4be704a162339e89dd2c"
+  },
+  {
+    "id": "a033",
+    "label": "No",
+    "reason": "The television stand, speaker, green bottle, wooden table, and curtain remain completely locked in place even though the television screen image changes.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "90b41348871a3a09d8aa5b4332220370477168d401993a211276b61d1cfd8d18"
+  },
+  {
+    "id": "a005",
+    "label": "Not visible",
+    "reason": "Only the tattooed right arm and hand appear over the white table and the left hand is completely out of view.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "afa6537ff6013802fb41d9cc3082dbac2cc68e06af10011737994f9bf169da99"
+  },
+  {
+    "id": "a052",
+    "label": "Yes, clearly",
+    "reason": "The faucet at the top left becomes clipped and the red bottle with the yellow cap at the top right shifts noticeably closer to the right edge.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "f0758e8db8f0e7ab2f66748ce19ae8f6a78d73a0178a26409549ae88d2ca0b9b"
+  },
+  {
+    "id": "a016",
+    "label": "Fully visible",
+    "reason": "The entire left hand is clearly visible near the bottom center of the white table holding the small white part.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "20caf041bbcad1927c9f32cacb185183b0fee67c6be4a21b45dedf77a356a7db"
+  },
+  {
+    "id": "a039",
+    "label": "Yes, slightly",
+    "reason": "The round table rim, patterned curtain on the left, and dark object peeking out on the lower right shift slightly between the two frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "d4ef496e06621a90fc0764df945768dc771de9921335ac7dbb04513783e97778"
+  },
+  {
+    "id": "a025",
+    "label": "Fully visible",
+    "reason": "The entire left hand from wrist to fingertips is clearly visible resting near the bottom left of the white oval table.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "97fd7bc4fb6fdb4e47848ccfda1e077eeb52fa8046d6f468b09c28b63b455a1b"
+  },
+  {
+    "id": "a057",
+    "label": "No",
+    "reason": "The white plastic basket, yellow tissue pack, paper cutter, sticker sheet, and floor grout lines remain completely stationary between the two frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "91ffd8f7f2ab009fcdf9e6444fc5d34055a4c0c31dc66c08e5e534927ca01df8"
+  },
+  {
+    "id": "a004",
+    "label": "Hand covering the lens",
+    "reason": "A heavily blurred hand is pressed directly in front of the camera lens blocking the center of the view.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "0d05db8308d0a4cf8a07f9c7aa20c4c35a9f54a3eace7047de4df8fb1075084e"
+  },
+  {
+    "id": "a096",
+    "label": "Yes",
+    "reason": "The blue skeleton wrist, thumb, and fingers closely follow the left hand holding the screwdriver over the opened laptop.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "558feaf4fbecd868d3fd6005cb8627bc531af1f1a0b4ab05e003d7f5acf82745"
+  },
+  {
+    "id": "a040",
+    "label": "Yes, slightly",
+    "reason": "The blue mesh wall, orange pumpkin stem, and white bag corner on the right shift slightly downward by a few pixels in the second frame.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "3595645875e6c46f8f01c1ee89a5afc30bf00a65d56f8a9171c314e30328c941"
+  },
+  {
+    "id": "a060",
+    "label": "Yes, clearly",
+    "reason": "The white oval table and the small dishes along the top border shift noticeably downward between the two frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "784ade87b4a3ad49988a8938a08cf17067274dd7858a90eeefc60ecb69b15c50"
+  },
+  {
+    "id": "a013",
+    "label": "Partly visible",
+    "reason": "The fingers of the left hand are visible at the bottom left edge gripping the brown shirt while the rest of the hand is out of frame.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "c69d5f27515f6b5ed9cd466da8ff6d0510c5be3383f054144cba5fd57611224c"
+  },
+  {
+    "id": "a072",
+    "label": "No",
+    "reason": "The cluttered wooden desk, blue bucket, paint cans, and cardboard boxes stay in virtually identical positions between the two consecutive frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "b87b6dced4859141b9e20135a775f5aba68893eb58d940ae85b7543c6224bdfc"
+  },
+  {
+    "id": "a102",
+    "label": "Yes",
+    "reason": "The blue skeleton wrist, thumb, and fingers accurately follow the left hand pinching the small pieces over the woven basket.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "fe9422547afdc4ca4bc9e3cba890b97696fad3388baa409eef26acc0201d00fe"
+  },
+  {
+    "id": "a051",
+    "label": "Yes, clearly",
+    "reason": "The stacked phone boxes at the top border shift clearly downward revealing much more of the top orange box in the second frame.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "0ab37647d24555aee71b57e271c825c6f7308340b8aaa5220af37c014816417d"
+  },
+  {
+    "id": "a020",
+    "label": "Fully visible",
+    "reason": "The entire right hand is clearly visible in the center of the frame holding scissors over the woven basket.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "2f9faa493af42473d20ca6f8c09833d3a2e98009ad07d27654a089d4ed967772"
+  },
+  {
+    "id": "a007",
+    "label": "Not visible",
+    "reason": "Only the tattooed right arm and hand appear holding the red bowl and the left hand is completely absent from the frame.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "81fb4da540779a673cb53f360719474e9e9b05030bebaf80d698cb073468af0c"
+  },
+  {
+    "id": "a027",
+    "label": "Fully visible",
+    "reason": "The entire left hand is clearly visible holding the white shoe sole in the lower middle of the frame.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "8059f234ec611e0d009d2904db6377bd530b2e871c9b0ca5aefd0123e3286dac"
+  },
+  {
+    "id": "a106",
+    "label": "Yes",
+    "reason": "The blue skeleton wrist, thumb, and four fingers align closely with the left hand resting on the brown desk.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "dfbf07c5aeae497441e517af87d78cb9d96d094853d8c69e4b96f1c47abcecde"
+  },
+  {
+    "id": "a084",
+    "label": "No",
+    "reason": "Only a single tiny blue line segment appears at the very bottom edge while the real hand fills most of the frame right in front of the lens.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "1ad1fb05da898cde96a485e6cb4027633687f87ed599facb8e0c93ceded93740"
+  },
+  {
+    "id": "a011",
+    "label": "Not visible",
+    "reason": "Only the left forearm rests along the bottom edge of the frame while the left hand itself is completely out of view.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "e4c00973b6d71baa9f133b267871a6ef7d69015c883a3ccaadede7b812e9e105"
+  },
+  {
+    "id": "a107",
+    "label": "Yes",
+    "reason": "The blue skeleton wrist, thumb, and fingers sit accurately over the left hand resting on the white oval table.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "6573ea13d4d8016636d6e815e8b8c8b768364cd50829625dda34fd41971c2d1f"
+  },
+  {
+    "id": "a100",
+    "label": "Yes",
+    "reason": "The yellow skeleton wrist, thumb, and fingers track the right hand cleanly in the center of the desk.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "be26d3afd20492cb4c762d85c10d449d15cb66e799b8430c5ef8dc5dcc6f8b67"
+  },
+  {
+    "id": "a009",
+    "label": "Not visible",
+    "reason": "Only the right hand and arm appear touching the stack of folded clothes and the left hand is completely out of view.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "25badba86d11911c740298f873d940322f097d8a8d5bf62515d19e4fffe9ee3e"
+  },
+  {
+    "id": "a097",
+    "label": "Yes",
+    "reason": "The yellow skeleton wrist, thumb, and curled fingers align closely with the right hand holding the small trowel.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "e06b84dc004e0781fe98e4484f2e7c4bb802a607662e6a555fbcfe5b5d68995f"
+  },
+  {
+    "id": "a066",
+    "label": "No",
+    "reason": "The wooden table, snack packets, clear storage bin, and floor tiles stay in the exact same positions between the two consecutive frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "84abe01bf3a140501edd98e1b66aff2fda85d6a013c0a2087448f4f9a34f1f5a"
+  },
+  {
+    "id": "a080",
+    "label": "No",
+    "reason": "The white table, yellow tape rolls, black curtain, and blue tray remain unchanged between the two consecutive frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "d782942aa5aa57698b7cee81c2669fc51beb868f0386e65391b60766d279ed62"
+  },
+  {
+    "id": "a010",
+    "label": "Not visible",
+    "reason": "Only the left hand appears resting on the paper on the wooden table and the right hand is completely out of frame.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "b7cfe76a443260ccf0c9d041747ce07c554661d9f72f0c40b0407d37c24e8b6f"
+  },
+  {
+    "id": "a048",
+    "label": "Yes, clearly",
+    "reason": "The white foam box on the left, the wall seam, and the doorway frame on the right shift clearly upward in the second frame.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "ba4c19118cbd2eb3e077e71af060ab31cf24a7b144633f65010adc8e81aec981"
+  },
+  {
+    "id": "a014",
+    "label": "Not visible",
+    "reason": "Only the left hand is visible holding the white plug piece on the checkered tablecloth and the right hand is out of view.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "c8481ce8655a35d15ceb9dcee3c20c240e8832191d8145be3f81e09d9c73784f"
+  },
+  {
+    "id": "a050",
+    "label": "No",
+    "reason": "The round wooden table, tiled floor reflection, orange chair leg, shoe rack, and white bowl remain completely locked in place between the two frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "17f133ea12bdc8643f8bbcaab4fcd853dc625f2248da98f3012b15fee708552e"
+  },
+  {
+    "id": "a083",
+    "label": "Yes",
+    "reason": "The yellow skeleton wrist, thumb, and curled fingers align closely with the right hand holding up the white shirt.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "04122c58612c0add6ac4d3c6cc374cb77d91ccb711072d9fec05af7cbdb97774"
+  },
+  {
+    "id": "a081",
+    "label": "No",
+    "reason": "The white oval table, small saucer, pink mug, and surrounding floor stay in virtually identical positions between the two consecutive frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "486edec7f3eee022932533b21dee7113f94de776c842b5687055e46a5e6a1872"
+  },
+  {
+    "id": "a012",
+    "label": "Partly visible",
+    "reason": "Part of the right hand and wrist is visible at the right border holding the yellow paper while the outer portion is cropped off the edge.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "77da30ea17a649cb1f76bd8556372f6bbde22610fa5141e4fd8beef16e10ea54"
+  },
+  {
+    "id": "a073",
+    "label": "No",
+    "reason": "The craft table, white basket, paper cutter, blue tray, and sticker sheet remain in the exact same positions across the two consecutive frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "426eab6889d58af8b8091babc413d151509d085702b509ceddcc3a58afbfc242"
+  },
+  {
+    "id": "a103",
+    "label": "Yes",
+    "reason": "The yellow skeleton wrist, thumb, and curled fingers accurately follow the right hand over the wooden desk.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "fed4d9394e1005cdff684baf62cd16c3a32828250a157b3eebe76ce6871d8c5e"
+  },
+  {
+    "id": "a036",
+    "label": "No",
+    "reason": "The white walls, vertical wall seam, paper towel roll, table edges, and bottle cap on the floor remain completely stationary between the two frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "a47b852e5a69a3d806d06de9da4b89a1d50b709e22df6be8c7a7f1bd814bc3c3"
+  },
+  {
+    "id": "a028",
+    "label": "Fully visible",
+    "reason": "The entire right hand is clearly inside the frame holding the brush against the white sneaker.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "48512885351d85fc4498a15c2e84f6cd85be82dc8db7351e706aba54938e82e4"
+  },
+  {
+    "id": "a076",
+    "label": "No",
+    "reason": "The white oval table, saucers at the top edge, coaster, and chair on the right stay in the exact same positions between the two consecutive frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "5c4952ba9646c3af4948d5cc591c29ec3ff2c0a51fa975ef195cdecdc9d9389c"
+  },
+  {
+    "id": "a070",
+    "label": "No",
+    "reason": "The wooden desk, yellow lamp, keyboard, yellow speaker, and gold tin remain in virtually identical positions across the two consecutive frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "73b80652f2a0f9a04b696d5225d8f7c9c03936b585812c2420460ae84b35a694"
+  },
+  {
+    "id": "a065",
+    "label": "Yes, slightly",
+    "reason": "The white dish edge at the top left, the dark bar along the top right, and the bottom left curve of the oval table shift slightly between the two frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "e2a7ecb9055e575713437d20d7ca2c9e1103e349a4669ab06a65713414c83a5a"
+  },
+  {
+    "id": "a038",
+    "label": "No",
+    "reason": "The floor tiles, blue fan base, black square pad, green basket, and cord remain completely stationary between the two frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "895eef640a75db191531bab2ff66af1534edc1d3adacb2fb5bc1eff7a62cc700"
+  },
+  {
+    "id": "a008",
+    "label": "Not visible",
+    "reason": "Only the left hand appears holding the corner of the light blue shirt and the right hand is completely out of frame.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "d05357ee61d9f2428aebacc54c5180122bb33f18452aeb89b248bbd2088d3f74"
+  },
+  {
+    "id": "a108",
+    "label": "Yes",
+    "reason": "The blue skeleton wrist, thumb, and curled fingers closely follow the left hand gripping the mug on the small wooden stool.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "230c6a7980d915ddc3ee16b30a5febc1bbf90b1d8b852bf3dec1c405566c6f9e"
+  },
+  {
+    "id": "a049",
+    "label": "No",
+    "reason": "The brown cabinet, blue patterned rug, black phone on the floor, pink frame wheel, and metal cup remain completely locked in place between the two frames.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "7e7659533ab701e436f525b44c4907dedb6fff2b0a81b6ea6090542897eea69b"
+  },
+  {
+    "id": "a017",
+    "label": "Partly visible",
+    "reason": "The left wrist and part of the hand edge are visible holding the upside down sneaker while the fingers are hidden behind the shoe.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "941b41e717ae31a5079cdf076e29d8fae6200ae82611af178c9e6391b8f2ad7f"
+  },
+  {
+    "id": "a006",
+    "label": "Partly visible",
+    "reason": "The left wrist with a dark watch and part of the left hand are visible resting against the left hip at the bottom edge while the lower fingers are cut off.",
+    "privacy_ok": true,
+    "privacy_note": "",
+    "cache_key": "7691bd556372237a9fff6354d4e1ee991aaeafd6820e5da52769f4c4601728ec"
+  }
+]

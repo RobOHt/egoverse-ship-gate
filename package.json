@@ -1,0 +1,40 @@
+{
+  "name": "egoverse-ship-gate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A ship or no-ship gate for egocentric robot data, run on Mecka's public EgoVerse episodes. Independent demo.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite --config web/vite.config.ts",
+    "dev:mock": "vite --config web/vite.config.ts --mode mock",
+    "build": "vite build --config web/vite.config.ts",
+    "build:mock": "vite build --config web/vite.config.ts --mode mock",
+    "preview": "vite preview --config web/vite.config.ts",
+    "typecheck": "tsc -p web/tsconfig.json && tsc -p e2e/tsconfig.json",
+    "test": "vitest run --config web/vite.config.ts",
+    "test:watch": "vitest --config web/vite.config.ts",
+    "e2e": "playwright test -c e2e/playwright.config.ts",
+    "e2e:mock": "npm run build:mock && npm run e2e",
+    "mock:generate": "node --experimental-strip-types --disable-warning=ExperimentalWarning web/scripts/make-mock-data.mjs",
+    "mock:use": "node web/scripts/use-mock-data.mjs",
+    "mock:clear": "node web/scripts/clear-mock-data.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

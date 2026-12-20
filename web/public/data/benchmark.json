@@ -1,0 +1,1197 @@
+{
+ "version": "planted-v1",
+ "frozenAt": "2026-12-18T19:33:24Z",
+ "seed": 20261218,
+ "manifestSha256": "564cf84096450538bd23f56ecb9cf8c3f0a234b84e9fa64b84a87e26d7f7cfa2",
+ "base": [
+  {
+   "generation": "current",
+   "candidates": 60,
+   "preExistingFlagged": 9,
+   "removed": 9,
+   "used": 51
+  },
+  {
+   "generation": "mono",
+   "candidates": 60,
+   "preExistingFlagged": 8,
+   "removed": 8,
+   "used": 52
+  }
+ ],
+ "defects": [
+  {
+   "id": "zero_gap",
+   "label": "Gap written as zeros",
+   "sizes": [
+    3,
+    10,
+    30,
+    90
+   ],
+   "unit": "frames",
+   "description": "k frames of one hand written as all zeros, the converter's encoding of a lost hand"
+  },
+  {
+   "id": "hold_gap",
+   "label": "Gap filled by holding the last frame",
+   "sizes": [
+    3,
+    10,
+    30,
+    90
+   ],
+   "unit": "frames",
+   "description": "k frames of one hand that repeat the last good frame"
+  },
+  {
+   "id": "linear_gap",
+   "label": "Gap filled by a straight line",
+   "sizes": [
+    3,
+    10,
+    30,
+    90
+   ],
+   "unit": "frames",
+   "description": "k frames of one hand replaced by linear interpolation between the gap ends"
+  },
+  {
+   "id": "jitter",
+   "label": "Joint noise",
+   "sizes": [
+    0.5,
+    1,
+    2,
+    4
+   ],
+   "unit": "mm",
+   "description": "Gaussian noise with standard deviation sigma on every joint of one hand, whole episode"
+  },
+  {
+   "id": "spike",
+   "label": "Single-frame hand glitch",
+   "sizes": [
+    0.5,
+    1,
+    2,
+    5,
+    10
+   ],
+   "unit": "cm",
+   "description": "one frame of one hand displaced as a whole by d in a random direction"
+  },
+  {
+   "id": "head_jump",
+   "label": "Head (SLAM) jump",
+   "sizes": [
+    1,
+    2,
+    5,
+    10
+   ],
+   "unit": "cm",
+   "description": "head pose and both hands shifted by d in the world frame from one frame on, as a SLAM relocalisation would do"
+  },
+  {
+   "id": "swap",
+   "label": "Left and right swapped",
+   "sizes": [
+    60
+   ],
+   "unit": "frames",
+   "description": "left and right hand keypoints and wrist poses exchanged for 60 frames (2 s)"
+  },
+  {
+   "id": "bone",
+   "label": "Finger stretch",
+   "sizes": [
+    1.1,
+    1.2,
+    1.3,
+    1.5
+   ],
+   "unit": "scale",
+   "description": "one finger's PIP, DIP and tip pushed away from its MCP joint by a factor f for 30 frames"
+  }
+ ],
+ "results": [
+  {
+   "defectId": "zero_gap",
+   "checkId": "zero_rows",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 3,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "zero_gap",
+   "checkId": "zero_rows",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 10,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "zero_gap",
+   "checkId": "zero_rows",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 30,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "zero_gap",
+   "checkId": "zero_rows",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 90,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "hold_gap",
+   "checkId": "exact_fill_rule",
+   "checkVersion": "reference",
+   "generation": "current",
+   "size": 3,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "hold_gap",
+   "checkId": "exact_fill_rule",
+   "checkVersion": "reference",
+   "generation": "current",
+   "size": 10,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "hold_gap",
+   "checkId": "exact_fill_rule",
+   "checkVersion": "reference",
+   "generation": "current",
+   "size": 30,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "hold_gap",
+   "checkId": "exact_fill_rule",
+   "checkVersion": "reference",
+   "generation": "current",
+   "size": 90,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "hold_gap",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 3,
+   "recall": 0.0196078431372549,
+   "n": 51,
+   "falseAlarmRate": 0.0010062401910354512
+  },
+  {
+   "defectId": "hold_gap",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 10,
+   "recall": 0.11764705882352941,
+   "n": 51,
+   "falseAlarmRate": 0.0010062401910354512
+  },
+  {
+   "defectId": "hold_gap",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 30,
+   "recall": 0.19607843137254902,
+   "n": 51,
+   "falseAlarmRate": 0.0010062401910354512
+  },
+  {
+   "defectId": "hold_gap",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 90,
+   "recall": 0.47058823529411764,
+   "n": 51,
+   "falseAlarmRate": 0.0010062401910354512
+  },
+  {
+   "defectId": "linear_gap",
+   "checkId": "exact_fill_rule",
+   "checkVersion": "reference",
+   "generation": "current",
+   "size": 3,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "linear_gap",
+   "checkId": "exact_fill_rule",
+   "checkVersion": "reference",
+   "generation": "current",
+   "size": 10,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "linear_gap",
+   "checkId": "exact_fill_rule",
+   "checkVersion": "reference",
+   "generation": "current",
+   "size": 30,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "linear_gap",
+   "checkId": "exact_fill_rule",
+   "checkVersion": "reference",
+   "generation": "current",
+   "size": 90,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "linear_gap",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 3,
+   "recall": 0.0,
+   "n": 51,
+   "falseAlarmRate": 0.0010062401910354512
+  },
+  {
+   "defectId": "linear_gap",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 10,
+   "recall": 0.0196078431372549,
+   "n": 51,
+   "falseAlarmRate": 0.0010062401910354512
+  },
+  {
+   "defectId": "linear_gap",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 30,
+   "recall": 0.0,
+   "n": 51,
+   "falseAlarmRate": 0.0010062401910354512
+  },
+  {
+   "defectId": "linear_gap",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 90,
+   "recall": 0.0392156862745098,
+   "n": 51,
+   "falseAlarmRate": 0.0010062401910354512
+  },
+  {
+   "defectId": "jitter",
+   "checkId": "jitter",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 0.5,
+   "recall": 0.0784313725490196,
+   "n": 51,
+   "falseAlarmRate": 0.058823529411764705
+  },
+  {
+   "defectId": "jitter",
+   "checkId": "jitter",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 1,
+   "recall": 0.11764705882352941,
+   "n": 51,
+   "falseAlarmRate": 0.058823529411764705
+  },
+  {
+   "defectId": "jitter",
+   "checkId": "jitter",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 2,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.058823529411764705
+  },
+  {
+   "defectId": "jitter",
+   "checkId": "jitter",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 4,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.058823529411764705
+  },
+  {
+   "defectId": "spike",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 0.5,
+   "recall": 0.0,
+   "n": 51,
+   "falseAlarmRate": 0.0010062401910354512
+  },
+  {
+   "defectId": "spike",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 1,
+   "recall": 0.0,
+   "n": 51,
+   "falseAlarmRate": 0.0010062401910354512
+  },
+  {
+   "defectId": "spike",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 2,
+   "recall": 0.0,
+   "n": 51,
+   "falseAlarmRate": 0.0010062401910354512
+  },
+  {
+   "defectId": "spike",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 5,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0010062401910354512
+  },
+  {
+   "defectId": "spike",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 10,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0010062401910354512
+  },
+  {
+   "defectId": "spike",
+   "checkId": "acceleration_rule",
+   "checkVersion": "reference",
+   "generation": "current",
+   "size": 0.5,
+   "recall": 0.0196078431372549,
+   "n": 51,
+   "falseAlarmRate": 0.0010062401910354512
+  },
+  {
+   "defectId": "spike",
+   "checkId": "acceleration_rule",
+   "checkVersion": "reference",
+   "generation": "current",
+   "size": 1,
+   "recall": 0.0,
+   "n": 51,
+   "falseAlarmRate": 0.0010062401910354512
+  },
+  {
+   "defectId": "spike",
+   "checkId": "acceleration_rule",
+   "checkVersion": "reference",
+   "generation": "current",
+   "size": 2,
+   "recall": 0.0,
+   "n": 51,
+   "falseAlarmRate": 0.0010062401910354512
+  },
+  {
+   "defectId": "spike",
+   "checkId": "acceleration_rule",
+   "checkVersion": "reference",
+   "generation": "current",
+   "size": 5,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0010062401910354512
+  },
+  {
+   "defectId": "spike",
+   "checkId": "acceleration_rule",
+   "checkVersion": "reference",
+   "generation": "current",
+   "size": 10,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0010062401910354512
+  },
+  {
+   "defectId": "head_jump",
+   "checkId": "slam_jump",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 1,
+   "recall": 0.0196078431372549,
+   "n": 51,
+   "falseAlarmRate": 0.0009987309358784702
+  },
+  {
+   "defectId": "head_jump",
+   "checkId": "slam_jump",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 2,
+   "recall": 0.9607843137254902,
+   "n": 51,
+   "falseAlarmRate": 0.0009987309358784702
+  },
+  {
+   "defectId": "head_jump",
+   "checkId": "slam_jump",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 5,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0009987309358784702
+  },
+  {
+   "defectId": "head_jump",
+   "checkId": "slam_jump",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 10,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0009987309358784702
+  },
+  {
+   "defectId": "head_jump",
+   "checkId": "mecka_glitch_rule",
+   "checkVersion": "reference",
+   "generation": "current",
+   "size": 1,
+   "recall": 0.0,
+   "n": 51,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "head_jump",
+   "checkId": "mecka_glitch_rule",
+   "checkVersion": "reference",
+   "generation": "current",
+   "size": 2,
+   "recall": 0.0,
+   "n": 51,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "head_jump",
+   "checkId": "mecka_glitch_rule",
+   "checkVersion": "reference",
+   "generation": "current",
+   "size": 5,
+   "recall": 0.49019607843137253,
+   "n": 51,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "head_jump",
+   "checkId": "mecka_glitch_rule",
+   "checkVersion": "reference",
+   "generation": "current",
+   "size": 10,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "swap",
+   "checkId": "derived_streams",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 60,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0010062401910354512
+  },
+  {
+   "defectId": "swap",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 60,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0010062401910354512
+  },
+  {
+   "defectId": "bone",
+   "checkId": "skeleton_break",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 1.1,
+   "recall": 0.0,
+   "n": 51,
+   "falseAlarmRate": 0.0009987309358784702
+  },
+  {
+   "defectId": "bone",
+   "checkId": "skeleton_break",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 1.2,
+   "recall": 0.0196078431372549,
+   "n": 51,
+   "falseAlarmRate": 0.0009987309358784702
+  },
+  {
+   "defectId": "bone",
+   "checkId": "skeleton_break",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 1.3,
+   "recall": 0.1568627450980392,
+   "n": 51,
+   "falseAlarmRate": 0.0009987309358784702
+  },
+  {
+   "defectId": "bone",
+   "checkId": "skeleton_break",
+   "checkVersion": "v1",
+   "generation": "current",
+   "size": 1.5,
+   "recall": 1.0,
+   "n": 51,
+   "falseAlarmRate": 0.0009987309358784702
+  },
+  {
+   "defectId": "zero_gap",
+   "checkId": "zero_rows",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 3,
+   "recall": 1.0,
+   "n": 52,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "zero_gap",
+   "checkId": "zero_rows",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 10,
+   "recall": 1.0,
+   "n": 52,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "zero_gap",
+   "checkId": "zero_rows",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 30,
+   "recall": 1.0,
+   "n": 52,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "zero_gap",
+   "checkId": "zero_rows",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 90,
+   "recall": 1.0,
+   "n": 52,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "hold_gap",
+   "checkId": "exact_fill_rule",
+   "checkVersion": "reference",
+   "generation": "mono",
+   "size": 3,
+   "recall": 1.0,
+   "n": 52,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "hold_gap",
+   "checkId": "exact_fill_rule",
+   "checkVersion": "reference",
+   "generation": "mono",
+   "size": 10,
+   "recall": 1.0,
+   "n": 52,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "hold_gap",
+   "checkId": "exact_fill_rule",
+   "checkVersion": "reference",
+   "generation": "mono",
+   "size": 30,
+   "recall": 1.0,
+   "n": 52,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "hold_gap",
+   "checkId": "exact_fill_rule",
+   "checkVersion": "reference",
+   "generation": "mono",
+   "size": 90,
+   "recall": 1.0,
+   "n": 52,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "hold_gap",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 3,
+   "recall": 0.057692307692307696,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "hold_gap",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 10,
+   "recall": 0.15384615384615385,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "hold_gap",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 30,
+   "recall": 0.4807692307692308,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "hold_gap",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 90,
+   "recall": 0.6346153846153846,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "linear_gap",
+   "checkId": "exact_fill_rule",
+   "checkVersion": "reference",
+   "generation": "mono",
+   "size": 3,
+   "recall": 1.0,
+   "n": 52,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "linear_gap",
+   "checkId": "exact_fill_rule",
+   "checkVersion": "reference",
+   "generation": "mono",
+   "size": 10,
+   "recall": 1.0,
+   "n": 52,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "linear_gap",
+   "checkId": "exact_fill_rule",
+   "checkVersion": "reference",
+   "generation": "mono",
+   "size": 30,
+   "recall": 1.0,
+   "n": 52,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "linear_gap",
+   "checkId": "exact_fill_rule",
+   "checkVersion": "reference",
+   "generation": "mono",
+   "size": 90,
+   "recall": 1.0,
+   "n": 52,
+   "falseAlarmRate": 0.0
+  },
+  {
+   "defectId": "linear_gap",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 3,
+   "recall": 0.0,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "linear_gap",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 10,
+   "recall": 0.0,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "linear_gap",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 30,
+   "recall": 0.019230769230769232,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "linear_gap",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 90,
+   "recall": 0.038461538461538464,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "jitter",
+   "checkId": "jitter",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 0.5,
+   "recall": 0.07692307692307693,
+   "n": 52,
+   "falseAlarmRate": 0.057692307692307696
+  },
+  {
+   "defectId": "jitter",
+   "checkId": "jitter",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 1,
+   "recall": 0.11538461538461539,
+   "n": 52,
+   "falseAlarmRate": 0.057692307692307696
+  },
+  {
+   "defectId": "jitter",
+   "checkId": "jitter",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 2,
+   "recall": 0.8846153846153846,
+   "n": 52,
+   "falseAlarmRate": 0.057692307692307696
+  },
+  {
+   "defectId": "jitter",
+   "checkId": "jitter",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 4,
+   "recall": 1.0,
+   "n": 52,
+   "falseAlarmRate": 0.057692307692307696
+  },
+  {
+   "defectId": "spike",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 0.5,
+   "recall": 0.0,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "spike",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 1,
+   "recall": 0.0,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "spike",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 2,
+   "recall": 0.0,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "spike",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 5,
+   "recall": 0.0,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "spike",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 10,
+   "recall": 0.038461538461538464,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "spike",
+   "checkId": "acceleration_rule",
+   "checkVersion": "reference",
+   "generation": "mono",
+   "size": 0.5,
+   "recall": 0.0,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "spike",
+   "checkId": "acceleration_rule",
+   "checkVersion": "reference",
+   "generation": "mono",
+   "size": 1,
+   "recall": 0.0,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "spike",
+   "checkId": "acceleration_rule",
+   "checkVersion": "reference",
+   "generation": "mono",
+   "size": 2,
+   "recall": 0.0,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "spike",
+   "checkId": "acceleration_rule",
+   "checkVersion": "reference",
+   "generation": "mono",
+   "size": 5,
+   "recall": 0.019230769230769232,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "spike",
+   "checkId": "acceleration_rule",
+   "checkVersion": "reference",
+   "generation": "mono",
+   "size": 10,
+   "recall": 1.0,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "head_jump",
+   "checkId": "slam_jump",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 1,
+   "recall": 0.019230769230769232,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "head_jump",
+   "checkId": "slam_jump",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 2,
+   "recall": 0.0,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "head_jump",
+   "checkId": "slam_jump",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 5,
+   "recall": 0.2692307692307692,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "head_jump",
+   "checkId": "slam_jump",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 10,
+   "recall": 1.0,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "head_jump",
+   "checkId": "mecka_glitch_rule",
+   "checkVersion": "reference",
+   "generation": "mono",
+   "size": 1,
+   "recall": 0.019230769230769232,
+   "n": 52,
+   "falseAlarmRate": 0.0035564058226947746
+  },
+  {
+   "defectId": "head_jump",
+   "checkId": "mecka_glitch_rule",
+   "checkVersion": "reference",
+   "generation": "mono",
+   "size": 2,
+   "recall": 0.0,
+   "n": 52,
+   "falseAlarmRate": 0.0035564058226947746
+  },
+  {
+   "defectId": "head_jump",
+   "checkId": "mecka_glitch_rule",
+   "checkVersion": "reference",
+   "generation": "mono",
+   "size": 5,
+   "recall": 0.5576923076923077,
+   "n": 52,
+   "falseAlarmRate": 0.0035564058226947746
+  },
+  {
+   "defectId": "head_jump",
+   "checkId": "mecka_glitch_rule",
+   "checkVersion": "reference",
+   "generation": "mono",
+   "size": 10,
+   "recall": 1.0,
+   "n": 52,
+   "falseAlarmRate": 0.0035564058226947746
+  },
+  {
+   "defectId": "swap",
+   "checkId": "derived_streams",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 60,
+   "recall": 0.057692307692307696,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "swap",
+   "checkId": "wrist_teleport",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 60,
+   "recall": 1.0,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "bone",
+   "checkId": "skeleton_break",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 1.1,
+   "recall": 0.019230769230769232,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "bone",
+   "checkId": "skeleton_break",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 1.2,
+   "recall": 0.1346153846153846,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "bone",
+   "checkId": "skeleton_break",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 1.3,
+   "recall": 0.7307692307692307,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  },
+  {
+   "defectId": "bone",
+   "checkId": "skeleton_break",
+   "checkVersion": "v1",
+   "generation": "mono",
+   "size": 1.5,
+   "recall": 1.0,
+   "n": 52,
+   "falseAlarmRate": 0.0010056044050378327
+  }
+ ],
+ "comparisons": [
+  {
+   "label": "Mecka's glitch rule (clean frames flagged 0.00%, clean episodes 0%) against slam_jump calibrated at 0.1% of clean frames",
+   "a": "mecka_glitch_rule",
+   "b": "slam_jump",
+   "defectId": "head_jump",
+   "generation": "current",
+   "size": 1,
+   "aOnly": 0,
+   "bOnly": 1,
+   "both": 0,
+   "neither": 50,
+   "mcnemarP": 1.0
+  },
+  {
+   "label": "Mecka's glitch rule (clean frames flagged 0.00%, clean episodes 0%) against slam_jump calibrated at 0.1% of clean frames",
+   "a": "mecka_glitch_rule",
+   "b": "slam_jump",
+   "defectId": "head_jump",
+   "generation": "current",
+   "size": 2,
+   "aOnly": 0,
+   "bOnly": 49,
+   "both": 0,
+   "neither": 2,
+   "mcnemarP": 3.552713678800501e-15
+  },
+  {
+   "label": "Mecka's glitch rule (clean frames flagged 0.00%, clean episodes 0%) against slam_jump calibrated at 0.1% of clean frames",
+   "a": "mecka_glitch_rule",
+   "b": "slam_jump",
+   "defectId": "head_jump",
+   "generation": "current",
+   "size": 5,
+   "aOnly": 0,
+   "bOnly": 26,
+   "both": 25,
+   "neither": 0,
+   "mcnemarP": 2.9802322387695312e-08
+  },
+  {
+   "label": "Mecka's glitch rule (clean frames flagged 0.00%, clean episodes 0%) against slam_jump calibrated at 0.1% of clean frames",
+   "a": "mecka_glitch_rule",
+   "b": "slam_jump",
+   "defectId": "head_jump",
+   "generation": "current",
+   "size": 10,
+   "aOnly": 0,
+   "bOnly": 0,
+   "both": 51,
+   "neither": 0,
+   "mcnemarP": 1.0
+  },
+  {
+   "label": "Mecka's glitch rule (clean frames flagged 0.36%, clean episodes 35%) against slam_jump calibrated at 0.1% of clean frames",
+   "a": "mecka_glitch_rule",
+   "b": "slam_jump",
+   "defectId": "head_jump",
+   "generation": "mono",
+   "size": 1,
+   "aOnly": 0,
+   "bOnly": 0,
+   "both": 1,
+   "neither": 51,
+   "mcnemarP": 1.0
+  },
+  {
+   "label": "Mecka's glitch rule (clean frames flagged 0.36%, clean episodes 35%) against slam_jump calibrated at 0.1% of clean frames",
+   "a": "mecka_glitch_rule",
+   "b": "slam_jump",
+   "defectId": "head_jump",
+   "generation": "mono",
+   "size": 2,
+   "aOnly": 0,
+   "bOnly": 0,
+   "both": 0,
+   "neither": 52,
+   "mcnemarP": 1.0
+  },
+  {
+   "label": "Mecka's glitch rule (clean frames flagged 0.36%, clean episodes 35%) against slam_jump calibrated at 0.1% of clean frames",
+   "a": "mecka_glitch_rule",
+   "b": "slam_jump",
+   "defectId": "head_jump",
+   "generation": "mono",
+   "size": 5,
+   "aOnly": 15,
+   "bOnly": 0,
+   "both": 14,
+   "neither": 23,
+   "mcnemarP": 6.103515625e-05
+  },
+  {
+   "label": "Mecka's glitch rule (clean frames flagged 0.36%, clean episodes 35%) against slam_jump calibrated at 0.1% of clean frames",
+   "a": "mecka_glitch_rule",
+   "b": "slam_jump",
+   "defectId": "head_jump",
+   "generation": "mono",
+   "size": 10,
+   "aOnly": 0,
+   "bOnly": 0,
+   "both": 52,
+   "neither": 0,
+   "mcnemarP": 1.0
+  }
+ ],
+ "notes": [
+  "9 of 60 current candidates were already flagged by a gate or verifier check (hand_out_of_view 3, placeholder_head_pose 5, skeleton_break 2) and were removed before planting, so 51 remain.",
+  "8 of 60 mono candidates were already flagged by a gate or verifier check (hand_out_of_view 5, slam_jump 2, wrist_teleport 3) and were removed before planting, so 52 remain.",
+  "Recall is localized: a planted copy counts as caught when the detector flags a frame within 2 frames of the planted frames. Jitter is an episode statistic, calibrated so 5% of clean episodes are flagged.",
+  "Calibrated thresholds at a 0.1% frame budget, current and mono: head step for slam_jump 1.7 and 5.2 cm, wrist step 4.8 and 12.5 cm, acceleration 69 and 154 m/s2, bone deviation 43% and 12%.",
+  "At the gate's own fixed thresholds (0.30 m for slam_jump and wrist_teleport), the largest recall on any planted hand glitch or head jump (at most 10 cm) is 0%. The gate thresholds target teleport-scale defects with no false alarms on clean data; the calibrated scores show how far below them a defect can hide.",
+  "hand_out_of_view and placeholder_head_pose have no planted floor. Planting a hand outside the image is circular because the projection is the label, and a constant head pose is an exact rule, so both are measured by the blinded audit instead.",
+  "Zeros, holds and straight lines are exact signatures, so exact rules catch them at no false alarms. A learned gap filler would write natural motion that none of these rules sees.",
+  "Mecka's glitch rule flags 35% of clean mono episodes and 0% of clean current ones, because real mono head motion already crosses 5 cm or 10 degrees in one frame.",
+  "Single defects on one hand at a time miss failures that arrive together, and recall says nothing about severity or about precision in deployment, which the audit measures."
+ ]
+}

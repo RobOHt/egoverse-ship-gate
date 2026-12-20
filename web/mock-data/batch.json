@@ -1,0 +1,293 @@
+{
+ "batchId": "random-active-153",
+ "description": "153 active episodes drawn at random from the bucket with seed 7, 132 freeform and 21 flagship. Placeholder head pose episodes are held from the delivery, so the rate after dispositions is over the 141 episodes that remain.",
+ "n": 153,
+ "hours": 3.397,
+ "spec": {
+  "id": "egocentric-manipulation",
+  "version": "v1",
+  "criticalRules": [
+   "hand_out_of_view",
+   "placeholder_head_pose",
+   "slam_jump",
+   "wrist_teleport",
+   "derived_streams",
+   "zero_rows"
+  ],
+  "majorRules": [
+   "skeleton_break"
+  ],
+  "maxCriticalRate": 0.05,
+  "confidence": 0.95,
+  "method": "one sided Wilson upper bound",
+  "text": "# Ship spec for egocentric manipulation deliveries (MOCK DATA)\nid: egocentric-manipulation\nversion: v1\napplies_to: one random draw of active episodes per delivery\n\nship_rule:\n  statistic: share of episodes failing any critical rule\n  max_critical_rate: 0.05\n  confidence: 0.95\n  method: one sided Wilson upper bound\n  ship_when: upper_bound <= max_critical_rate\n\ncritical_rules:\n  - hand_out_of_view\n  - placeholder_head_pose\n  - slam_jump\n  - wrist_teleport\n  - derived_streams\n  - zero_rows\n\nmajor_rules:\n  - skeleton_break        # counts as critical until a reviewer clears it\n\ndispositions:\n  hand_out_of_view: trim flagged frames plus 15 either side, drop above 20% of frames\n  placeholder_head_pose: mark, hold from egocentric action deliveries\n  slam_jump: split at the jump, or trim the action chunks that span it\n  wrist_teleport: trim the step plus 15 frames either side\n  skeleton_break: review\n  derived_streams: drop\n  zero_rows: drop\n\nstability:\n  bootstrap_reps: 10000\n  planning_true_rates: [0.01, 0.02, 0.03, 0.04]\n"
+ },
+ "before": {
+  "flagged": 22,
+  "interval": {
+   "rate": 0.1438,
+   "ciLow": 0.0969,
+   "ciHigh": 0.2081,
+   "method": "wilson"
+  },
+  "upperBound": 0.1966,
+  "decision": "no-ship",
+  "byRule": [
+   {
+    "checkId": "hand_out_of_view",
+    "flagged": 4
+   },
+   {
+    "checkId": "placeholder_head_pose",
+    "flagged": 12
+   },
+   {
+    "checkId": "slam_jump",
+    "flagged": 1
+   },
+   {
+    "checkId": "wrist_teleport",
+    "flagged": 1
+   },
+   {
+    "checkId": "derived_streams",
+    "flagged": 0
+   },
+   {
+    "checkId": "zero_rows",
+    "flagged": 0
+   },
+   {
+    "checkId": "skeleton_break",
+    "flagged": 7
+   }
+  ]
+ },
+ "dispositions": [
+  {
+   "checkId": "placeholder_head_pose",
+   "action": "mark",
+   "episodes": 12,
+   "hoursRemoved": 0,
+   "detail": "Marked as not egocentric trajectories and held from this delivery."
+  },
+  {
+   "checkId": "hand_out_of_view",
+   "action": "trim",
+   "episodes": 4,
+   "hoursRemoved": 0.0035,
+   "detail": "Flagged frames trimmed with 15 frames either side. None exceeded the 20% drop limit."
+  },
+  {
+   "checkId": "slam_jump",
+   "action": "trim",
+   "episodes": 1,
+   "hoursRemoved": 0.0009,
+   "detail": "Split at the jump. The 100 frame action chunks that span it are removed."
+  },
+  {
+   "checkId": "wrist_teleport",
+   "action": "trim",
+   "episodes": 1,
+   "hoursRemoved": 0,
+   "detail": "Same frame as the SLAM jump, already removed by that split."
+  },
+  {
+   "checkId": "skeleton_break",
+   "action": "review",
+   "episodes": 7,
+   "hoursRemoved": 0,
+   "detail": "Queued for review. 5 have no other flag and keep failing until a reviewer clears them."
+  }
+ ],
+ "after": {
+  "flagged": 5,
+  "interval": {
+   "rate": 0.0355,
+   "ciLow": 0.0152,
+   "ciHigh": 0.0803,
+   "method": "wilson"
+  },
+  "upperBound": 0.071,
+  "decision": "no-ship",
+  "hoursShippable": 3.004,
+  "hoursHeld": 0.388
+ },
+ "stability": {
+  "flipProbability": 0.115,
+  "bootstrapReps": 10000,
+  "sampleSizes": [
+   {
+    "trueRate": 0.01,
+    "n": 81
+   },
+   {
+    "trueRate": 0.02,
+    "n": 143
+   },
+   {
+    "trueRate": 0.03,
+    "n": 322
+   },
+   {
+    "trueRate": 0.04,
+    "n": 1286
+   }
+  ]
+ },
+ "episodeIds": [
+  "696bc3982a9a68766920de00",
+  "696dd11f4d2f71b8d51ea3d9",
+  "69b546a4ffbcef2361fd4555",
+  "69b51087cf7413b53d1929cf",
+  "69b5909aacb24cf31692ea07",
+  "69b4aa4d2127166166f18bc1",
+  "69b49bf4827f8909e882675a",
+  "69b2711a7f8ad153dc9a6a33",
+  "6984bab7655b7ac12078143b",
+  "69a69099bb4bc4f4c9d4a543",
+  "694d5b06324e3e034261701a",
+  "699204e9e3e2c7bb1056ac65",
+  "69b5336c9e5d189b4aae8437",
+  "696ce820c14d3f6041dd6aeb",
+  "69716a85a3492b577d5cab5a",
+  "6970ea1340dfe8ecedbf84bf",
+  "696e8772589599cd07908c31",
+  "6973021473eb6661306ee486",
+  "69b4ae0c1cdb3cb1bcb163db",
+  "69b4ace7d99f32c1d53321aa",
+  "696bcc35c75cf6e4320e2a43",
+  "69b332f9515f1ecf12131e16",
+  "69b1cd9aa54d92d7ca5c8845",
+  "69875c54eff9b6ba2f55085f",
+  "6977ddca02c8861885f8b048",
+  "695572fe1850fb77e1f51cf4",
+  "69777c5654f74b6f2946b785",
+  "6942745acb336498395ff1be",
+  "6979285f518c02673de09ba1",
+  "6949bafef334bb16f3ff52b5",
+  "6997852ca2da8258419db445",
+  "6960a8881a09f19357d8a5d6",
+  "69524c980edab73a9980b455",
+  "695719b8fe85c64371fc2ac8",
+  "695a41d92a7439e115cfff8a",
+  "6948a842ee010bb9b10a3083",
+  "69925ba411fc7fe5cc13fcf4",
+  "695481435f24149e23d550bd",
+  "69a74b00301d85d6e16cef01",
+  "69ac280baa9dd4ac3f18272b",
+  "697970c7eab5c43cefa59ba8",
+  "69627e3a213ec74e81cb4e23",
+  "69a46e7346402216a67166a5",
+  "69a6c1d1c47b9e04b4551184",
+  "6938401e778fbbf5e7898c14",
+  "697968ca414987b4312a272a",
+  "69899e1e1ebbaaf98452b1cf",
+  "69a312924d021cea1d1b61f6",
+  "695360a94830c740cc030ec4",
+  "697329b7b2e8b93d15f1ddc2",
+  "696fa773ad1403d5d78b218f",
+  "6995494907b20867f37d7be1",
+  "699c3ce3c5a6f490342ccd75",
+  "6937a91b4fd1d9e40910a4c3",
+  "69b8f15f7c9a51b7a11dd909",
+  "694768689e24e6f209910c53",
+  "695d9e320971aa62be18530e",
+  "69954f358f9a241a666b0035",
+  "697a5b4655c1d22912606b67",
+  "6932272bda534fa8afc032d9",
+  "693f5b871a3ef29cb776bf59",
+  "693b565de191270521f54a6f",
+  "6947563b7e72468287eebff3",
+  "6942c66b4136a2781cccce73",
+  "695d5090774302130c90e7ac",
+  "698aa1db5c2c4996d64456f2",
+  "6964aadf19b470a5892b6970",
+  "699710ce6e9f47d697481955",
+  "6957dde545cb7fe02e17b083",
+  "6981f34bbef35cabbaac8881",
+  "69577e49307d832f9aceace0",
+  "69b539cf46349bd9b614be89",
+  "696911914a51ddc82798996c",
+  "695b8fb5ec51011966c71d05",
+  "69958e167ca685668a3d4830",
+  "6996c4c8f9ea634d0a03859a",
+  "6985457da03be1bfbc849be7",
+  "69b6527b80ee09cc0e0faa4d",
+  "694de14082727057b6498dd6",
+  "69537e59e0018551948781b1",
+  "695222a9883a257d69a9f615",
+  "693d27f9054818eeb97178f5",
+  "69ac5e0afcae2be834dae89e",
+  "697d2caae6f5ffd45838c565",
+  "698befb133b96c784ffec39c",
+  "692ea023ed9d31e0a59fdafc",
+  "6970fb399fd840c15f3ef068",
+  "6945fe91ef5992d3b8311767",
+  "695ace88b7ff62c531986b70",
+  "6965f1d1dcbfa82d0e1b2f63",
+  "695342ae9b169d7084bb819d",
+  "698bfdf1261938b22e8f479c",
+  "699898ca60eb7ec1fe7aea47",
+  "69b1acb9b439f535b5ec9794",
+  "69306603ebdcb149d3b9e8db",
+  "694ab22f943cd8fd6e0fddba",
+  "698135a43c4fab23a85c7ccd",
+  "69392d511a84093febea28bf",
+  "6980f42c5c486f80d233dd9b",
+  "6948e2b060f8b451f0d33ad8",
+  "699f65b2e1d6dd29f658fee9",
+  "696cd0df07af258afc2058cc",
+  "698eba97d3426f4403a2924a",
+  "6974e53503f9b61be4e182ea",
+  "697a7943ed145227ac51224e",
+  "6987265907612e1e730b5c6b",
+  "69700aba04cc55c87144a8fb",
+  "6946e8994a221c3d83fbfc29",
+  "695f6ccb0edac10a2c96a000",
+  "696c43becb0e4683bfd95e0e",
+  "69325381d0b1baa34e34fd53",
+  "6989e7a765f794b2ebf79d4b",
+  "692ef42d7f8a8d08eeb33896",
+  "69647ae6df8570591e2afd88",
+  "696c9441c4d36aefd4593aca",
+  "693283124a6ad1ce647fe8ee",
+  "6959cee3543b88156b0cf694",
+  "6975343ef883b59c34129c7e",
+  "699dd17c390ffcc064ee93b2",
+  "6936f7148cf230f46add7d3e",
+  "695ce1eb95801d912648c714",
+  "693c1099c29b86e6260c8f2e",
+  "6965cf1885671ec7d8a86d60",
+  "69990e13043d225920aeb740",
+  "6970b22e7bc913b47c65092c",
+  "6978e5437389fdbb51a21b7a",
+  "699513368bd870e8268863db",
+  "69728faa36a4b4eb480faa21",
+  "6950d880c15db05b5aeb8776",
+  "696a0e63c6b4e21a847cd508",
+  "6983aae5e48cef0600938f35",
+  "693c5b478293f6c6d60977be",
+  "692ee089952b26f4cc71a4c4",
+  "692ea69aaec602a46af10589",
+  "69b7e254a463cda2c2d1d876",
+  "694c1ae1f7d29eccf98f86ca",
+  "69aec56b1963b10f06a884e6",
+  "69b9b89b810fb874c3982bab",
+  "6933ab756f9de514ce75caa0",
+  "69aab488c12b5c0650eb4ac0",
+  "6972e7474d95d07d53d94d50",
+  "694b44a10212b54ad5da9ee4",
+  "69603d9cd85e712d1dedc62a",
+  "6965db7a144bef472a9111b3",
+  "697ee7b853704ff70d00986f",
+  "6991a83db0b05a1d087ab509",
+  "6960447308531eb111d26d2a",
+  "695cd0337f46cd8057df03ef",
+  "6981b17eb16b54e370dc3e6a",
+  "69b705319015ff8679ba520e",
+  "697f663da0452db2f2fa278c",
+  "69450ee5d660929083a822fa",
+  "69a2317afa9ed3d3c8a9bdd8"
+ ]
+}
