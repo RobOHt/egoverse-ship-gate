@@ -1,0 +1,3677 @@
+{
+ "reviewers": [
+  {
+   "id": "gemini-4-neon-a",
+   "label": "Gemini 4 Neon, pass A",
+   "kind": "model",
+   "model": "gemini-4-neon",
+   "note": "Independent blinded multimodal pass that saw only the rendered frames and rubric question, never whether an item was flagged or which episode it came from. Cached on disk by the hash of reviewer, prompt, and image bytes."
+  },
+  {
+   "id": "gemini-4-neon-b",
+   "label": "Gemini 4 Neon, pass B",
+   "kind": "model",
+   "model": "gemini-4-neon",
+   "note": "Second independent blinded multimodal pass in a fresh session on a differently ordered queue. Measures test-retest rubric stability on the same base model, which is an upper bound on cross-model or human agreement. Visitors can relabel any item live."
+  }
+ ],
+ "rubric": [
+  {
+   "checkId": "hand_out_of_view",
+   "question": "Is the left or right hand visible in this frame?",
+   "guidance": "The projected skeleton of the hand in question is drawn where it lands, with a marker at the image edge when it falls outside. Judge the image, not the skeleton. A hand pressed against the lens counts as covering the lens."
+  },
+  {
+   "checkId": "placeholder_head_pose",
+   "question": "Did the camera move between these frames?",
+   "guidance": "The two frames are one second apart. Compare the background, not the hands. A shift of a few pixels in the background counts as slight movement."
+  },
+  {
+   "checkId": "slam_jump",
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "guidance": "The frames are consecutive, 1/30 s apart. A real move of more than 30 cm or a turn of more than 30 degrees in one frame would change most of the view."
+  },
+  {
+   "checkId": "skeleton_break",
+   "question": "Does the drawn skeleton follow the hand?",
+   "guidance": "Look at each finger. Partly means one finger or the palm is clearly off while the rest follows the hand."
+  }
+ ],
+ "design": "For each gate check, up to 30 flagged episodes and up to 15 unflagged control episodes from the current generation with frame-accurate preview video were drawn deterministically. Items were shuffled into independent orderings for two blinded multimodal passes that saw only the rendered frames and the rubric question, never whether an item was flagged or which episode it came from. An item counts as a confirmed defect when both passes choose a defect answer. Any frame flagged by the privacy screen is excluded from publication.",
+ "items": [
+  {
+   "id": "a043",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b3430d911a770c69a48f3b",
+   "frame": 1064,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a043_a.jpg",
+    "frames/audit_a043_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The marble table corner and the white cord on the left shift slightly between the two frames while the right hand moves the brush."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The stacked sneakers, marbled table, white cord on the left, green cup, and blue bag at bottom right remain completely stationary between frames."
+    }
+   ]
+  },
+  {
+   "id": "a045",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b4aa4d2127166166f18bc1",
+   "frame": 1184,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a045_a.jpg",
+    "frames/audit_a045_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The concrete wall seam and the blue packets near the edges shift by a few pixels between the two frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The grey concrete wall corner, white tabletop, stacked mask packages, and surrounding floor items remain completely stationary between both frames."
+    }
+   ]
+  },
+  {
+   "id": "a003",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692e9c1c92a31767e35da1cc",
+   "frame": 39,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a003.jpg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Not visible",
+     "reason": "Only the right arm and hand appear over the cardboard sheet on the kitchen counter and the left hand is completely out of view."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Not visible",
+     "reason": "Only the right hand holding a yellow cloth on the cardboard sheet is seen and the left hand is completely outside the frame."
+    }
+   ]
+  },
+  {
+   "id": "a112",
+   "checkId": "skeleton_break",
+   "episodeId": "692e9e1db0d3d3c9d260691e",
+   "frame": 153,
+   "kind": "control",
+   "images": [
+    "frames/audit_a112.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Partly",
+     "reason": "The wrist and upper fingers follow the right hand on the table, but the lower yellow finger chains overshoot into empty white space over the shadow."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes",
+     "reason": "The yellow skeleton wrist, thumb, and four curved fingers align cleanly over the real right hand resting on the round white table."
+    }
+   ]
+  },
+  {
+   "id": "a032",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696baa14da6069828e20ce8f",
+   "frame": 1478,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a032_a.jpg",
+    "frames/audit_a032_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The cardboard box top edge and the red wooden grid on the right shift slightly upward and leftward between the two frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The cardboard box on the left, yellow wall boundary, floor tile seams, and brown shelf on the right remain completely stationary across both frames."
+    }
+   ]
+  },
+  {
+   "id": "a031",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696ba34bb0900198ccf5bff4",
+   "frame": 1475,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a031_a.jpg",
+    "frames/audit_a031_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The red crate at the top, the floor tile lines, and the two dark cylinders at the bottom left shift slightly between the two frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The floor tile grout lines, dark round weights, red crate, and cardboard box stay completely stationary while only the hands move."
+    }
+   ]
+  },
+  {
+   "id": "a056",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b551919513882c035695d1",
+   "frame": 1830,
+   "kind": "control",
+   "images": [
+    "frames/audit_a056_a.jpg",
+    "frames/audit_a056_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, clearly",
+     "reason": "The desk background, phone on the left, cans, and yellow area at the top right all shift noticeably to the left across the frame."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes, clearly",
+     "reason": "The workbench, paint cans on the left, blue tub, smartphone, and cardboard boxes clearly shift to the left in the second frame revealing a dark object at the bottom right corner."
+    }
+   ]
+  },
+  {
+   "id": "a064",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696bd25986833e290580c3a1",
+   "frame": 2434,
+   "kind": "control",
+   "images": [
+    "frames/audit_a064_a.jpg",
+    "frames/audit_a064_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The white table edge, yellow tape rolls on the left, and blue basin on the right shift slightly downward in the second frame."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes, slightly",
+     "reason": "The yellow rolls on the left, white tabletop corner, and blue basin on the right shift slightly downward and to the right by a few pixels in the second frame."
+    }
+   ]
+  },
+  {
+   "id": "a041",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b2624f0969c15295529103",
+   "frame": 891,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a041_a.jpg",
+    "frames/audit_a041_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The dark object at the right border and the patterned rug edges shift by several pixels between the two frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The glass table rim, patterned blue rug, light blue tabletop, and floor tile grout lines stay locked in the exact same position in both frames."
+    }
+   ]
+  },
+  {
+   "id": "a042",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b2711a7f8ad153dc9a6a33",
+   "frame": 1032,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a042_a.jpg",
+    "frames/audit_a042_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The wooden bench edge, the wall trim on the left, and the shoe rack on the right shift noticeably downward in the second frame."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The wooden stool, wall molding on the left, shoe rack on the right, and resting sneakers remain completely stationary across both frames."
+    }
+   ]
+  },
+  {
+   "id": "a105",
+   "checkId": "skeleton_break",
+   "episodeId": "696b4ac628ab12fee3734eb3",
+   "frame": 1603,
+   "kind": "control",
+   "images": [
+    "frames/audit_a105.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes",
+     "reason": "The blue skeleton wrist, thumb, and curled fingers align closely with the left hand holding the white outlet."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes",
+     "reason": "The blue skeleton wrist, thumb, and fingers align cleanly over the real left hand holding the wire component above the brown table."
+    }
+   ]
+  },
+  {
+   "id": "a078",
+   "checkId": "slam_jump",
+   "episodeId": "696bc413bd0145c530d37056",
+   "frame": 1035,
+   "kind": "control",
+   "images": [
+    "frames/audit_a078_a.jpg",
+    "frames/audit_a078_b.jpg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The wall, basket, bottles, and containers stay in nearly the exact same positions between the two consecutive frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The stained wall, bottles, plastic tubs, sneaker, and hands show virtually no change between the two consecutive frames."
+    }
+   ]
+  },
+  {
+   "id": "a030",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692e9e1db0d3d3c9d260691e",
+   "frame": 48,
+   "kind": "control",
+   "images": [
+    "frames/audit_a030.jpg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Partly visible",
+     "reason": "The fingers and upper back of the left hand are visible at the bottom edge of the frame while the wrist and lower palm are cropped off."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Partly visible",
+     "reason": "The fingers and upper back of the left hand appear on the white table at the bottom edge while the lower palm and wrist are cropped off."
+    }
+   ]
+  },
+  {
+   "id": "a026",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692eddda4cbe80983737fe0c",
+   "frame": 22,
+   "kind": "control",
+   "images": [
+    "frames/audit_a026.jpg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Fully visible",
+     "reason": "The entire right hand is clearly inside the frame gripping the pink cup on the small wooden stool."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Fully visible",
+     "reason": "The entire right hand is clearly visible reaching toward the pink cup on the small wooden stool."
+    }
+   ]
+  },
+  {
+   "id": "a021",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69b551919513882c035695d1",
+   "frame": 1511,
+   "kind": "control",
+   "images": [
+    "frames/audit_a021.jpg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Fully visible",
+     "reason": "The entire right hand and forearm are fully in view over the middle of the wooden desk."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Fully visible",
+     "reason": "The right hand is completely inside the frame near the center of the wooden workbench next to the cardboard boxes of hardware."
+    }
+   ]
+  },
+  {
+   "id": "a098",
+   "checkId": "skeleton_break",
+   "episodeId": "69b49cc0cd6846904ec6cd38",
+   "frame": 1182,
+   "kind": "control",
+   "images": [
+    "frames/audit_a098.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes",
+     "reason": "The blue skeleton wrist, thumb, and fingers closely follow the real left hand holding the white plastic object."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes",
+     "reason": "The blue skeleton wrist, thumb, and fingers closely follow the real left hand holding the white cable package on the table."
+    }
+   ]
+  },
+  {
+   "id": "a111",
+   "checkId": "skeleton_break",
+   "episodeId": "696bd25986833e290580c3a1",
+   "frame": 2093,
+   "kind": "control",
+   "images": [
+    "frames/audit_a111.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes",
+     "reason": "The yellow skeleton wrist, thumb, and fingers track the right hand accurately as it handles the small bag over the tray."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes",
+     "reason": "The yellow skeleton wrist, thumb, and curled fingers closely follow the real right hand sorting dark red items on the blue tray."
+    }
+   ]
+  },
+  {
+   "id": "a029",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696bd25986833e290580c3a1",
+   "frame": 1362,
+   "kind": "control",
+   "images": [
+    "frames/audit_a029.jpg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Fully visible",
+     "reason": "The entire left hand from wrist to fingertips is clearly visible over the blue tray of dark seeds."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Fully visible",
+     "reason": "The entire left hand is clearly visible over the blue circular tray sorting dark red items."
+    }
+   ]
+  },
+  {
+   "id": "a037",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69a663a37f3184ccf64b0ab1",
+   "frame": 912,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a037_a.jpg",
+    "frames/audit_a037_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The white bottle at the top right, the upright sneaker on the left, and the table edge shift slightly upward in the second frame."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The wall corner, standing white sneaker, foam bottle, hanging white cord on the right, and marbled tabletop remain completely stationary across both frames."
+    }
+   ]
+  },
+  {
+   "id": "a086",
+   "checkId": "skeleton_break",
+   "episodeId": "692ea8122fa9ba56c08f818c",
+   "frame": 99,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a086.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes",
+     "reason": "The blue skeleton palm, thumb, and all four extended fingers align closely with the raised left hand."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes",
+     "reason": "The blue skeleton follows the raised open left hand and all five extended fingers cleanly from the wrist to the fingertips."
+    }
+   ]
+  },
+  {
+   "id": "a055",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696da2221b41dc512e994a72",
+   "frame": 832,
+   "kind": "control",
+   "images": [
+    "frames/audit_a055_a.jpg",
+    "frames/audit_a055_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The green bag at the top right, the black table edge, and the bottom left packet shift slightly downward in the second frame."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes, slightly",
+     "reason": "The top right corner of the black mat, red tie above the green bag, and bottom right tray shift slightly upward by a few pixels in the second frame."
+    }
+   ]
+  },
+  {
+   "id": "a077",
+   "checkId": "slam_jump",
+   "episodeId": "692eddda4cbe80983737fe0c",
+   "frame": 113,
+   "kind": "control",
+   "images": [
+    "frames/audit_a077_a.jpg",
+    "frames/audit_a077_b.jpg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The kitchen drawers, floor tiles, stool, and chair frame remain virtually unchanged between the two consecutive frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The kitchen cabinets, tiled floor strip, wooden stool, white cup, and hands appear almost identical across both consecutive frames."
+    }
+   ]
+  },
+  {
+   "id": "a088",
+   "checkId": "skeleton_break",
+   "episodeId": "696b9c4d4c43650cbf6f5a80",
+   "frame": 2306,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a088.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The blue skeleton is shifted off the left side of the gloved hand with one overly long straight finger and the other fingers crumpled out of place."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Partly",
+     "reason": "The blue wrist dot and extended top finger track the gloved left hand, but the skeleton sits shifted to the right edge and the middle fingers curl off into the gap beside the palm."
+    }
+   ]
+  },
+  {
+   "id": "a053",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696e89378c2d9dcaa805a137",
+   "frame": 645,
+   "kind": "control",
+   "images": [
+    "frames/audit_a053_a.jpg",
+    "frames/audit_a053_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The white cardboard sheet on the right, the pink cup lids, and the top table edge shift slightly upward between the two frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes, slightly",
+     "reason": "The wooden desk edges, white bag on the left, pink cups on the right, and bottom right floor corner shift slightly upward by several pixels in the second frame."
+    }
+   ]
+  },
+  {
+   "id": "a001",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692e933639719ab57395b6f9",
+   "frame": 10,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a001.jpg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Not visible",
+     "reason": "Only the right hand is visible on the oval wooden table and the left hand does not appear anywhere in the frame."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Not visible",
+     "reason": "Only the right hand holding a purple cloth on the oval wooden table is seen and the left hand is completely outside the frame."
+    }
+   ]
+  },
+  {
+   "id": "a101",
+   "checkId": "skeleton_break",
+   "episodeId": "69b575ac912b515c163d160d",
+   "frame": 373,
+   "kind": "control",
+   "images": [
+    "frames/audit_a101.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Partly",
+     "reason": "The wrist and thumb follow the left hand on the gold tin, but the drawn fingers extend past the real curled fingertips over the dark gap between tins."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Partly",
+     "reason": "Most of the blue skeleton follows the left hand over the gold tray, but one extended finger shoots straight to the right past the edge of the tray away from the real fingers."
+    }
+   ]
+  },
+  {
+   "id": "a019",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69b575ac912b515c163d160d",
+   "frame": 736,
+   "kind": "control",
+   "images": [
+    "frames/audit_a019.jpg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Fully visible",
+     "reason": "The entire left hand is fully visible resting on the gold tin in the middle of the desk."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Fully visible",
+     "reason": "The entire left hand is clearly visible near the center of the wooden desk next to the gold tray."
+    }
+   ]
+  },
+  {
+   "id": "a068",
+   "checkId": "slam_jump",
+   "episodeId": "69b52c604e58e40d05210853",
+   "frame": 1492,
+   "kind": "control",
+   "images": [
+    "frames/audit_a068_a.jpg",
+    "frames/audit_a068_b.jpg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The sink, blue basin, faucet, shoes, and bottle remain in the same positions across the two consecutive frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The stainless sink, blue bowl, sneakers, red mat, and hands show virtually no change between both consecutive frames."
+    }
+   ]
+  },
+  {
+   "id": "a091",
+   "checkId": "skeleton_break",
+   "episodeId": "696d980fd1d395fa4960af68",
+   "frame": 2468,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a091.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes",
+     "reason": "The yellow skeleton wrist, thumb, and upper fingers track the right hand gripping the screwdriver near the top of the frame."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes",
+     "reason": "The yellow skeleton wrist, palm lines, thumb, and visible upper finger segments follow the real right hand gripping the screwdriver at the top right cleanly."
+    }
+   ]
+  },
+  {
+   "id": "a093",
+   "checkId": "skeleton_break",
+   "episodeId": "6970ea1340dfe8ecedbf84bf",
+   "frame": 1135,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a093.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The yellow skeleton fingers are shifted left of the real right hand and droop down over empty fabric where no fingers are present."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The yellow skeleton overshoots to the left of the real right hand at the right edge so the drawn fingers hang over the grey shirt sleeve and camo fabric."
+    }
+   ]
+  },
+  {
+   "id": "a099",
+   "checkId": "skeleton_break",
+   "episodeId": "69b52c604e58e40d05210853",
+   "frame": 517,
+   "kind": "control",
+   "images": [
+    "frames/audit_a099.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Partly",
+     "reason": "The middle fingers roughly sit on the left hand holding the shoe, but the drawn thumb shoots past the hand onto the white shoe rim and the outer finger sits left of the hand."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Partly",
+     "reason": "Most of the blue skeleton follows the left hand gripping the sneaker collar, but one straight finger line overshoots off the hand onto the white shoe rim."
+    }
+   ]
+  },
+  {
+   "id": "a082",
+   "checkId": "skeleton_break",
+   "episodeId": "692e96e5567c97525f401381",
+   "frame": 30,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a082.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Partly",
+     "reason": "Most of the blue skeleton sits over the left hand gripping the black shirt corner, but the outer drawn finger extends past the fingertip into the white background."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Partly",
+     "reason": "Most of the blue skeleton follows the left hand along the edge of the black shirt at bottom left, but one finger line extends sideways onto the fabric away from the real fingers."
+    }
+   ]
+  },
+  {
+   "id": "a075",
+   "checkId": "slam_jump",
+   "episodeId": "696e3123eb3c1de699cccc27",
+   "frame": 889,
+   "kind": "control",
+   "images": [
+    "frames/audit_a075_a.jpg",
+    "frames/audit_a075_b.jpg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The brown table, red tape dispenser, bottles, and power strip stay in virtually the same positions across the two consecutive frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The dark red table, white stripe, red tape dispenser, scissors, and hands show virtually no change between both consecutive frames."
+    }
+   ]
+  },
+  {
+   "id": "a035",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696d966d9c6845efc42cb9d0",
+   "frame": 1476,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a035_a.jpg",
+    "frames/audit_a035_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The black wire across the white wall, the door frame on the right, and the blue mat shift slightly between the two frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes, slightly",
+     "reason": "The black wall cord, doorframe corner on the right, and marble floor tile seams shift slightly by a few pixels between the first and second frame."
+    }
+   ]
+  },
+  {
+   "id": "a085",
+   "checkId": "skeleton_break",
+   "episodeId": "692ea69aaec602a46af10589",
+   "frame": 89,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a085.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes",
+     "reason": "The blue skeleton wrist, palm, thumb, and all four extended fingers align accurately with the raised left hand."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes",
+     "reason": "The blue skeleton wrist and all five extended fingers follow the large raised open left hand cleanly from palm to fingertips."
+    }
+   ]
+  },
+  {
+   "id": "a069",
+   "checkId": "slam_jump",
+   "episodeId": "696e89378c2d9dcaa805a137",
+   "frame": 2183,
+   "kind": "control",
+   "images": [
+    "frames/audit_a069_a.jpg",
+    "frames/audit_a069_b.jpg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The white bag, open box, cardboard sheet, and pink cups stay in the same positions across the two consecutive frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The wooden desk, white box, green wall, and pink cups remain nearly identical across both consecutive frames."
+    }
+   ]
+  },
+  {
+   "id": "a079",
+   "checkId": "slam_jump",
+   "episodeId": "696bc05575020a567fd37733",
+   "frame": 792,
+   "kind": "control",
+   "images": [
+    "frames/audit_a079_a.jpg",
+    "frames/audit_a079_b.jpg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The tiled table, shoes, containers, and porch greenery stay in virtually the same positions between the two consecutive frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The outdoor tiled ledge, lined up sneakers, concrete pillar, and hands appear almost identical across both consecutive frames."
+    }
+   ]
+  },
+  {
+   "id": "a094",
+   "checkId": "skeleton_break",
+   "episodeId": "6973021473eb6661306ee486",
+   "frame": 1274,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a094.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes",
+     "reason": "The yellow skeleton wrist, thumb, and curled fingers follow the real right hand gripping the side of the black shoe."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes",
+     "reason": "The yellow skeleton aligns cleanly over the right wrist, palm edge, thumb, and curled fingers gripping the black shoe."
+    }
+   ]
+  },
+  {
+   "id": "a062",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696bc413bd0145c530d37056",
+   "frame": 1461,
+   "kind": "control",
+   "images": [
+    "frames/audit_a062_a.jpg",
+    "frames/audit_a062_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The wall stains, two spray bottles at the top right, and dark shoe at the bottom left shift slightly across the frame."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes, clearly",
+     "reason": "The stained white wall, two bottles at upper right, floor line, blue basket, and dark brown shoe clearly shift upward in the second frame."
+    }
+   ]
+  },
+  {
+   "id": "a089",
+   "checkId": "skeleton_break",
+   "episodeId": "696ba743cef1149d4f7a19fb",
+   "frame": 1907,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a089.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes",
+     "reason": "The yellow skeleton wrist, thumb, and curved fingers align closely with the gloved right hand holding the clear bottle."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes",
+     "reason": "The yellow skeleton aligns cleanly over the gloved right wrist, thumb, and curled fingers holding the clear bottle."
+    }
+   ]
+  },
+  {
+   "id": "a024",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696e3123eb3c1de699cccc27",
+   "frame": 524,
+   "kind": "control",
+   "images": [
+    "frames/audit_a024.jpg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Fully visible",
+     "reason": "The entire left hand is clearly visible in the middle of the brown table holding the plastic syringe."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Fully visible",
+     "reason": "The entire left hand is clearly visible holding the syringe near the center of the dark red table."
+    }
+   ]
+  },
+  {
+   "id": "a087",
+   "checkId": "skeleton_break",
+   "episodeId": "696b826ec74b24422e33d7fa",
+   "frame": 2072,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a087.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Partly",
+     "reason": "The wrist and thumb align with the left hand on the planter rim, but the top curved fingers overshoot above the real hand and the outer finger pokes left over the adjacent tray."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes",
+     "reason": "The blue skeleton wrist, thumb, and curled fingers align cleanly over the real left hand gripping the left rim of the black planter tray."
+    }
+   ]
+  },
+  {
+   "id": "a034",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696bc9032c7243cd72c85139",
+   "frame": 1596,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a034_a.jpg",
+    "frames/audit_a034_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The top left corner of the right metal tray and the yellow wedge at the bottom left shift slightly upward by a few pixels in the second frame."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The white tabletop edges, metal trays, and yellow panel at bottom left remain completely stationary across both frames while only the hands move."
+    }
+   ]
+  },
+  {
+   "id": "a054",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b575ac912b515c163d160d",
+   "frame": 767,
+   "kind": "control",
+   "images": [
+    "frames/audit_a054_a.jpg",
+    "frames/audit_a054_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The yellow notebook on the left edge, the wooden window frame at the top, and the yellow speaker on the right shift slightly between the two frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes, slightly",
+     "reason": "The yellow speaker, desk edge, notebook on the left, and floor lamp base shift slightly upward and to the left by a few pixels in the second frame."
+    }
+   ]
+  },
+  {
+   "id": "a071",
+   "checkId": "slam_jump",
+   "episodeId": "696da2221b41dc512e994a72",
+   "frame": 2025,
+   "kind": "control",
+   "images": [
+    "frames/audit_a071_a.jpg",
+    "frames/audit_a071_b.jpg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The black table, woven basket, plastic bags, and white cord stay in virtually the same positions across the two consecutive frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The black mat, woven basket, plastic bags, and surrounding floor objects are almost identical across both consecutive frames."
+    }
+   ]
+  },
+  {
+   "id": "a046",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b4b403d99f32c1d5332249",
+   "frame": 1184,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a046_a.jpg",
+    "frames/audit_a046_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The wall chart at the top, the white cabinet edge on the right, and the dark pouch at the bottom left shift slightly downward in the second frame."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes, slightly",
+     "reason": "The wall chart header at the top, brown desk mat, and dark object at the bottom left shift slightly downward by several pixels in the second frame."
+    }
+   ]
+  },
+  {
+   "id": "a104",
+   "checkId": "skeleton_break",
+   "episodeId": "696bd218a12eec59c7475529",
+   "frame": 915,
+   "kind": "control",
+   "images": [
+    "frames/audit_a104.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes",
+     "reason": "The blue skeleton wrist, thumb, and fingers align closely with the left hand resting near the pink craft paper and stickers."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes",
+     "reason": "The blue skeleton wrist, thumb, and four fingers sit neatly over the real left hand on the yellow tabletop."
+    }
+   ]
+  },
+  {
+   "id": "a022",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696bd218a12eec59c7475529",
+   "frame": 1668,
+   "kind": "control",
+   "images": [
+    "frames/audit_a022.jpg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Fully visible",
+     "reason": "The entire right hand from wrist to fingertips is clearly visible on the craft table next to the blue tray."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Fully visible",
+     "reason": "The entire right hand is clearly visible on the lower right side of the yellow craft table."
+    }
+   ]
+  },
+  {
+   "id": "a109",
+   "checkId": "skeleton_break",
+   "episodeId": "696bc413bd0145c530d37056",
+   "frame": 1927,
+   "kind": "control",
+   "images": [
+    "frames/audit_a109.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Partly",
+     "reason": "The wrist and thumb roughly track the right hand holding the brush, but the drawn index finger overshoots past the brush and the other fingers float up and right off the hand."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes",
+     "reason": "The yellow skeleton follows the right wrist, thumb, extended index finger, and curled fingers gripping the shoe brush accurately."
+    }
+   ]
+  },
+  {
+   "id": "a023",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696b4ac628ab12fee3734eb3",
+   "frame": 1061,
+   "kind": "control",
+   "images": [
+    "frames/audit_a023.jpg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Fully visible",
+     "reason": "The entire left hand is fully visible in the center of the brown wooden desk holding the small white piece."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Fully visible",
+     "reason": "The entire left hand is clearly visible near the center of the dark brown table working with the yellow wire."
+    }
+   ]
+  },
+  {
+   "id": "a058",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696b4ac628ab12fee3734eb3",
+   "frame": 1988,
+   "kind": "control",
+   "images": [
+    "frames/audit_a058_a.jpg",
+    "frames/audit_a058_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The cardboard box flap, the green basket, and the pink bin at the bottom left shift slightly downward between the two frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes, slightly",
+     "reason": "The dark table back edge, curtains, pink bucket at bottom left, and metal bar at bottom right shift slightly downward and to the right by several pixels in the second frame."
+    }
+   ]
+  },
+  {
+   "id": "a110",
+   "checkId": "skeleton_break",
+   "episodeId": "696bc05575020a567fd37733",
+   "frame": 1864,
+   "kind": "control",
+   "images": [
+    "frames/audit_a110.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes",
+     "reason": "The blue skeleton wrist, thumb, and four fingers closely follow the left hand gripping the white sneaker."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes",
+     "reason": "The blue skeleton wrist, thumb, and four fingers follow the real left hand holding the heel of the white sneaker accurately."
+    }
+   ]
+  },
+  {
+   "id": "a044",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b49bf4827f8909e882675a",
+   "frame": 1110,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a044_a.jpg",
+    "frames/audit_a044_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The red floral wallpaper pattern at the top edge, the gray cushion on the left, and the floor grout line at the bottom right shift slightly upward in the second frame."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes, slightly",
+     "reason": "The red flowers on the patterned wallpaper, sofa edge, and bottom right floor border shift slightly upward by a few pixels in the second frame."
+    }
+   ]
+  },
+  {
+   "id": "a090",
+   "checkId": "skeleton_break",
+   "episodeId": "696ce820c14d3f6041dd6aeb",
+   "frame": 1796,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a090.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The yellow skeleton is collapsed into a small jagged cluster shifted off the right wrist and does not follow the real hand or fingers."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The yellow skeleton collapses into a small distorted zigzag shifted to the left side of the right wrist and fails to follow the real palm or fingers."
+    }
+   ]
+  },
+  {
+   "id": "a067",
+   "checkId": "slam_jump",
+   "episodeId": "69b49cc0cd6846904ec6cd38",
+   "frame": 1799,
+   "kind": "control",
+   "images": [
+    "frames/audit_a067_a.jpg",
+    "frames/audit_a067_b.jpg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The white table, stacked phone boxes, and clear accessory packets remain in the exact same positions between the two consecutive frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The white desk, stacked phone boxes, packaged cables, and hands show minimal change between both consecutive frames."
+    }
+   ]
+  },
+  {
+   "id": "a015",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69b92dedfe5dea81e8054629",
+   "frame": 342,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a015.jpg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Not visible",
+     "reason": "Only the right arm and hand appear reaching toward the dish rack and the left hand is completely out of view."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Not visible",
+     "reason": "Only the right arm and hand reaching toward the dish rack on the black counter appear while the left hand is completely out of frame."
+    }
+   ]
+  },
+  {
+   "id": "a059",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696e3123eb3c1de699cccc27",
+   "frame": 1317,
+   "kind": "control",
+   "images": [
+    "frames/audit_a059_a.jpg",
+    "frames/audit_a059_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, clearly",
+     "reason": "The desk, power strip on the right, cardboard box at the top left, and white center seam all rotate and shift noticeably between the two frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes, clearly",
+     "reason": "The red table edges, white center seam, cardboard box at top left, and white power strip on the right clearly rotate and shift upward in the second frame."
+    }
+   ]
+  },
+  {
+   "id": "a074",
+   "checkId": "slam_jump",
+   "episodeId": "696b4ac628ab12fee3734eb3",
+   "frame": 1828,
+   "kind": "control",
+   "images": [
+    "frames/audit_a074_a.jpg",
+    "frames/audit_a074_b.jpg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The brown desk, open cardboard box, green basket, and yellow cord remain in virtually identical positions across the two consecutive frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The dark brown table, green basket, yellow cord, and background curtains look virtually unchanged between both consecutive frames."
+    }
+   ]
+  },
+  {
+   "id": "a092",
+   "checkId": "skeleton_break",
+   "episodeId": "696e8772589599cd07908c31",
+   "frame": 1001,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a092.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes",
+     "reason": "The blue skeleton wrist and curled fingers align closely with the left hand gripping the phone frame on the purple workbench."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Partly",
+     "reason": "The upper blue finger follows the real left index finger gripping the phone frame, but the skeleton sits too low so the wrist and lower curled fingers drift off onto the purple mat below the hand."
+    }
+   ]
+  },
+  {
+   "id": "a063",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696bc05575020a567fd37733",
+   "frame": 609,
+   "kind": "control",
+   "images": [
+    "frames/audit_a063_a.jpg",
+    "frames/audit_a063_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The concrete block at the top, the tiled table edge on the left, and the orange sneaker on the right shift slightly upward and leftward between the two frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes, slightly",
+     "reason": "The yellow and grey wall boundary on the left, concrete pillar, and top right blue pole corner shift slightly upward by several pixels in the second frame."
+    }
+   ]
+  },
+  {
+   "id": "a095",
+   "checkId": "skeleton_break",
+   "episodeId": "69b1c3cf47ea4996a92d68d9",
+   "frame": 299,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a095.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Partly",
+     "reason": "The drawn index finger roughly tracks the extended top finger, but the lower drawn fingers extend too far left over the uncovered green screwdriver handle and white cloth."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The yellow hand skeleton is severely offset upward and to the left of the real right hand so the drawn fingers float over the screwdriver handle and table edge instead of matching the real fingers."
+    }
+   ]
+  },
+  {
+   "id": "a061",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "692eddda4cbe80983737fe0c",
+   "frame": 67,
+   "kind": "control",
+   "images": [
+    "frames/audit_a061_a.jpg",
+    "frames/audit_a061_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, clearly",
+     "reason": "The kitchen drawers, tile border, and wooden stool all shift substantially upward between the two frames as the camera tilts downward."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes, clearly",
+     "reason": "The kitchen drawers, floor transition strip, fridge handle, and wooden stool clearly shift upward in the second frame bringing the knees into view at the bottom."
+    }
+   ]
+  },
+  {
+   "id": "a047",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b51087cf7413b53d1929cf",
+   "frame": 1332,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a047_a.jpg",
+    "frames/audit_a047_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The sliding door track at the top left and the shoes along the right edge shift slightly between the two frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes, slightly",
+     "reason": "The white sliding door track at top left shifts slightly upward while the horizontal track and shoes on the right shift slightly downward in a small clockwise tilt."
+    }
+   ]
+  },
+  {
+   "id": "a018",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696e89378c2d9dcaa805a137",
+   "frame": 2632,
+   "kind": "control",
+   "images": [
+    "frames/audit_a018.jpg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Fully visible",
+     "reason": "The entire left hand is fully visible in the center of the desk working next to the white box."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Fully visible",
+     "reason": "The entire left hand is clearly visible in the center of the wooden desk working on small items."
+    }
+   ]
+  },
+  {
+   "id": "a002",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692e96e5567c97525f401381",
+   "frame": 21,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a002.jpg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Partly visible",
+     "reason": "The fingertips of the left hand are visible at the very bottom left edge gripping the corner of the black shirt while the rest of the hand is cut off."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Partly visible",
+     "reason": "Only the fingertips of the left hand gripping the bottom left corner of the black shirt appear right along the bottom edge of the frame."
+    }
+   ]
+  },
+  {
+   "id": "a033",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696bc3982a9a68766920de00",
+   "frame": 1776,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a033_a.jpg",
+    "frames/audit_a033_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The television stand, speaker, green bottle, wooden table, and curtain remain completely locked in place even though the television screen image changes."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The television stand, wooden side table on the left, white curtains, and dark chair on the right stay completely stationary between frames."
+    }
+   ]
+  },
+  {
+   "id": "a005",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692ea9c5b0d3d3c9d2606a1d",
+   "frame": 12,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a005.jpg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Not visible",
+     "reason": "Only the tattooed right arm and hand appear over the white table and the left hand is completely out of view."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Not visible",
+     "reason": "Only the right arm and hand reaching toward the green bowl are visible and the left hand does not appear anywhere in the frame."
+    }
+   ]
+  },
+  {
+   "id": "a052",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b52c604e58e40d05210853",
+   "frame": 777,
+   "kind": "control",
+   "images": [
+    "frames/audit_a052_a.jpg",
+    "frames/audit_a052_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, clearly",
+     "reason": "The faucet at the top left becomes clipped and the red bottle with the yellow cap at the top right shifts noticeably closer to the right edge."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes, clearly",
+     "reason": "The stainless sink rim, faucet, orange plate, and red bottle with yellow cap on the right clearly shift upward and to the right in the second frame."
+    }
+   ]
+  },
+  {
+   "id": "a016",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69b49cc0cd6846904ec6cd38",
+   "frame": 1918,
+   "kind": "control",
+   "images": [
+    "frames/audit_a016.jpg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Fully visible",
+     "reason": "The entire left hand is clearly visible near the bottom center of the white table holding the small white part."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Fully visible",
+     "reason": "The entire left hand is clearly visible near the lower center of the white desk holding the cable package."
+    }
+   ]
+  },
+  {
+   "id": "a039",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b1c7745ccd991072cb5150",
+   "frame": 884,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a039_a.jpg",
+    "frames/audit_a039_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The round table rim, patterned curtain on the left, and dark object peeking out on the lower right shift slightly between the two frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The round white table, striped boxes, curtain, green bin, and floor tile lines remain completely stationary across both frames."
+    }
+   ]
+  },
+  {
+   "id": "a025",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692ee61fb07e0e30ff1131e8",
+   "frame": 135,
+   "kind": "control",
+   "images": [
+    "frames/audit_a025.jpg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Fully visible",
+     "reason": "The entire left hand from wrist to fingertips is clearly visible resting near the bottom left of the white oval table."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Fully visible",
+     "reason": "The entire left hand is clearly visible resting on the lower left portion of the round white table."
+    }
+   ]
+  },
+  {
+   "id": "a057",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696bd218a12eec59c7475529",
+   "frame": 1064,
+   "kind": "control",
+   "images": [
+    "frames/audit_a057_a.jpg",
+    "frames/audit_a057_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The white plastic basket, yellow tissue pack, paper cutter, sticker sheet, and floor grout lines remain completely stationary between the two frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The yellow table, white basket, paper cutter, wall pattern, and floor tile grout lines stay completely fixed between both frames."
+    }
+   ]
+  },
+  {
+   "id": "a004",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692ea8122fa9ba56c08f818c",
+   "frame": 105,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a004.jpg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Hand covering the lens",
+     "reason": "A heavily blurred hand is pressed directly in front of the camera lens blocking the center of the view."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Hand covering the lens",
+     "reason": "The left hand is pressed directly against the camera lens filling the center of the image as a large blur and blocking the view."
+    }
+   ]
+  },
+  {
+   "id": "a096",
+   "checkId": "skeleton_break",
+   "episodeId": "69b4ace7d99f32c1d53321aa",
+   "frame": 1009,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a096.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes",
+     "reason": "The blue skeleton wrist, thumb, and fingers closely follow the left hand holding the screwdriver over the opened laptop."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes",
+     "reason": "The blue skeleton follows the left wrist, thumb, extended index finger on the screwdriver, and curled middle, ring, and pinky fingers accurately."
+    }
+   ]
+  },
+  {
+   "id": "a040",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b1c91366e2cf554104fb38",
+   "frame": 882,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a040_a.jpg",
+    "frames/audit_a040_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The blue mesh wall, orange pumpkin stem, and white bag corner on the right shift slightly downward by a few pixels in the second frame."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes, slightly",
+     "reason": "The red bows on the blue mesh wall, red table edge, and white bag on the right shift slightly to the right by a few pixels in the second frame."
+    }
+   ]
+  },
+  {
+   "id": "a060",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "692ee61fb07e0e30ff1131e8",
+   "frame": 50,
+   "kind": "control",
+   "images": [
+    "frames/audit_a060_a.jpg",
+    "frames/audit_a060_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, clearly",
+     "reason": "The white oval table and the small dishes along the top border shift noticeably downward between the two frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes, clearly",
+     "reason": "The round white table, top saucer, beige chair on the right, and floor border clearly shift downward and to the left in the second frame."
+    }
+   ]
+  },
+  {
+   "id": "a013",
+   "checkId": "hand_out_of_view",
+   "episodeId": "6970ea1340dfe8ecedbf84bf",
+   "frame": 2759,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a013.jpg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Partly visible",
+     "reason": "The fingers of the left hand are visible at the bottom left edge gripping the brown shirt while the rest of the hand is out of frame."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Partly visible",
+     "reason": "Only the fingertips of the left hand resting on the bottom left edge of the brown shirt appear right along the bottom border of the frame."
+    }
+   ]
+  },
+  {
+   "id": "a072",
+   "checkId": "slam_jump",
+   "episodeId": "69b551919513882c035695d1",
+   "frame": 1937,
+   "kind": "control",
+   "images": [
+    "frames/audit_a072_a.jpg",
+    "frames/audit_a072_b.jpg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The cluttered wooden desk, blue bucket, paint cans, and cardboard boxes stay in virtually identical positions between the two consecutive frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The wooden workbench, blue tub, smartphone, cardboard boxes, and hands look almost identical across both consecutive frames."
+    }
+   ]
+  },
+  {
+   "id": "a102",
+   "checkId": "skeleton_break",
+   "episodeId": "696da2221b41dc512e994a72",
+   "frame": 2303,
+   "kind": "control",
+   "images": [
+    "frames/audit_a102.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes",
+     "reason": "The blue skeleton wrist, thumb, and fingers accurately follow the left hand pinching the small pieces over the woven basket."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes",
+     "reason": "The blue skeleton wrist, thumb, and fingers sit neatly over the real left hand working above the woven basket."
+    }
+   ]
+  },
+  {
+   "id": "a051",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b49cc0cd6846904ec6cd38",
+   "frame": 1087,
+   "kind": "control",
+   "images": [
+    "frames/audit_a051_a.jpg",
+    "frames/audit_a051_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, clearly",
+     "reason": "The stacked phone boxes at the top border shift clearly downward revealing much more of the top orange box in the second frame."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes, clearly",
+     "reason": "The white desk, stacked phone boxes at the top, and bottom left floor corner clearly shift downward in the second frame."
+    }
+   ]
+  },
+  {
+   "id": "a020",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696da2221b41dc512e994a72",
+   "frame": 1070,
+   "kind": "control",
+   "images": [
+    "frames/audit_a020.jpg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Fully visible",
+     "reason": "The entire right hand is clearly visible in the center of the frame holding scissors over the woven basket."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Fully visible",
+     "reason": "The entire right hand is clearly visible in the center of the frame holding scissors over the woven basket."
+    }
+   ]
+  },
+  {
+   "id": "a007",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692eab5ab8797912ff78a87c",
+   "frame": 6,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a007.jpg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Not visible",
+     "reason": "Only the tattooed right arm and hand appear holding the red bowl and the left hand is completely absent from the frame."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Not visible",
+     "reason": "Only the right arm and hand reaching toward the red bowl on the white table appear while the left hand is completely out of frame."
+    }
+   ]
+  },
+  {
+   "id": "a027",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696bc413bd0145c530d37056",
+   "frame": 728,
+   "kind": "control",
+   "images": [
+    "frames/audit_a027.jpg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Fully visible",
+     "reason": "The entire left hand is clearly visible holding the white shoe sole in the lower middle of the frame."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Fully visible",
+     "reason": "The entire left hand is clearly visible holding the bottom of the white sneaker inside the frame."
+    }
+   ]
+  },
+  {
+   "id": "a106",
+   "checkId": "skeleton_break",
+   "episodeId": "696e3123eb3c1de699cccc27",
+   "frame": 2581,
+   "kind": "control",
+   "images": [
+    "frames/audit_a106.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes",
+     "reason": "The blue skeleton wrist, thumb, and four fingers align closely with the left hand resting on the brown desk."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes",
+     "reason": "The blue skeleton wrist, thumb, and curled fingers align cleanly over the real left hand on the dark red tabletop."
+    }
+   ]
+  },
+  {
+   "id": "a084",
+   "checkId": "skeleton_break",
+   "episodeId": "692ea306dbc4294a49cc7226",
+   "frame": 126,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a084.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "Only a single tiny blue line segment appears at the very bottom edge while the real hand fills most of the frame right in front of the lens."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The large blurry left hand covers the left side of the frame close to the lens while only a single tiny blue line appears at the bottom edge completely missing the hand."
+    }
+   ]
+  },
+  {
+   "id": "a011",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696ba9eeb17075c2c32fa726",
+   "frame": 1029,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a011.jpg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Not visible",
+     "reason": "Only the left forearm rests along the bottom edge of the frame while the left hand itself is completely out of view."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Not visible",
+     "reason": "Only the right arm and hand working on the green circuit board and part of the left forearm along the bottom edge appear while the left hand is out of frame."
+    }
+   ]
+  },
+  {
+   "id": "a107",
+   "checkId": "skeleton_break",
+   "episodeId": "692ee61fb07e0e30ff1131e8",
+   "frame": 137,
+   "kind": "control",
+   "images": [
+    "frames/audit_a107.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes",
+     "reason": "The blue skeleton wrist, thumb, and fingers sit accurately over the left hand resting on the white oval table."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes",
+     "reason": "The blue skeleton wrist, thumb, and curled fingers sit neatly over the real left hand resting on the round white table."
+    }
+   ]
+  },
+  {
+   "id": "a100",
+   "checkId": "skeleton_break",
+   "episodeId": "696e89378c2d9dcaa805a137",
+   "frame": 1546,
+   "kind": "control",
+   "images": [
+    "frames/audit_a100.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes",
+     "reason": "The yellow skeleton wrist, thumb, and fingers track the right hand cleanly in the center of the desk."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes",
+     "reason": "The yellow skeleton wrist, thumb, and fingers align cleanly over the real right hand working over the wooden desk."
+    }
+   ]
+  },
+  {
+   "id": "a009",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692ee7dbef7557106e6c4beb",
+   "frame": 224,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a009.jpg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Not visible",
+     "reason": "Only the right hand and arm appear touching the stack of folded clothes and the left hand is completely out of view."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Not visible",
+     "reason": "Only the right arm and hand touching the stack of folded clothes appear in the frame while the left hand is completely out of view."
+    }
+   ]
+  },
+  {
+   "id": "a097",
+   "checkId": "skeleton_break",
+   "episodeId": "69b4ae0c1cdb3cb1bcb163db",
+   "frame": 1976,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a097.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes",
+     "reason": "The yellow skeleton wrist, thumb, and curled fingers align closely with the right hand holding the small trowel."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes",
+     "reason": "The yellow skeleton aligns cleanly over the right wrist, thumb, extended index finger, and curled fingers holding the small trowel."
+    }
+   ]
+  },
+  {
+   "id": "a066",
+   "checkId": "slam_jump",
+   "episodeId": "69b5336c9e5d189b4aae8437",
+   "frame": 655,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a066_a.jpg",
+    "frames/audit_a066_b.jpg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The wooden table, snack packets, clear storage bin, and floor tiles stay in the exact same positions between the two consecutive frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The wooden slats, snack packets, plastic storage bin, and orange banner appear nearly identical across both consecutive frames."
+    }
+   ]
+  },
+  {
+   "id": "a080",
+   "checkId": "slam_jump",
+   "episodeId": "696bd25986833e290580c3a1",
+   "frame": 498,
+   "kind": "control",
+   "images": [
+    "frames/audit_a080_a.jpg",
+    "frames/audit_a080_b.jpg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The white table, yellow tape rolls, black curtain, and blue tray remain unchanged between the two consecutive frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The wooden tabletop, blue tray, yellow cardboard rolls, and hands show virtually no change across both consecutive frames."
+    }
+   ]
+  },
+  {
+   "id": "a010",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696b7a03d1a6773989721bf7",
+   "frame": 1125,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a010.jpg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Not visible",
+     "reason": "Only the left hand appears resting on the paper on the wooden table and the right hand is completely out of frame."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Not visible",
+     "reason": "Only the left hand holding the patterned card is visible on the wooden table while the right side shows only a soft shadow and no right hand."
+    }
+   ]
+  },
+  {
+   "id": "a048",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b546a4ffbcef2361fd4555",
+   "frame": 1334,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a048_a.jpg",
+    "frames/audit_a048_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, clearly",
+     "reason": "The white foam box on the left, the wall seam, and the doorway frame on the right shift clearly upward in the second frame."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes, clearly",
+     "reason": "The white box, tablecloth grid, table runner lettering, and background doorway all shift noticeably upward in the second frame as the camera pitches downward."
+    }
+   ]
+  },
+  {
+   "id": "a014",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69716a85a3492b577d5cab5a",
+   "frame": 1557,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a014.jpg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Not visible",
+     "reason": "Only the left hand is visible holding the white plug piece on the checkered tablecloth and the right hand is out of view."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Not visible",
+     "reason": "Only the left hand holding a pink electrical plug appears on the checkered tablecloth and the right hand is completely outside the frame."
+    }
+   ]
+  },
+  {
+   "id": "a050",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69ba00995ce896083ab0d6fe",
+   "frame": 1364,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a050_a.jpg",
+    "frames/audit_a050_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The round wooden table, tiled floor reflection, orange chair leg, shoe rack, and white bowl remain completely locked in place between the two frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The round wooden table, tiled floor seams, orange chair leg, shoe rack, and white tub on the right remain completely stationary between frames."
+    }
+   ]
+  },
+  {
+   "id": "a083",
+   "checkId": "skeleton_break",
+   "episodeId": "692e9bda21fc595fbe6f941d",
+   "frame": 97,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a083.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes",
+     "reason": "The yellow skeleton wrist, thumb, and curled fingers align closely with the right hand holding up the white shirt."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Partly",
+     "reason": "The yellow skeleton knuckles sit near the top of the right hand gripping the white shirt, but the wrist dot sits off to the left edge and the outer palm and pinky side extend outside the skeleton."
+    }
+   ]
+  },
+  {
+   "id": "a081",
+   "checkId": "slam_jump",
+   "episodeId": "692e9e1db0d3d3c9d260691e",
+   "frame": 73,
+   "kind": "control",
+   "images": [
+    "frames/audit_a081_a.jpg",
+    "frames/audit_a081_b.jpg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The white oval table, small saucer, pink mug, and surrounding floor stay in virtually identical positions between the two consecutive frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The white round table, pink mug, saucer, and hands are nearly identical across both consecutive frames with no large camera jump."
+    }
+   ]
+  },
+  {
+   "id": "a012",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696ce820c14d3f6041dd6aeb",
+   "frame": 2294,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a012.jpg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Partly visible",
+     "reason": "Part of the right hand and wrist is visible at the right border holding the yellow paper while the outer portion is cropped off the edge."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Partly visible",
+     "reason": "Part of the right hand and fingers gripping the yellow plastic sheet can be seen right along the far right border of the frame."
+    }
+   ]
+  },
+  {
+   "id": "a073",
+   "checkId": "slam_jump",
+   "episodeId": "696bd218a12eec59c7475529",
+   "frame": 1174,
+   "kind": "control",
+   "images": [
+    "frames/audit_a073_a.jpg",
+    "frames/audit_a073_b.jpg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The craft table, white basket, paper cutter, blue tray, and sticker sheet remain in the exact same positions across the two consecutive frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The yellow table, white basket, paper cutter, sticker sheet, and hands look almost identical across both consecutive frames."
+    }
+   ]
+  },
+  {
+   "id": "a103",
+   "checkId": "skeleton_break",
+   "episodeId": "69b551919513882c035695d1",
+   "frame": 2224,
+   "kind": "control",
+   "images": [
+    "frames/audit_a103.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes",
+     "reason": "The yellow skeleton wrist, thumb, and curled fingers accurately follow the right hand over the wooden desk."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes",
+     "reason": "The yellow skeleton wrist, thumb, and curled fingers align cleanly over the real right hand working near the box of screws."
+    }
+   ]
+  },
+  {
+   "id": "a036",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "696dd11f4d2f71b8d51ea3d9",
+   "frame": 1476,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a036_a.jpg",
+    "frames/audit_a036_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The white walls, vertical wall seam, paper towel roll, table edges, and bottle cap on the floor remain completely stationary between the two frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The white table corners, wall partition seams, and paper towel roll remain locked in the exact same position across both frames."
+    }
+   ]
+  },
+  {
+   "id": "a028",
+   "checkId": "hand_out_of_view",
+   "episodeId": "696bc05575020a567fd37733",
+   "frame": 1805,
+   "kind": "control",
+   "images": [
+    "frames/audit_a028.jpg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Fully visible",
+     "reason": "The entire right hand is clearly inside the frame holding the brush against the white sneaker."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Fully visible",
+     "reason": "The entire right hand is clearly visible in the frame holding the cleaning brush beside the white sneaker."
+    }
+   ]
+  },
+  {
+   "id": "a076",
+   "checkId": "slam_jump",
+   "episodeId": "692ee61fb07e0e30ff1131e8",
+   "frame": 105,
+   "kind": "control",
+   "images": [
+    "frames/audit_a076_a.jpg",
+    "frames/audit_a076_b.jpg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The white oval table, saucers at the top edge, coaster, and chair on the right stay in the exact same positions between the two consecutive frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The round table, white mug, coaster, and hands show almost no change between the two consecutive frames."
+    }
+   ]
+  },
+  {
+   "id": "a070",
+   "checkId": "slam_jump",
+   "episodeId": "69b575ac912b515c163d160d",
+   "frame": 1405,
+   "kind": "control",
+   "images": [
+    "frames/audit_a070_a.jpg",
+    "frames/audit_a070_b.jpg"
+   ],
+   "question": "Is the view change consistent with the camera moving more than 30 cm, or turning more than 30 degrees, in 1/30 s?",
+   "options": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "defectOptions": [
+    "Yes"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The wooden desk, yellow lamp, keyboard, yellow speaker, and gold tin remain in virtually identical positions across the two consecutive frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The desk, keyboard, yellow speaker, yellow lamp, and hands appear almost identical across both consecutive frames."
+    }
+   ]
+  },
+  {
+   "id": "a065",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "692e9e1db0d3d3c9d260691e",
+   "frame": 78,
+   "kind": "control",
+   "images": [
+    "frames/audit_a065_a.jpg",
+    "frames/audit_a065_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes, slightly",
+     "reason": "The white dish edge at the top left, the dark bar along the top right, and the bottom left curve of the oval table shift slightly between the two frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes, slightly",
+     "reason": "The round white table edges, top left dishes, beige chair cushion on the right, and bottom right floor corner shift slightly to the right by a few pixels in the second frame."
+    }
+   ]
+  },
+  {
+   "id": "a038",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b1c3d03780875f4907ba3c",
+   "frame": 594,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a038_a.jpg",
+    "frames/audit_a038_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The floor tiles, blue fan base, black square pad, green basket, and cord remain completely stationary between the two frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The floor tile seams, blue fan base, black mat, and green basket remain completely stationary across both frames."
+    }
+   ]
+  },
+  {
+   "id": "a008",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692ee089952b26f4cc71a4c4",
+   "frame": 10,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a008.jpg"
+   ],
+   "question": "Is the right hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Not visible",
+     "reason": "Only the left hand appears holding the corner of the light blue shirt and the right hand is completely out of frame."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Not visible",
+     "reason": "Only the left hand holding the bottom left corner of the folded light purple shirt is visible and the right hand is outside the frame."
+    }
+   ]
+  },
+  {
+   "id": "a108",
+   "checkId": "skeleton_break",
+   "episodeId": "692eddda4cbe80983737fe0c",
+   "frame": 124,
+   "kind": "control",
+   "images": [
+    "frames/audit_a108.jpg"
+   ],
+   "question": "Does the drawn skeleton follow the hand?",
+   "options": [
+    "Yes",
+    "Partly",
+    "No"
+   ],
+   "defectOptions": [
+    "Partly",
+    "No"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Yes",
+     "reason": "The blue skeleton wrist, thumb, and curled fingers closely follow the left hand gripping the mug on the small wooden stool."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Yes",
+     "reason": "The blue skeleton wrist, thumb, and curled fingers align cleanly over the real left hand resting on the wooden stool."
+    }
+   ]
+  },
+  {
+   "id": "a049",
+   "checkId": "placeholder_head_pose",
+   "episodeId": "69b5909aacb24cf31692ea07",
+   "frame": 1332,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a049_a.jpg",
+    "frames/audit_a049_b.jpg"
+   ],
+   "question": "Did the camera move between these frames?",
+   "options": [
+    "Yes, clearly",
+    "Yes, slightly",
+    "No"
+   ],
+   "defectOptions": [
+    "Yes, clearly",
+    "Yes, slightly"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "No",
+     "reason": "The brown cabinet, blue patterned rug, black phone on the floor, pink frame wheel, and metal cup remain completely locked in place between the two frames."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "No",
+     "reason": "The brown cabinet, floor tile seams, blue rug, and surrounding objects remain completely stationary between both frames while only the hands and arms move."
+    }
+   ]
+  },
+  {
+   "id": "a017",
+   "checkId": "hand_out_of_view",
+   "episodeId": "69b52c604e58e40d05210853",
+   "frame": 379,
+   "kind": "control",
+   "images": [
+    "frames/audit_a017.jpg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Partly visible",
+     "reason": "The left wrist and part of the hand edge are visible holding the upside down sneaker while the fingers are hidden behind the shoe."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Partly visible",
+     "reason": "The left wrist and edge of the back of the hand are visible at the collar of the sneaker while the fingers are hidden behind or inside the shoe."
+    }
+   ]
+  },
+  {
+   "id": "a006",
+   "checkId": "hand_out_of_view",
+   "episodeId": "692ea9c9b0d3d3c9d2606a36",
+   "frame": 29,
+   "kind": "flagged",
+   "images": [
+    "frames/audit_a006.jpg"
+   ],
+   "question": "Is the left hand visible in this frame?",
+   "options": [
+    "Fully visible",
+    "Partly visible",
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "defectOptions": [
+    "Not visible",
+    "Hand covering the lens"
+   ],
+   "labels": [
+    {
+     "reviewer": "gemini-4-neon-a",
+     "label": "Partly visible",
+     "reason": "The left wrist with a dark watch and part of the left hand are visible resting against the left hip at the bottom edge while the lower fingers are cut off."
+    },
+    {
+     "reviewer": "gemini-4-neon-b",
+     "label": "Partly visible",
+     "reason": "The left wrist with a dark watch and part of the left hand resting against the left hip appear at the bottom edge while the fingers extend out of frame."
+    }
+   ]
+  }
+ ]
+}

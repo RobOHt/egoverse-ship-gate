@@ -1,0 +1,1205 @@
+[
+ {
+  "id": "mecka_qa",
+  "name": "Mecka's own QA, reproduced",
+  "kind": "baseline",
+  "severity": "info",
+  "question": "Can Mecka's existing per-episode QA be reproduced exactly from the raw arrays?",
+  "rule": "Recompute the six fields of zarr.attrs[\"qa\"] from the arrays sliced to total_frames and compare them with the stored values to 1e-9. glitch_frames counts frames where the head moves more than 0.05 m or turns more than 10 degrees from the previous frame, the only exact match among 1,006 rule variants.",
+  "params": {
+   "glitch_head_step_m": 0.05,
+   "glitch_head_rot_deg": 10.0,
+   "tolerance": 1e-09
+  },
+  "why": "Reproducing the existing QA exactly is the regression test that shows the gate reads the pipeline the same way Mecka does, and it exposes three blind spots. The glitch rule ignores the hands, zero_hand_frames cannot fire on a pipeline that fills lost hands, and the block exists only on the mono subset, which is not in the database.",
+  "gaming": "Each field is a maximum or a count of exact events, so smoothing or filling passes all six. The gate checks look at visibility, the camera frame and bone constancy instead.",
+  "disposition": "none",
+  "dispositionDetail": "none; baseline only",
+  "implementation": "pipeline/shipgate/mecka_qa.py",
+  "results": {
+   "byGeneration": {
+    "mono": {
+     "episodes": 144,
+     "flagged": 53,
+     "interval": {
+      "rate": 0.3680555555555556,
+      "ciLow": 0.2936681098520007,
+      "ciHigh": 0.44929979439407847,
+      "method": "wilson"
+     }
+    }
+   },
+   "activeFlagged": 0,
+   "randomActiveFlagged": 0
+  },
+  "exampleEpisodeIds": [
+   "6a180e9a890cb02a3e1a6db6",
+   "6a60e79479b2f42cb4cd4f61",
+   "6a465221f9744830bd8668a2",
+   "6a39fc9a91f40cd0ec3bbd0f"
+  ],
+  "floor": {
+   "defectId": "head_jump",
+   "budget": "fixed rule, 5 cm or 10 degrees per frame",
+   "points": [
+    {
+     "generation": "current",
+     "size": 1,
+     "unit": "cm",
+     "recall": 0.0,
+     "n": 51
+    },
+    {
+     "generation": "current",
+     "size": 2,
+     "unit": "cm",
+     "recall": 0.0,
+     "n": 51
+    },
+    {
+     "generation": "current",
+     "size": 5,
+     "unit": "cm",
+     "recall": 0.4902,
+     "n": 51
+    },
+    {
+     "generation": "current",
+     "size": 10,
+     "unit": "cm",
+     "recall": 1.0,
+     "n": 51
+    },
+    {
+     "generation": "mono",
+     "size": 1,
+     "unit": "cm",
+     "recall": 0.0192,
+     "n": 52
+    },
+    {
+     "generation": "mono",
+     "size": 2,
+     "unit": "cm",
+     "recall": 0.0,
+     "n": 52
+    },
+    {
+     "generation": "mono",
+     "size": 5,
+     "unit": "cm",
+     "recall": 0.5577,
+     "n": 52
+    },
+    {
+     "generation": "mono",
+     "size": 10,
+     "unit": "cm",
+     "recall": 1.0,
+     "n": 52
+    }
+   ],
+   "summary": "100% recall from 10 cm on current data; 100% recall from 10 cm on mono data."
+  }
+ },
+ {
+  "id": "hand_out_of_view",
+  "name": "Hand outside the camera image",
+  "kind": "gate",
+  "severity": "critical",
+  "question": "Does a hand with full keypoints project entirely outside the camera image?",
+  "rule": "Project the 21 joints of each hand through obs_head_pose and the episode's own intrinsics into the 640x360 image. A frame is out of view for a hand when the hand has data and none of its joints lands inside the image at a depth above 1 cm. The episode fails when either hand is out of view on more than 1% of its frames.",
+  "params": {
+   "max_frame_share": 0.01,
+   "image_width_px": 640,
+   "image_height_px": 360,
+   "min_depth_m": 0.01,
+   "trim_margin_frames": 15,
+   "drop_above_share": 0.2
+  },
+  "why": "Hand coverage reads 100% on every current and mono episode because the pipeline fills a lost hand instead of leaving it empty. A filled hand outside the view is an action label the camera never saw, and a hand covering the lens at the end of a clip produces an estimate with no meaning.",
+  "gaming": "A pipeline passes this check by placing filled hands inside the image, since projection cannot see a fill that lands in view. The blinded audit therefore also reviews unflagged control frames, which estimates how many filled hands hide inside the image.",
+  "disposition": "trim",
+  "dispositionDetail": "trim the out-of-view frames plus 15 frames (0.5 s) either side, and drop the episode when the trim would remove more than 20% of it",
+  "implementation": "pipeline/shipgate/checks/visibility.py",
+  "results": {
+   "byGeneration": {
+    "current": {
+     "episodes": 296,
+     "flagged": 15,
+     "interval": {
+      "rate": 0.05067567567567568,
+      "ciLow": 0.03094743932377174,
+      "ciHigh": 0.08191706898603941,
+      "method": "wilson"
+     },
+     "frameShare": 0.00115
+    },
+    "legacy": {
+     "episodes": 53,
+     "flagged": 0,
+     "interval": {
+      "rate": 0.0,
+      "ciLow": 0.0,
+      "ciHigh": 0.06758198857654187,
+      "method": "wilson"
+     },
+     "frameShare": 0.0
+    },
+    "mono": {
+     "episodes": 144,
+     "flagged": 8,
+     "interval": {
+      "rate": 0.05555555555555555,
+      "ciLow": 0.028416607888748453,
+      "ciHigh": 0.10579106957172865,
+      "method": "wilson"
+     },
+     "frameShare": 0.00215
+    }
+   },
+   "activeFlagged": 7,
+   "randomActiveFlagged": 4
+  },
+  "exampleEpisodeIds": [
+   "692ee089952b26f4cc71a4c4",
+   "692ee7dbef7557106e6c4beb",
+   "69716a85a3492b577d5cab5a",
+   "692ea8122fa9ba56c08f818c"
+  ],
+  "audit": {
+   "flaggedReviewed": 15,
+   "flaggedConfirmed": 11,
+   "precision": {
+    "rate": 0.7333333333333333,
+    "ciLow": 0.4489967589630295,
+    "ciHigh": 0.9221284537089564,
+    "method": "clopper-pearson"
+   },
+   "controlsReviewed": 15,
+   "controlsWithDefect": 0,
+   "agreement": {
+    "kappa": 1.0,
+    "ciLow": 1.0,
+    "ciHigh": 1.0,
+    "raters": [
+     "gemini-4-neon-a",
+     "gemini-4-neon-b"
+    ],
+    "items": 30
+   },
+   "summary": "Both passes confirm 11 of 15 flagged items (73%, 45% to 92%) and find the defect in 0 of 15 controls."
+  }
+ },
+ {
+  "id": "placeholder_head_pose",
+  "name": "Placeholder head pose",
+  "kind": "gate",
+  "severity": "critical",
+  "question": "Is the stored head pose one constant row instead of a measured trajectory?",
+  "rule": "The episode fails when every row of obs_head_pose within total_frames is identical (at least two frames). The research sample shows the same signature on every such episode, with x and y exactly 0, a height between 0.86 and 1.60 m and the camera tilted downward.",
+  "params": {
+   "min_frames": 2
+  },
+  "why": "Training expresses every action relative to the head frame, so a constant pose turns a moving egocentric camera into a fixed one and teaches hand motion that is really head motion. The EgoVerse validator passes these episodes, and 17 of them are active in the database.",
+  "gaming": "A pipeline could add a tiny drift to a placeholder pose and pass the exact rule. Mecka's own frozen_cam_frames field has the same weakness. The audit closes the gap by comparing the pose with camera motion seen in the video, and a drift-aware variant would compare head rotation with image motion between frames one second apart.",
+  "disposition": "mark",
+  "dispositionDetail": "mark the episode as not an egocentric trajectory and hold it from egocentric-action deliveries; its hand data can still serve camera-free uses",
+  "implementation": "pipeline/shipgate/checks/head_pose.py",
+  "results": {
+   "byGeneration": {
+    "current": {
+     "episodes": 296,
+     "flagged": 20,
+     "interval": {
+      "rate": 0.06756756756756757,
+      "ciLow": 0.0441620184387711,
+      "ciHigh": 0.10205344820525766,
+      "method": "wilson"
+     }
+    },
+    "legacy": {
+     "episodes": 53,
+     "flagged": 0,
+     "interval": {
+      "rate": 0.0,
+      "ciLow": 0.0,
+      "ciHigh": 0.06758198857654187,
+      "method": "wilson"
+     }
+    },
+    "mono": {
+     "episodes": 144,
+     "flagged": 0,
+     "interval": {
+      "rate": 0.0,
+      "ciLow": 0.0,
+      "ciHigh": 0.025983637143036746,
+      "method": "wilson"
+     }
+    }
+   },
+   "activeFlagged": 17,
+   "randomActiveFlagged": 12
+  },
+  "exampleEpisodeIds": [
+   "696bc3982a9a68766920de00",
+   "696bc9032c7243cd72c85139",
+   "696dd11f4d2f71b8d51ea3d9",
+   "69a663a37f3184ccf64b0ab1"
+  ],
+  "audit": {
+   "flaggedReviewed": 20,
+   "flaggedConfirmed": 6,
+   "precision": {
+    "rate": 0.3,
+    "ciLow": 0.11893159040572772,
+    "ciHigh": 0.5427891822762891,
+    "method": "clopper-pearson"
+   },
+   "controlsReviewed": 15,
+   "controlsWithDefect": 1,
+   "agreement": {
+    "kappa": 0.4578,
+    "ciLow": 0.2222,
+    "ciHigh": 0.7244,
+    "raters": [
+     "gemini-4-neon-a",
+     "gemini-4-neon-b"
+    ],
+    "items": 35
+   },
+   "summary": "Both passes confirm 6 of 20 flagged items (30%, 12% to 54%) and find the defect in 1 of 15 controls."
+  }
+ },
+ {
+  "id": "slam_jump",
+  "name": "SLAM jump confirmed in the camera frame",
+  "kind": "gate",
+  "severity": "critical",
+  "question": "Does the head pose jump in one frame while the hands stay put relative to the camera?",
+  "rule": "A frame is a SLAM jump when the head moves more than 0.30 m or turns more than 30 degrees from the previous frame, and every tracked wrist moves less than 3 cm relative to the camera over the same frame. The episode fails on any such frame. The hands in these episodes are carried into the world frame by the head pose, so a relocalisation moves head and hands together in the world while the camera-frame hands barely move.",
+  "params": {
+   "max_head_step_m": 0.3,
+   "max_head_rot_deg": 30.0,
+   "max_cam_wrist_step_m": 0.03
+  },
+  "why": "Every 100 frame action chunk that spans the jump teaches a motion of up to a metre that never happened. Mecka's glitch rule counts head steps above 5 cm or 10 degrees, but it cannot tell a relocalisation from a fast head turn and it never looks at the hands.",
+  "gaming": "A pipeline could smooth the head track over a few frames so no single step crosses 0.30 m. The planted-defect benchmark measures the detector's floor with the score calibrated on clean frames instead of the fixed gate threshold, and the camera-frame confirmation is hard to fake because it ties two streams together.",
+  "disposition": "trim",
+  "dispositionDetail": "split the episode at the jump frame so no action chunk spans it; nothing else is removed",
+  "implementation": "pipeline/shipgate/checks/slam_jump.py",
+  "results": {
+   "byGeneration": {
+    "current": {
+     "episodes": 296,
+     "flagged": 1,
+     "interval": {
+      "rate": 0.0033783783783783786,
+      "ciLow": 0.0005966158805932702,
+      "ciHigh": 0.018885209093408514,
+      "method": "wilson"
+     }
+    },
+    "legacy": {
+     "episodes": 53,
+     "flagged": 0,
+     "interval": {
+      "rate": 0.0,
+      "ciLow": 0.0,
+      "ciHigh": 0.06758198857654187,
+      "method": "wilson"
+     }
+    },
+    "mono": {
+     "episodes": 144,
+     "flagged": 7,
+     "interval": {
+      "rate": 0.04861111111111111,
+      "ciLow": 0.023743988255155446,
+      "ciHigh": 0.09693568416564162,
+      "method": "wilson"
+     }
+    }
+   },
+   "activeFlagged": 1,
+   "randomActiveFlagged": 1
+  },
+  "exampleEpisodeIds": [
+   "69b5336c9e5d189b4aae8437",
+   "6a60e79479b2f42cb4cd4f61",
+   "6a465221f9744830bd8668a2",
+   "6a39fc9a91f40cd0ec3bbd0f"
+  ],
+  "floor": {
+   "defectId": "head_jump",
+   "budget": "0.1% of clean frames",
+   "points": [
+    {
+     "generation": "current",
+     "size": 1,
+     "unit": "cm",
+     "recall": 0.0196,
+     "n": 51
+    },
+    {
+     "generation": "current",
+     "size": 2,
+     "unit": "cm",
+     "recall": 0.9608,
+     "n": 51
+    },
+    {
+     "generation": "current",
+     "size": 5,
+     "unit": "cm",
+     "recall": 1.0,
+     "n": 51
+    },
+    {
+     "generation": "current",
+     "size": 10,
+     "unit": "cm",
+     "recall": 1.0,
+     "n": 51
+    },
+    {
+     "generation": "mono",
+     "size": 1,
+     "unit": "cm",
+     "recall": 0.0192,
+     "n": 52
+    },
+    {
+     "generation": "mono",
+     "size": 2,
+     "unit": "cm",
+     "recall": 0.0,
+     "n": 52
+    },
+    {
+     "generation": "mono",
+     "size": 5,
+     "unit": "cm",
+     "recall": 0.2692,
+     "n": 52
+    },
+    {
+     "generation": "mono",
+     "size": 10,
+     "unit": "cm",
+     "recall": 1.0,
+     "n": 52
+    }
+   ],
+   "summary": "96% recall from 2 cm on current data; 100% recall from 10 cm on mono data."
+  },
+  "audit": {
+   "flaggedReviewed": 1,
+   "flaggedConfirmed": 1,
+   "precision": {
+    "rate": 1.0,
+    "ciLow": 0.025000000000000022,
+    "ciHigh": 1.0,
+    "method": "clopper-pearson"
+   },
+   "controlsReviewed": 15,
+   "controlsWithDefect": 0,
+   "agreement": {
+    "kappa": 1.0,
+    "ciLow": 1.0,
+    "ciHigh": 1.0,
+    "raters": [
+     "gemini-4-neon-a",
+     "gemini-4-neon-b"
+    ],
+    "items": 16
+   },
+   "summary": "Both passes confirm 1 of 1 flagged items (100%, 3% to 100%) and find the defect in 0 of 15 controls."
+  }
+ },
+ {
+  "id": "wrist_teleport",
+  "name": "Wrist teleport",
+  "kind": "gate",
+  "severity": "critical",
+  "question": "Does a wrist move further in one frame than a human hand can?",
+  "rule": "The episode fails when a wrist (keypoint 0) moves more than 0.30 m in the world frame between two consecutive frames on which that hand is tracked, which is 9 m/s at 30 fps.",
+  "params": {
+   "max_step_m": 0.3,
+   "trim_margin_frames": 15
+  },
+  "why": "A teleport becomes a one-frame action of tens of centimetres inside every action chunk that spans it. Mecka's qa block records the largest wrist step in max_wrist_step_m but its glitch count ignores it.",
+  "gaming": "Smoothing a teleport over a few frames keeps every single step under 0.30 m. The benchmark reports the floor of the same per-frame score calibrated on clean frames, which shows how far below the gate threshold a planted glitch can hide.",
+  "disposition": "trim",
+  "dispositionDetail": "trim the teleport frames plus 15 frames (0.5 s) either side",
+  "implementation": "pipeline/shipgate/checks/wrist_teleport.py",
+  "results": {
+   "byGeneration": {
+    "current": {
+     "episodes": 296,
+     "flagged": 1,
+     "interval": {
+      "rate": 0.0033783783783783786,
+      "ciLow": 0.0005966158805932702,
+      "ciHigh": 0.018885209093408514,
+      "method": "wilson"
+     }
+    },
+    "legacy": {
+     "episodes": 53,
+     "flagged": 0,
+     "interval": {
+      "rate": 0.0,
+      "ciLow": 0.0,
+      "ciHigh": 0.06758198857654187,
+      "method": "wilson"
+     }
+    },
+    "mono": {
+     "episodes": 144,
+     "flagged": 12,
+     "interval": {
+      "rate": 0.08333333333333333,
+      "ciLow": 0.04831146161870117,
+      "ciHigh": 0.1400082360004961,
+      "method": "wilson"
+     }
+    }
+   },
+   "activeFlagged": 1,
+   "randomActiveFlagged": 1
+  },
+  "exampleEpisodeIds": [
+   "69b5336c9e5d189b4aae8437",
+   "6a60e79479b2f42cb4cd4f61",
+   "6a180e9a890cb02a3e1a6db6",
+   "6a39fa8f7d9b9661033782ee"
+  ],
+  "floor": {
+   "defectId": "spike",
+   "budget": "0.1% of clean frames",
+   "points": [
+    {
+     "generation": "current",
+     "size": 0.5,
+     "unit": "cm",
+     "recall": 0.0,
+     "n": 51
+    },
+    {
+     "generation": "current",
+     "size": 1,
+     "unit": "cm",
+     "recall": 0.0,
+     "n": 51
+    },
+    {
+     "generation": "current",
+     "size": 2,
+     "unit": "cm",
+     "recall": 0.0,
+     "n": 51
+    },
+    {
+     "generation": "current",
+     "size": 5,
+     "unit": "cm",
+     "recall": 1.0,
+     "n": 51
+    },
+    {
+     "generation": "current",
+     "size": 10,
+     "unit": "cm",
+     "recall": 1.0,
+     "n": 51
+    },
+    {
+     "generation": "mono",
+     "size": 0.5,
+     "unit": "cm",
+     "recall": 0.0,
+     "n": 52
+    },
+    {
+     "generation": "mono",
+     "size": 1,
+     "unit": "cm",
+     "recall": 0.0,
+     "n": 52
+    },
+    {
+     "generation": "mono",
+     "size": 2,
+     "unit": "cm",
+     "recall": 0.0,
+     "n": 52
+    },
+    {
+     "generation": "mono",
+     "size": 5,
+     "unit": "cm",
+     "recall": 0.0,
+     "n": 52
+    },
+    {
+     "generation": "mono",
+     "size": 10,
+     "unit": "cm",
+     "recall": 0.0385,
+     "n": 52
+    }
+   ],
+   "summary": "100% recall from 5 cm on current data; 4% recall at 10 cm on mono data."
+  }
+ },
+ {
+  "id": "skeleton_break",
+  "name": "Skeleton break",
+  "kind": "gate",
+  "severity": "major",
+  "question": "Do the hand's bones change length within the episode by more than keypoint noise allows?",
+  "rule": "For each of the 20 bones of a hand, take its median length over the episode. A frame is broken when any bone is more than 25% and more than 1 cm off its median. The episode fails when either hand is broken on more than 2% of its tracked frames.",
+  "params": {
+   "max_rel_dev": 0.25,
+   "min_abs_dev_m": 0.01,
+   "max_frame_share": 0.02
+  },
+  "why": "One person's bones do not change length, so a skeleton that stretches is a tracking failure, often a hand truncated at the image edge. The 1 cm floor matters because 25% of the 2 cm little-finger tip is only 5 mm, inside keypoint noise.",
+  "gaming": "A fitted hand model of fixed shape passes by construction while still being placed wrongly, so bone constancy is a proxy for internal consistency, not accuracy. The audit asks whether the drawn skeleton follows the hand in the video.",
+  "disposition": "review",
+  "dispositionDetail": "queue the broken spans for review; the check is major, so it does not block a batch",
+  "implementation": "pipeline/shipgate/checks/skeleton.py",
+  "results": {
+   "byGeneration": {
+    "current": {
+     "episodes": 296,
+     "flagged": 16,
+     "interval": {
+      "rate": 0.05405405405405406,
+      "ciLow": 0.03354276386492924,
+      "ciHigh": 0.08599193611172544,
+      "method": "wilson"
+     },
+     "frameShare": 0.00494
+    },
+    "legacy": {
+     "episodes": 53,
+     "flagged": 4,
+     "interval": {
+      "rate": 0.07547169811320754,
+      "ciLow": 0.0297395550869467,
+      "ciHigh": 0.17858477483653223,
+      "method": "wilson"
+     },
+     "frameShare": 0.01011
+    },
+    "mono": {
+     "episodes": 144,
+     "flagged": 0,
+     "interval": {
+      "rate": 0.0,
+      "ciLow": 0.0,
+      "ciHigh": 0.025983637143036746,
+      "method": "wilson"
+     },
+     "frameShare": 0.00089
+    }
+   },
+   "activeFlagged": 10,
+   "randomActiveFlagged": 7
+  },
+  "exampleEpisodeIds": [
+   "696e8772589599cd07908c31",
+   "692ea8122fa9ba56c08f818c",
+   "692ea306dbc4294a49cc7226",
+   "69b1c3cf47ea4996a92d68d9"
+  ],
+  "floor": {
+   "defectId": "bone",
+   "budget": "0.1% of clean frames",
+   "points": [
+    {
+     "generation": "current",
+     "size": 1.1,
+     "unit": "scale",
+     "recall": 0.0,
+     "n": 51
+    },
+    {
+     "generation": "current",
+     "size": 1.2,
+     "unit": "scale",
+     "recall": 0.0196,
+     "n": 51
+    },
+    {
+     "generation": "current",
+     "size": 1.3,
+     "unit": "scale",
+     "recall": 0.1569,
+     "n": 51
+    },
+    {
+     "generation": "current",
+     "size": 1.5,
+     "unit": "scale",
+     "recall": 1.0,
+     "n": 51
+    },
+    {
+     "generation": "mono",
+     "size": 1.1,
+     "unit": "scale",
+     "recall": 0.0192,
+     "n": 52
+    },
+    {
+     "generation": "mono",
+     "size": 1.2,
+     "unit": "scale",
+     "recall": 0.1346,
+     "n": 52
+    },
+    {
+     "generation": "mono",
+     "size": 1.3,
+     "unit": "scale",
+     "recall": 0.7308,
+     "n": 52
+    },
+    {
+     "generation": "mono",
+     "size": 1.5,
+     "unit": "scale",
+     "recall": 1.0,
+     "n": 52
+    }
+   ],
+   "summary": "100% recall from 1.5 scale on current data; 100% recall from 1.5 scale on mono data."
+  },
+  "audit": {
+   "flaggedReviewed": 16,
+   "flaggedConfirmed": 6,
+   "precision": {
+    "rate": 0.375,
+    "ciLow": 0.1519836750811221,
+    "ciHigh": 0.6456539056979218,
+    "method": "clopper-pearson"
+   },
+   "controlsReviewed": 15,
+   "controlsWithDefect": 2,
+   "agreement": {
+    "kappa": 0.6404,
+    "ciLow": 0.295,
+    "ciHigh": 0.9192,
+    "raters": [
+     "gemini-4-neon-a",
+     "gemini-4-neon-b"
+    ],
+    "items": 31
+   },
+   "summary": "Both passes confirm 6 of 16 flagged items (38%, 15% to 65%) and find the defect in 2 of 15 controls."
+  }
+ },
+ {
+  "id": "derived_streams",
+  "name": "Derived stream verifiers",
+  "kind": "verifier",
+  "severity": "critical",
+  "question": "Do the wrist and end-effector streams agree with the keypoints they were derived from?",
+  "rule": "On every tracked frame the wrist pose position must equal keypoint 0 and the end-effector position must equal the centroid of joints 0, 5, 9, 13 and 17 (99th percentile error at most 1 mm), the end-effector rotation must equal the wrist rotation (at most 1 degree), and the wrist rotations must match the rotation rebuilt from the keypoints (median at most 10 degrees) under one left-wrist convention. A dataset must use one left-wrist convention throughout.",
+  "params": {
+   "max_pos_err_mm": 1.0,
+   "max_ee_wrist_rot_deg": 1.0,
+   "max_rot_median_deg": 10.0
+  },
+  "why": "These checks are free and exact because they tie redundant streams together, so content cannot game them. They catch pipeline regressions such as the left-wrist convention split, where every current episode uses the old double-mirrored left hand and every mono episode the corrected one, while the repo's runtime probe samples only three episodes per dataset.",
+  "gaming": "They prove internal consistency only. A pipeline that derives every stream from the same wrong keypoints passes, which is why the visibility and skeleton checks look at the keypoints themselves.",
+  "disposition": "drop",
+  "dispositionDetail": "drop the episode and report a pipeline regression",
+  "implementation": "pipeline/shipgate/checks/derived_streams.py",
+  "results": {
+   "byGeneration": {
+    "current": {
+     "episodes": 296,
+     "flagged": 0,
+     "interval": {
+      "rate": 0.0,
+      "ciLow": 0.0,
+      "ciHigh": 0.012811633307158257,
+      "method": "wilson"
+     }
+    },
+    "legacy": {
+     "episodes": 53,
+     "flagged": 0,
+     "interval": {
+      "rate": 0.0,
+      "ciLow": 0.0,
+      "ciHigh": 0.06758198857654187,
+      "method": "wilson"
+     }
+    },
+    "mono": {
+     "episodes": 144,
+     "flagged": 0,
+     "interval": {
+      "rate": 0.0,
+      "ciLow": 0.0,
+      "ciHigh": 0.025983637143036746,
+      "method": "wilson"
+     }
+    }
+   },
+   "activeFlagged": 0,
+   "randomActiveFlagged": 0
+  },
+  "exampleEpisodeIds": [],
+  "floor": {
+   "defectId": "swap",
+   "budget": "0.1% of clean frames",
+   "points": [
+    {
+     "generation": "current",
+     "size": 60,
+     "unit": "frames",
+     "recall": 1.0,
+     "n": 51
+    },
+    {
+     "generation": "mono",
+     "size": 60,
+     "unit": "frames",
+     "recall": 0.0577,
+     "n": 52
+    }
+   ],
+   "summary": "100% recall from 60 frames on current data; 6% recall at 60 frames on mono data."
+  }
+ },
+ {
+  "id": "zero_rows",
+  "name": "Zero rows within total_frames",
+  "kind": "verifier",
+  "severity": "critical",
+  "question": "Does any numeric array hold an all-zero row inside the episode's own frames?",
+  "rule": "Count rows that are all zeros in obs_head_pose and in each hand's keypoint, wrist and end-effector arrays, within [:total_frames] only. The episode fails on any such row. Rows past total_frames are padding that the spec allows and are not counted.",
+  "params": {
+   "slice_to_total_frames": true
+  },
+  "why": "The converter writes a lost hand as zeros, whose zero quaternion then fails the validator, so a zero row is a hole in the data. The repo's own scanner reads whole arrays, so on the mono subset it would report thousands of padding rows as corruption, none of them real.",
+  "gaming": "A pipeline that fills every lost frame passes, which is exactly what the current and mono generations do. That is why the visibility check exists, and why the benchmark plants holds and straight-line fills as well as zeros.",
+  "disposition": "drop",
+  "dispositionDetail": "drop the episode, or re-export it with the hand marked invalid as the raw delivery spec asks",
+  "implementation": "pipeline/shipgate/checks/zero_rows.py",
+  "results": {
+   "byGeneration": {
+    "current": {
+     "episodes": 296,
+     "flagged": 0,
+     "interval": {
+      "rate": 0.0,
+      "ciLow": 0.0,
+      "ciHigh": 0.012811633307158257,
+      "method": "wilson"
+     },
+     "frameShare": 0.0
+    },
+    "legacy": {
+     "episodes": 53,
+     "flagged": 53,
+     "interval": {
+      "rate": 1.0,
+      "ciLow": 0.932418011423458,
+      "ciHigh": 0.9999999999999999,
+      "method": "wilson"
+     },
+     "frameShare": 0.12731
+    },
+    "mono": {
+     "episodes": 144,
+     "flagged": 0,
+     "interval": {
+      "rate": 0.0,
+      "ciLow": 0.0,
+      "ciHigh": 0.025983637143036746,
+      "method": "wilson"
+     },
+     "frameShare": 0.0
+    }
+   },
+   "activeFlagged": 0,
+   "randomActiveFlagged": 0
+  },
+  "exampleEpisodeIds": [
+   "6919a72233263918bfb8fd8e",
+   "691a05894fdde36d018522f0",
+   "692553c18c5e4aa591040e26",
+   "692b72926cfa64f8ab43e4a8"
+  ],
+  "floor": {
+   "defectId": "zero_gap",
+   "budget": "exact rule, no false alarms on the clean base",
+   "points": [
+    {
+     "generation": "current",
+     "size": 3,
+     "unit": "frames",
+     "recall": 1.0,
+     "n": 51
+    },
+    {
+     "generation": "current",
+     "size": 10,
+     "unit": "frames",
+     "recall": 1.0,
+     "n": 51
+    },
+    {
+     "generation": "current",
+     "size": 30,
+     "unit": "frames",
+     "recall": 1.0,
+     "n": 51
+    },
+    {
+     "generation": "current",
+     "size": 90,
+     "unit": "frames",
+     "recall": 1.0,
+     "n": 51
+    },
+    {
+     "generation": "mono",
+     "size": 3,
+     "unit": "frames",
+     "recall": 1.0,
+     "n": 52
+    },
+    {
+     "generation": "mono",
+     "size": 10,
+     "unit": "frames",
+     "recall": 1.0,
+     "n": 52
+    },
+    {
+     "generation": "mono",
+     "size": 30,
+     "unit": "frames",
+     "recall": 1.0,
+     "n": 52
+    },
+    {
+     "generation": "mono",
+     "size": 90,
+     "unit": "frames",
+     "recall": 1.0,
+     "n": 52
+    }
+   ],
+   "summary": "100% recall from 3 frames on current data; 100% recall from 3 frames on mono data."
+  }
+ },
+ {
+  "id": "jitter",
+  "name": "Keypoint jitter",
+  "kind": "monitor",
+  "severity": "info",
+  "question": "How noisy are the hand keypoints, and is that noise drifting between pipeline versions?",
+  "rule": "Jitter is the median, over tracked frames and all 21 joints, of the second difference of the world keypoints in mm per frame squared (1 mm per frame squared is 0.9 m/s squared at 30 fps). It is reported per episode and summarised per generation. It raises no episode candidates, because jitter has no ground truth here.",
+  "params": {
+   "unit": "mm per frame^2",
+   "accel_outlier_factor": 10.0,
+   "accel_outlier_floor_mps2": 100.0
+  },
+  "why": "Mono hands are about twice as noisy as current hands, so a threshold tuned on one pipeline misfires on the other. Comparing pipelines and tracking drift is what jitter is good for.",
+  "gaming": "Heavy smoothing lowers jitter while blurring real fast motion, so a falling jitter number is not evidence of better tracking. Pair it with the planted-noise floor in the benchmark.",
+  "disposition": "none",
+  "dispositionDetail": "none; jitter alone never removes data",
+  "implementation": "pipeline/shipgate/checks/jitter.py",
+  "results": {
+   "byGeneration": {
+    "current": {
+     "episodes": 296,
+     "flagged": 0,
+     "interval": {
+      "rate": 0.0,
+      "ciLow": 0.0,
+      "ciHigh": 0.012811633307158257,
+      "method": "wilson"
+     }
+    },
+    "legacy": {
+     "episodes": 53,
+     "flagged": 0,
+     "interval": {
+      "rate": 0.0,
+      "ciLow": 0.0,
+      "ciHigh": 0.06758198857654187,
+      "method": "wilson"
+     }
+    },
+    "mono": {
+     "episodes": 144,
+     "flagged": 0,
+     "interval": {
+      "rate": 0.0,
+      "ciLow": 0.0,
+      "ciHigh": 0.025983637143036746,
+      "method": "wilson"
+     }
+    }
+   },
+   "activeFlagged": 0,
+   "randomActiveFlagged": 0
+  },
+  "exampleEpisodeIds": [],
+  "floor": {
+   "defectId": "jitter",
+   "budget": "5% of clean episodes",
+   "points": [
+    {
+     "generation": "current",
+     "size": 0.5,
+     "unit": "mm",
+     "recall": 0.0784,
+     "n": 51
+    },
+    {
+     "generation": "current",
+     "size": 1,
+     "unit": "mm",
+     "recall": 0.1176,
+     "n": 51
+    },
+    {
+     "generation": "current",
+     "size": 2,
+     "unit": "mm",
+     "recall": 1.0,
+     "n": 51
+    },
+    {
+     "generation": "current",
+     "size": 4,
+     "unit": "mm",
+     "recall": 1.0,
+     "n": 51
+    },
+    {
+     "generation": "mono",
+     "size": 0.5,
+     "unit": "mm",
+     "recall": 0.0769,
+     "n": 52
+    },
+    {
+     "generation": "mono",
+     "size": 1,
+     "unit": "mm",
+     "recall": 0.1154,
+     "n": 52
+    },
+    {
+     "generation": "mono",
+     "size": 2,
+     "unit": "mm",
+     "recall": 0.8846,
+     "n": 52
+    },
+    {
+     "generation": "mono",
+     "size": 4,
+     "unit": "mm",
+     "recall": 1.0,
+     "n": 52
+    }
+   ],
+   "summary": "100% recall from 2 mm on current data; 88% recall from 2 mm on mono data."
+  }
+ },
+ {
+  "id": "idle",
+  "name": "Idle candidates",
+  "kind": "monitor",
+  "severity": "minor",
+  "question": "Does the episode spend a large share of its time with both hands and fingers still?",
+  "rule": "A frame is strictly idle when both wrists move less than 3 cm/s net over a centred 1 s window and no fingertip moves more than 2 cm/s relative to its wrist over the same window. Spans of at least 2 s count. The episode becomes a review candidate when strict idle spans cover more than 20% of its frames.",
+  "params": {
+   "wrist_net_speed_mps": 0.03,
+   "finger_net_speed_mps": 0.02,
+   "min_span_s": 2.0,
+   "max_share": 0.2
+  },
+  "why": "Idle spans are recorded hours that teach nothing, and on current episodes they reach about 4% of frames. Net displacement is used instead of frame-to-frame speed because jitter alone keeps mono hands above any speed threshold.",
+  "gaming": "Fine manipulation with still wrists looks idle, and the research audit found 0 real stalls in the 2 longest flagged spans, so this is a candidate list of unknown and probably low precision.",
+  "disposition": "review",
+  "dispositionDetail": "queue the idle spans for review; nothing is removed automatically",
+  "implementation": "pipeline/shipgate/checks/idle.py",
+  "results": {
+   "byGeneration": {
+    "current": {
+     "episodes": 296,
+     "flagged": 15,
+     "interval": {
+      "rate": 0.05067567567567568,
+      "ciLow": 0.03094743932377174,
+      "ciHigh": 0.08191706898603941,
+      "method": "wilson"
+     },
+     "frameShare": 0.03954
+    },
+    "legacy": {
+     "episodes": 53,
+     "flagged": 0,
+     "interval": {
+      "rate": 0.0,
+      "ciLow": 0.0,
+      "ciHigh": 0.06758198857654187,
+      "method": "wilson"
+     },
+     "frameShare": 0.00207
+    },
+    "mono": {
+     "episodes": 144,
+     "flagged": 0,
+     "interval": {
+      "rate": 0.0,
+      "ciLow": 0.0,
+      "ciHigh": 0.025983637143036746,
+      "method": "wilson"
+     },
+     "frameShare": 0.00016
+    }
+   },
+   "activeFlagged": 7,
+   "randomActiveFlagged": 4
+  },
+  "exampleEpisodeIds": [
+   "696bc3982a9a68766920de00",
+   "696ba9eeb17075c2c32fa726",
+   "696b7a03d1a6773989721bf7",
+   "69b4bee26e1591125967e8aa"
+  ]
+ },
+ {
+  "id": "annotations",
+  "name": "Annotation coverage",
+  "kind": "monitor",
+  "severity": "minor",
+  "question": "Does the episode carry usable language spans?",
+  "rule": "Parse the annotation_v1 spans. The episode becomes a candidate when it has no span at all, or exactly one span that covers the whole episode (more than 99% of frames), which CONTRIBUTING_DATA.md 8.1 asks contributors not to write.",
+  "params": {
+   "whole_episode_coverage": 0.99
+  },
+  "why": "Language-conditioned training needs spans that describe sub-steps. Every mono episode has one task-level sentence over the whole clip, and the active flagship clips in the sample have none.",
+  "gaming": "Splitting one sentence into several identical spans passes the rule, so the distinct-text count is reported next to it.",
+  "disposition": "none",
+  "dispositionDetail": "none; reported so a buyer can filter",
+  "implementation": "pipeline/shipgate/checks/annotation_coverage.py",
+  "results": {
+   "byGeneration": {
+    "current": {
+     "episodes": 296,
+     "flagged": 49,
+     "interval": {
+      "rate": 0.16554054054054054,
+      "ciLow": 0.12753934561629493,
+      "ciHigh": 0.21211167936619607,
+      "method": "wilson"
+     }
+    },
+    "legacy": {
+     "episodes": 53,
+     "flagged": 44,
+     "interval": {
+      "rate": 0.8301886792452831,
+      "ciLow": 0.7077471971890396,
+      "ciHigh": 0.9080005462038102,
+      "method": "wilson"
+     }
+    },
+    "mono": {
+     "episodes": 144,
+     "flagged": 144,
+     "interval": {
+      "rate": 1.0,
+      "ciLow": 0.9740163628569635,
+      "ciHigh": 1.0,
+      "method": "wilson"
+     }
+    }
+   },
+   "activeFlagged": 34,
+   "randomActiveFlagged": 22
+  },
+  "exampleEpisodeIds": [
+   "692e9e1db0d3d3c9d260691e",
+   "692ea306dbc4294a49cc7226",
+   "692ea69aaec602a46af10589",
+   "692ea8122fa9ba56c08f818c"
+  ]
+ },
+ {
+  "id": "metadata",
+  "name": "Metadata contract",
+  "kind": "monitor",
+  "severity": "minor",
+  "question": "Does the episode carry the metadata the EgoVerse contract requires?",
+  "rule": "The episode becomes a candidate when task_name is missing or a placeholder from the repo's own list (such as \"debug\"), when the operator, lab or scene attribute is absent, or when schema_version is absent. Only the presence of the operator attribute is checked; its value is never read.",
+  "params": {
+   "placeholder_values": 18,
+   "requires": "task_name, operator, lab, scene, schema_version"
+  },
+  "why": "Every current episode says task_name \"debug\" and has no schema_version, so the validator treats it as legacy and downgrades every metadata problem to a warning. The real task lives only in the database row.",
+  "gaming": "Any non-placeholder string passes, so a pipeline could write a generic task name. Comparing the zarr task with the database task would close that gap.",
+  "disposition": "none",
+  "dispositionDetail": "none; reported so the contract can be enforced at ingest",
+  "implementation": "pipeline/shipgate/checks/metadata.py",
+  "results": {
+   "byGeneration": {
+    "current": {
+     "episodes": 296,
+     "flagged": 296,
+     "interval": {
+      "rate": 1.0,
+      "ciLow": 0.9871883666928419,
+      "ciHigh": 1.0,
+      "method": "wilson"
+     }
+    },
+    "legacy": {
+     "episodes": 53,
+     "flagged": 53,
+     "interval": {
+      "rate": 1.0,
+      "ciLow": 0.932418011423458,
+      "ciHigh": 0.9999999999999999,
+      "method": "wilson"
+     }
+    },
+    "mono": {
+     "episodes": 144,
+     "flagged": 144,
+     "interval": {
+      "rate": 1.0,
+      "ciLow": 0.9740163628569635,
+      "ciHigh": 1.0,
+      "method": "wilson"
+     }
+    }
+   },
+   "activeFlagged": 202,
+   "randomActiveFlagged": 153
+  },
+  "exampleEpisodeIds": [
+   "692e9e1db0d3d3c9d260691e",
+   "692ea306dbc4294a49cc7226",
+   "692ea69aaec602a46af10589",
+   "692ea8122fa9ba56c08f818c"
+  ]
+ }
+]
